@@ -1,5 +1,9 @@
 /* IMPARE v1.5 — app.js. No external libraries. */
 (function () {
+  /* v4.0: atajo al diccionario ES/EN de i18n.js (cargado antes que app.js).
+     Sin i18n.js (o antes de que cargue), devuelve la clave tal cual. */
+  const t = k => (window.IMPARE_I18N ? window.IMPARE_I18N.t(k) : k);
+
   /* ---- Site intro: 2 s on first open of a session, then never again
      in that session. Skippable with the button or Escape. Reduced motion
      skips it entirely (CSS hides it). ---- */
@@ -86,28 +90,23 @@
   const menu = document.querySelector('.menu');
   if (menu) menu.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
 
-  /* ---- ATELIER: prefill the idea when coming from a piece (consulta / detail) ---- */
+  /* ---- ATELIER: prefill the select + idea when coming from a piece ---- */
   const bookingForm = document.querySelector('[data-booking]');
   if (bookingForm) {
     const names = {
       'Volante M Sport': 'Volante M Sport',
-      'Volante M Performance Alcantara': 'Volante M Performance Alcántara',
-      'Volante M Competition Piel': 'Volante M Competition · Piel',
-      'Volante M LCI Base plana': 'Volante M LCI · Base plana',
-      'Volante M CS Alcantara': 'Volante M CS · Alcántara y carbono'
+      'Volante M Sport M1/M2': 'Volante M Sport M1/M2',
+      'Volante M Performance': 'Volante M Performance',
+      'Volante M Custom Alcantara': 'Volante M Custom Alcántara'
     };
     const pieza = new URLSearchParams(location.search).get('pieza');
     const idea = bookingForm.querySelector('[name="idea"]');
-    if (pieza && names[pieza] && idea && !idea.value) idea.value = 'Me interesa: ' + names[pieza] + '. ';
+    const piezaSelect = bookingForm.querySelector('[name="pieza"]');
+    if (pieza && names[pieza]) {
+      if (piezaSelect) piezaSelect.value = pieza;
+      if (idea && !idea.value) idea.value = 'Me interesa: ' + names[pieza] + '. ';
+    }
   }
-
-  /* ---- ATELIER booking form (demo: no backend) ---- */
-  const booking = document.querySelector('[data-booking]');
-  if (booking) booking.addEventListener('submit', e => {
-    e.preventDefault();
-    const response = document.querySelector('.form-response');
-    if (response) response.classList.add('show');
-  });
 
   /* ---- Consulta: carry the piece into ATELIER ---- */
   const consultaCta = document.querySelector('[data-consulta-cta]');
@@ -120,7 +119,7 @@
   const piezaLine = document.querySelector('[data-pieza-line]');
   if (piezaLine) {
     const names = {
-      volante: 'Volante M Alcántara LCI',
+      volante: 'Volante M Custom Alcántara',
       consola: 'Consola central M Carbon',
       umbral: 'Umbral M Performance Carbono',
     };
@@ -277,13 +276,17 @@
     if (!document.getElementById('site-intro')) document.documentElement.classList.add('kinetic-go');
   }
 
-  /* ---- 3. Buscador guiado "¿Le queda a mi BMW?" (v3.0) ----
-     Reglas honestas, definidas por los fundadores:
-     - Cinco volantes: en generación F y G, aplican en principio.
-       Cada vehículo se verifica en persona antes de instalar.
-     - MINI: no aplica (Collection no tiene volantes para MINI).
-     - Sin generación, por estudiar. Nunca se promete compatibilidad.
-     - M1/M2 en carros no M son parte del diseño, no activan modos M. */
+  /* ---- 3. Buscador guiado "¿Le queda a mi BMW?" (v3.0, veredictos v4.0) ----
+     Reglas honestas, definidas por los fundadores (v4.0):
+     - Serie 1, 2, 3 y 4, en generación F y G: aplican en principio.
+     - Serie 5, Serie 6, Serie 7, X1–X6 y Z4: por confirmar, se revisa caso
+       por caso (el proyecto X5/X6 muestra UN instalado, no un veredicto
+       general para esas líneas). Otro BMW: también por confirmar.
+     - MINI: no aplica. Sin generación: por estudiar.
+     - El año solo se recoge para el resumen y el mensaje; nunca decide
+       el veredicto. Nunca se promete compatibilidad ni se habla de
+       funciones del volante: eso se confirma por
+       WhatsApp, con el VIN. M1/M2 en carros no M son parte del diseño. */
   const finder = document.querySelector('[data-finder]');
   if (finder) {
     finder.addEventListener('submit', e => e.preventDefault());
@@ -329,14 +332,14 @@
         showStep(step - 1);
       });
     });
-    /* v3.0: cinco volantes. MINI no aplica; F y G aplican en principio;
-       sin generación, por estudiar. M1/M2 en carros no M son diseño. */
+    /* v4.0: veredicto por serie + generación. El año no decide nada.
+       MINI no aplica; sin generación, por estudiar; Serie 1–4 en F/G
+       aplican en principio; todo lo demás, por confirmar caso por caso. */
     const rows = {
       msport: result.querySelector('[data-result="msport"]'),
+      msportm1m2: result.querySelector('[data-result="msportm1m2"]'),
       performance: result.querySelector('[data-result="performance"]'),
-      competition: result.querySelector('[data-result="competition"]'),
-      lci: result.querySelector('[data-result="lci"]'),
-      cs: result.querySelector('[data-result="cs"]')
+      custom: result.querySelector('[data-result="custom"]')
     };
     const setRow = (row, state, tag, text) => {
       const tagEl = row.querySelector('[data-result-tag]');
@@ -349,32 +352,38 @@
       }
       if (textEl) textEl.textContent = text;
     };
+    const APPLIES = ['serie1', 'serie2', 'serie3', 'serie4'];
     const runFinder = () => {
       const serie = valueOf('serie'), gen = valueOf('generacion'), ano = valueOf('ano');
       if (!serie || !gen || !ano) return;
-      const texts = {
-        msport: 'El M Sport le queda a tu auto, sea F o G. Confirmamos modelo y año exactos antes de instalar.',
-        performance: 'El M Performance Alcántara le queda a tu auto, sea F o G. Ojo: no es compatible con Driving Assistant Professional y la calefacción deja de funcionar con este volante.',
-        competition: 'El M Competition de M3/M4 le queda a tu auto, sea F o G. En carros que no son M, los botones M1 y M2 son parte del diseño.',
-        lci: 'El M LCI de base plana le queda a tu auto, sea F o G. Confirmamos modelo y año exactos antes de instalar.',
-        cs: 'El M CS le queda a tu auto, sea F o G. Es el más escaso de los cinco; confirmamos disponibilidad y modelo exacto antes de instalar.'
-      };
       Object.keys(rows).forEach(function (key) {
         var row = rows[key];
         if (!row) return;
         if (serie === 'mini') {
-          setRow(row, 'no', 'No aplica', 'Por ahora Collection no tiene volantes para MINI.');
-        } else if (gen === 'G' || gen === 'F') {
-          setRow(row, 'aplica', 'Aplica en principio', texts[key]);
+          setRow(row, 'no', t('finder.v.no'), t('finder.v.no.text'));
+        } else if (gen === 'nose') {
+          setRow(row, 'estudio', t('finder.v.estudio'), t('finder.v.estudio.text'));
+        } else if (APPLIES.indexOf(serie) !== -1) {
+          setRow(row, 'aplica', t('finder.v.aplica'), t('finder.v.' + key + '.aplica'));
         } else {
-          setRow(row, 'estudio', 'Por estudiar', 'Sin saber tu generación lo revisamos contigo, en persona.');
+          setRow(row, 'estudio', t('finder.v.confirmar'), t('finder.v.confirmar.text'));
         }
       });
       const summary = result.querySelector('[data-finder-summary]');
-      summary.textContent = 'Tu BMW: ' + (seriesNames[serie] || serie) + ' · generación ' + (gen === 'nose' ? 'por confirmar' : gen) + ' · año ' + ano + '.';
+      if (summary) summary.textContent = t('finder.summary') + (seriesNames[serie] || serie) +
+        ' · ' + t('finder.summary.gen') + (gen === 'nose' ? t('finder.summary.gen.nose') : gen) +
+        t('finder.summary.ano') + ano + '.';
       const cta = result.querySelector('[data-finder-cta]');
-      cta.href = 'atelier.html?modelo=' + encodeURIComponent(seriesNames[serie] || serie) +
+      if (cta) cta.href = 'atelier.html?modelo=' + encodeURIComponent(seriesNames[serie] || serie) +
         '&gen=' + encodeURIComponent(gen) + '&ano=' + encodeURIComponent(ano);
+      /* WhatsApp del resultado: mensaje prellenado con serie, generación y año. */
+      const waBtn = result.querySelector('[data-wa="finder"]');
+      if (waBtn && window.IMPARE_I18N) {
+        waBtn.href = window.IMPARE_I18N.waLink(
+          t('finder.wa.msg').replace('{serie}', seriesNames[serie] || serie)
+            .replace('{gen}', gen === 'nose' ? t('finder.summary.gen.nose') : gen)
+            .replace('{ano}', ano));
+      }
       steps.forEach(s => { s.hidden = true; });
       result.hidden = false;
       result.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
@@ -406,8 +415,8 @@
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(url);
           else throw new Error('sin portapapeles');
-          if (feedback) feedback.textContent = 'Enlace copiado.';
-        } catch (e) { if (feedback) feedback.textContent = 'Copia el enlace de la barra del navegador.'; }
+          if (feedback) feedback.textContent = t('finder.copy.done');
+        } catch (e) { if (feedback) feedback.textContent = t('finder.copy.fail'); }
       });
     }
     /* Abrir un resultado desde el enlace, si trae las tres respuestas. */
@@ -421,6 +430,24 @@
       markSelected();
       runFinder();
     }
+    /* v4.0: si cambia el idioma con el resultado a la vista, el resultado
+       se vuelve a redactar en el idioma nuevo. */
+    document.addEventListener('impare-lang', () => { if (result && !result.hidden) runFinder(); });
+  }
+
+  /* ---- v4.0 — Buscador compacto de Inicio: Serie → generación → año,
+     y salta al buscador completo con las tres respuestas en la URL. ---- */
+  const homeFinder = document.querySelector('[data-home-finder]');
+  if (homeFinder) {
+    homeFinder.addEventListener('submit', e => {
+      e.preventDefault();
+      const serie = homeFinder.querySelector('[name="serie"]').value;
+      const gen = homeFinder.querySelector('[name="generacion"]').value;
+      const ano = homeFinder.querySelector('[name="ano"]').value;
+      if (!serie || !gen || !ano) return;
+      location.href = 'finder.html?serie=' + encodeURIComponent(serie) +
+        '&gen=' + encodeURIComponent(gen) + '&ano=' + encodeURIComponent(ano);
+    });
   }
 
   /* ---- ATELIER: prefill también desde el buscador (?modelo=&gen=&ano=) ---- */
@@ -609,8 +636,7 @@
      ================================================================ */
 
   /* ---- 1. Compartir: Web Share API, con copiar el enlace como
-     respaldo. El texto es honesto: nombre, origen y precio de
-     referencia, sin afirmaciones inventadas. ---- */
+     respaldo. El texto es honesto: nombre y origen, sin afirmaciones inventadas. ---- */
   document.querySelectorAll('[data-share]').forEach(btn => {
     btn.addEventListener('click', async () => {
       const data = {
@@ -666,7 +692,12 @@
     overlay.hidden = true;
     overlay.innerHTML = '<button type="button" class="menu-close" aria-label="Cerrar menú">✕</button>' +
       '<nav class="menu-overlay-nav" aria-label="Menú móvil"></nav>' +
-      '<p class="menu-overlay-note">Citas privadas · San Pedro</p>';
+      '<div class="menu-overlay-actions">' +
+      '<a class="menu-wa" data-wa="generic" href="https://wa.me/528123884279" target="_blank" rel="noopener">WhatsApp</a>' +
+      '<div class="lang-toggle" role="group" aria-label="Idioma">' +
+      '<button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">|</span>' +
+      '<button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>' +
+      '<p class="menu-overlay-note" data-i18n="footer.citas">Citas privadas · San Pedro</p>';
     const overlayNav = overlay.querySelector('.menu-overlay-nav');
     menuLinks.forEach(l => {
       const a = document.createElement('a');
@@ -698,6 +729,9 @@
     overlay.querySelector('.menu-close').addEventListener('click', closeMenu);
     overlayNav.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
     document.addEventListener('keydown', e => { if (menuOpen && e.key === 'Escape') closeMenu(); });
+    /* v4.0: el overlay se construye después de que i18n.js ya aplicó el
+       idioma; sincronizar sus botones de idioma y su enlace de WhatsApp. */
+    if (window.IMPARE_I18N) window.IMPARE_I18N.apply(window.IMPARE_I18N.lang);
   }
 
   /* ---- 4. Accesibilidad: que Tab recorra la página en orden.
@@ -711,38 +745,39 @@
     });
   });
 
-  /* ---- 4. ATELIER: prefill visible + errores en línea + confirmación
-     con pasos. El envío sigue siendo demo: no se envía ni se guarda nada. ---- */
+  /* ---- 4. ATELIER v4.0: prefill visible + errores en línea + envío por
+     WhatsApp. El formulario no guarda nada: al enviar se abre WhatsApp
+     con el mensaje ya armado (nombre, WhatsApp, BMW, volante, mensaje).
+     No hay estado falso de "enviado": abrir WhatsApp ES la entrega. ---- */
   if (bookingForm) {
     const prefillNote = document.querySelector('[data-prefill-note]');
     const params = new URLSearchParams(location.search);
     const piezaNames = {
       'Volante M Sport': 'Volante M Sport',
-      'Volante M Performance Alcantara': 'Volante M Performance Alcántara',
-      'Volante M Competition Piel': 'Volante M Competition · Piel',
-      'Volante M LCI Base plana': 'Volante M LCI · Base plana',
-      'Volante M CS Alcantara': 'Volante M CS · Alcántara y carbono'
+      'Volante M Sport M1/M2': 'Volante M Sport M1/M2',
+      'Volante M Performance': 'Volante M Performance',
+      'Volante M Custom Alcantara': 'Volante M Custom Alcántara'
     };
     const pieza = params.get('pieza');
     const modelo = params.get('modelo');
     if (prefillNote) {
       if (pieza && piezaNames[pieza]) {
-        prefillNote.innerHTML = '<strong>Tu consulta es sobre:</strong> ' + piezaNames[pieza] + '.';
+        prefillNote.innerHTML = '<strong>' + t('atelier.f.prefill.pieza') + '</strong> ' + piezaNames[pieza] + '.';
         prefillNote.hidden = false;
       } else if (modelo) {
         const vehiculo = bookingForm.querySelector('[name="vehiculo"]');
         const label = (vehiculo && vehiculo.value) ? vehiculo.value : ('BMW ' + modelo);
-        prefillNote.innerHTML = '<strong>Tu BMW:</strong> ' + label + '.';
+        prefillNote.innerHTML = '<strong>' + t('atelier.f.prefill.bmw') + '</strong> ' + label + '.';
         prefillNote.hidden = false;
       }
     }
     /* Errores en línea: en lugar del globo del navegador, un mensaje
        tranquilo bajo el campo, con aria para lectores de pantalla. */
     const messages = {
-      nombre: 'Escribe tu nombre, por favor.',
-      telefono: 'Escribe un teléfono para poder contactarte.',
-      idea: 'Cuéntanos tu idea en unas líneas.',
-      correo: 'Revisa el correo, parece incompleto.'
+      nombre: t('atelier.f.err.nombre'),
+      telefono: t('atelier.f.err.tel'),
+      vehiculo: t('atelier.f.err.bmw'),
+      idea: t('atelier.f.err.msg')
     };
     const showError = field => {
       const label = field.closest('.field');
@@ -773,12 +808,21 @@
       showError(e.target);
     }, true);
     bookingForm.addEventListener('input', e => {
-      if (e.target.matches('input, textarea')) clearError(e.target);
+      if (e.target.matches('input, textarea, select')) clearError(e.target);
     });
-    bookingForm.addEventListener('submit', () => {
-      const submitBtn = bookingForm.querySelector('button[type="submit"]');
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Idea enviada'; }
-      bookingForm.querySelectorAll('input, textarea').forEach(el => { el.disabled = true; });
+    bookingForm.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!bookingForm.checkValidity()) { bookingForm.reportValidity(); return; }
+      const val = name => { const f = bookingForm.querySelector('[name="' + name + '"]'); return f ? f.value.trim() : ''; };
+      const piezaSel = bookingForm.querySelector('[name="pieza"]');
+      const piezaLabel = piezaSel && piezaSel.value ? (piezaNames[piezaSel.value] || piezaSel.value) : t('atelier.f.pieza.none');
+      const msg = t('atelier.wa.msg')
+        .replace('{nombre}', val('nombre'))
+        .replace('{tel}', val('telefono'))
+        .replace('{bmw}', val('vehiculo'))
+        .replace('{pieza}', piezaLabel)
+        .replace('{msg}', val('idea') || '—');
+      if (window.IMPARE_I18N) window.open(window.IMPARE_I18N.waLink(msg), '_blank', 'noopener');
     });
   }
 })();

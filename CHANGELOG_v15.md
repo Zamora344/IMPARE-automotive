@@ -1,3 +1,132 @@
+## v4.1.0 — Catálogo real de 4 volantes con precios de Edgard (2026-11-30)
+
+Mauricio ordenó (30 Nov ~23:18) que el catálogo sean solo los 4 volantes reales que tiene Edgard, con sus precios públicos. Sustituye la regla v4.0 de no mostrar precios — estos son precios reales, no inventados.
+
+- **Los 4 (precio de lista + primera compra con 10%):** M Sport $38,000 / $34,200; M Sport M1/M2 $45,000 / $40,500; M Performance $50,000 / $45,000; M Custom Alcántara $59,000 / $53,100. Precio visible en cada ficha y en cada tarjeta (inicio, Collection, relacionadas). FAQ, ATELIER y Términos ya dicen que los precios están publicados.
+- **Quedan fuera:** M Competition (piel), M LCI flat-bottom y M CS Alcántara como nombres de catálogo — páginas, META, buscador, ATELIER y assets borrados. El render del M Competition se reutiliza como foto provisional del M Sport M1/M2; el render del M LCI se renombra a M Custom Alcántara (es el mismo volante: Alcántara full body, carbono, M1/M2, raya roja).
+- **Imágenes:** M Sport usa su render como provisional (le falta la raya roja a las 12); M Sport M1/M2 usa el render del Competition como provisional (también le falta la raya roja); M Performance NO tiene imagen — placeholder "Fotografía en producción" hasta que llegue la foto real. Las 4 fotos reales de Edgard (fondo de caja de herramientas) NO van al catálogo; quedan como referencia de inventario en `inventario-edgard-2026-11-30/`.
+- **Proyectos:** el 220i ahora enlaza su CTA al M Custom Alcántara (el volante instalado es ese: Alcántara, carbono, M1/M2, raya roja — verificado contra la foto frontal IMG_8309). La historia sigue llamándolo "M Competition de Alcántara" hasta que Mauricio confirme si es el mismo nombre. El proyecto X5/X6 sigue siendo el M Sport (#1).
+- **Interno (nunca en la página):** todos incluyen bolsa de aire; stock 10 por modelo, 40 en total, valor $1,920,000 MXN (tabla en `terminos-investigacion.md` §6). Donante/stage de la bolsa siguen pendientes de Edgard.
+- **QA:** qa-v30.js a v4.1.0 (§6 ahora exige precios; §22 nueva: precios exactos, foto provisional/pendiente, nada de bolsa de aire ni stock en público). **qa-v30.js: 992/992.**
+
+## v4.0.3 — El 220i, una sola historia, estilo Brabus/Mansory (2026-11-26)
+
+Mauricio rechazó la v4.0.2 en la vista previa: el video no le reprodujo y la página se le trabó, las fotos no eran las mejores para él, el antes y el antes del antes se veía feo, y nada de palabras raras tipo "tócalo". Pidió rediseñar las secciones como Brabus y Mansory. Estudio hecho en sus páginas reales (BRABUS 1000, MANSORY Venatus Coupé EVO C): cifras primero, titular corto con el nombre, secciones con etiqueta + una frase (Diseño, Potencia, Ruedas, Interior / IDEA, BASE, CONVERSIÓN, RINES, RENDIMIENTO, INTERIOR), vocabulario Masterpiece / bespoke / hecho a mano / One of One / precisión milimétrica.
+
+- **Proyecto 220i, reescrito:** una sola historia, no dos pasos. Línea de datos al inicio (BMW 220i 2021 · M Competition Alcántara · Original BMW) y cuatro secciones: La idea, El volante, El cambio, El resultado. Antes y después son solo dos estados: M Sport original (foto de referencia) y M Competition de Alcántara (nuestro instalado). Fuera "Paso 2", "dos veces" y el Competition de piel como paso intermedio.
+- **Video:** el MP4 bajó de 5 MB (1080×1920) a 1.5 MB (720×1280, faststart) y ya no es autoplay: póster primero, se toca para reproducir (`controls`, `preload="none"`). La clase `step2-video` pasa a `project-video`; muere el CSS `.step2-photo` sin uso.
+- **Vocabulario:** fuera "Ven a verlos, tócalos y compáralos" y todos los "Ven a verlos" / "Come see them" del sitio. OEM: "Los cinco están aquí. Originales BMW, en San Pedro." Cierre final: "Tu BMW, a tu medida." / "Your BMW, made to measure."
+- **Vocabulario (auditoría de la vista previa, 26 Nov):** quedaron "toca uno para verlo de cerca" / "tap one to look closer" en inicio, Collection y buscador, y "lo tocas" / "hold it" en cómo funciona y FAQ. Reescritos sin instrucciones de tocar: solo materiales, origen y disponibilidad. QA §21 ahora cubre esa familia de palabras.
+- **Bug del texto duplicado:** 15 líneas en 8 archivos repetían la frase tras el `</strong>` (ej. "Nada de copias.</strong> Nada de copias."). Corregidas las 15; el diccionario ya estaba limpio.
+- **Tarjetas del 220i (inicio y proyectos):** una sola historia: llegó con su M Sport de fábrica y ahora lleva el M Competition de Alcántara.
+- **Fotos:** las elegidas de la v4.0.2 (IMG_8323 cabina, IMG_8309 frontal) quedan como provisionales. Hojas etiquetadas listas para que Mauricio elija por nombre (`fotos-220i-lci/revision/hoja-*-etiquetada.jpg`): 23 fotos + cuadros de video + antes. En cuanto elija, se cambian y se sincroniza la vista previa.
+- **QA:** §12 y §20 actualizados a la historia única, §21 nueva (nada de "tócalo", "Ven a verlos", "dos veces", "Paso 2"; CSS `.spec-line` + `.single-photo`; cuatro etiquetas de sección). **qa-v30.js: 1078/1078.**
+
+## v4.0.2 — El 220i, con el LCI ya instalado (2026-11-25)
+
+Mauricio subió a Drive 11 videos y 23 fotos del 220i con el M LCI de Alcántara ya puesto. Revisión completa (notas en `fotos-220i-lci/revision/notas.md`): elegidas la cabina amplia IMG_8323, el primer plano frontal IMG_8309 y el video IMG_8329 (abrir la puerta y revelar la cabina, 7.2 s).
+
+- **Proyecto 220i, paso 2:** fuera la foto de catálogo con "Foto del instalado, en camino". Ahora: video real del instalado (MP4 1080×1920, 5 MB, autoplay silenciado en loop, con póster), las dos fotos reales, y la lista honesta de qué funciona: paletas y claxon funcionan, M1 y M2 no activan modos M en un 220i, volumen y crucero en verificación final. Sin mencionar módulo/kit/adaptador, como en público.
+- **Tarjetas del 220i (inicio y proyectos):** la foto ahora es el M LCI frontal instalado, no el M Competition.
+- **QA:** checks del paso 2 actualizados al estado real (nada de "en camino"; el conteo de fotos de catálogo pasa de 31 a 30 porque el paso 2 ya no usa la foto de catálogo). **qa-v30.js: 1072/1072.**
+
+## v4.0.1 — El copy ya no lo escribió un niño de primaria (2026-11-21)
+
+Mauricio revisó la vista previa v4.0 y se rió: "¿Qué es eso, Pecas? Hay muchas cosas que parece que lo escribió un niño de primaria". Tenía razón: el diagnóstico contó "en persona" 63 veces, "Monterrey" 133, "original" 126 y "volante" 486 en el fuente. Reescritura completa del copy visible, en ES y EN, sección por sección, en 4 agentes paralelos (inicio / catálogo-proyectos / 5 fichas / ATELIER-Firma-legal) y aplicación coordinada en el diccionario.
+
+- **Inicio:** reescritura exacta de héroe, buscador, volantes, antes/después, OEM, cómo funciona (ahora "Así de simple.", pasos 01/02/03), qué incluye, taller, FAQ y banda final. **Borradas 2 secciones enteras:** "¿Qué es el volante?" (definir qué es un volante a un dueño de BMW) y "Sin sorpresas" (su idea ya vive en OEM). También se borró `inc.p` (duplicaba `faq.a3`). El scroll del héroe ahora dice "Ver más" (antes "Baja ↓"). Corregido el dato viejo: la tarjeta del 220i ya no dice que "ahora" trae el M Competition — ahora dice que primero llevó el Competition y ahora lleva el M LCI de Alcántara (también el alt de la foto).
+- **Catálogo y proyectos:** Collection, finder (veredictos intactos, sin tocar), proyectos y los dos proyectos reescritos; el 220i también corregido ahí ("su primer cambio fue el M Competition", ya no "ahora trae el M Competition"). "Original" quedó en cero en las 5 páginas.
+- **Las 5 fichas:** "Qué incluye" unificado, encabezados con idea ("Sigue explorando la Collection." — el anterior "Los otros cuatro." además estaba mal, solo se muestran tres tarjetas), la línea honesta de M1/M2 se conserva. Origen sigue siendo solo "OEM.".
+- **ATELIER / La Firma / legal / 404:** reescritura más pesada en ATELIER (formulario intacto en función); La Firma conserva la línea aprobada y el aviso de desarrollo; legal sin cambios de significado; 404 corta y humana.
+
+### Repetición, antes → después (grep -o -i, HTML+JS)
+| palabra | antes | después |
+|---|---|---|
+| en persona | 63 | **12** (guardia QA: ≤ 15) |
+| Monterrey | 133 | 70 (piso: insignia "Disponible en Monterrey" + pie "Monterrey · México") |
+| original | 126 | 14 |
+| volante | 486 | 259 (piso: URLs, rutas de assets, nombres de modelo y usos deliberados) |
+
+"En persona" queda 12 veces: 6 claves, cada una su único hogar en su página (FAQ venta, fit de Collection, fine print del finder, compatibilidad de los dos proyectos, FAQ de ATELIER). Para llegar a ≤ 15 hubo que cortar 3 más en coordinación: `wheel.inc.i2` pasó a "La revisión de tu auto" (igual que `inc.i2` del inicio — antes se repetía en las 5 fichas), `finder.v.estudio.text` y `terminos.pc` perdieron el "en persona".
+
+### Decisiones del coordinador (conflictos entre agentes)
+- **Insignia `avail`:** se queda "Disponible en Monterrey" (es información real — el volante está aquí — y el remedio Brabus de v4.0); se revirtieron los 5 badges de Inicio que un agente había dejado en "Disponible".
+- **Mensajes de WhatsApp:** se restauró el prefijo "IMPARE — " (el WhatsApp de Mauricio es el mismo de Zamcarlist; el prefijo es lo que distingue el origen del lead). Se conserva el "Hola," que añadió el agente.
+- **`alt.proj.220i`:** un agente lo puso como el Alcántara y otro como el Competition de noche. Se vio la foto (`assets/volante-220i-despues.webp`): es el Competition de piel, de noche. Vale la versión del Competition.
+- **`wheel.line.cs.long`:** vale la versión de las fichas ("…el de los M3 CS y M4 CSL"), no la corta del catálogo.
+
+### Bug encontrado al aplicar (no era copy, era real)
+`i18n.js` aplica las `META[page].title/desc` al `document.title` y a las 3 meta descriptions en cada cambio de idioma — así que las meta descriptions que los agentes reescribieron en el HTML estaban muertas en runtime: el diccionario las habría sobrescrito con los textos viejos ("Originales, de agencia", "volante por volante", "en persona" en ATELIER). Se sincronizaron las 12 descripciones META (y el título META de proyecto-x5-x6, que también difería del HTML) con los textos nuevos del HTML, con sus EN correspondientes. La QA ahora tiene un check que compara META contra HTML para que no vuelva a pasar.
+
+### QA (por script)
+- **qa-v30.js: 1069/1069** (1058 de v4.0 + 11 checks nuevos de v4.0.1: fuera "¿Qué es el volante?" y "Sin sorpresas", claves borradas del diccionario, fuera "Baja ↓" y "Tres pasos.", la tarjeta del 220i menciona Alcántara, guardia "en persona" ≤ 15, prefijo "IMPARE — " en los 5 mensajes, insignia con Monterrey, META = HTML). `node --check` pasa en `app.js` e `i18n.js`. Dos checks viejos se actualizaron al copy nuevo sin aflojarlos: el CTA del X5/X6 ahora dice "Ver el M Sport" (sigue yendo al M Sport) y la historia del 220i ahora dice "Llegó con el M Sport de fábrica" / "su primer cambio fue el M Competition".
+
+### Pendiente / para decidir (no se tocó)
+- **VIN:** la línea del buscador "¿No estás seguro? Manda tu VIN por WhatsApp" choca con la regla de nunca pedir VIN. Quedó como estaba (es texto de fitment del v4.0, no copy) — decide Mauricio si se quita o se deja.
+- Lo demás igual que v4.0: foto real del 220i con Alcántara D, número de WhatsApp de IMPARE, horarios/dirección de ATELIER, video del héroe, foto G20, instalados propios de X5/X6. Nada publicado.
+
+## v4.0 — Rediseño: sin precios, sin chat, WhatsApp + ES/EN (2026-11-21)
+
+Mauricio: "vayamos preparando ya la página para ya lanzarla". Reacomodo completo con las best practices de Mansory, Brabus, Techart, Shelby y ABT (investigación 2026-11-21), adaptadas a lo que los fundadores sí decidieron. Solo en la carpeta fuente (`v1.5/`): nada publicado, nada en GitHub, nada en la vista previa.
+
+- **Sin precios en ningún lado (orden de Mauricio):** los 30 montos `$` del HTML, los 5 `.price-row` de las fichas, la nota del pie en las 16 páginas y la sección "Precios de referencia" de Términos (ahora "Precios y cotización": no se publican precios, se cotiza por WhatsApp). En su lugar, remedio Brabus: insignia "Disponible en Monterrey" en los 5 volantes, qué incluye y cotización rápida por WhatsApp. Nunca un "contáctanos" pelón.
+- **Chat de la página: SE QUITA.** Un chat sin quien lo atienda es peor que no tenerlo; WhatsApp ES el chat. Borrados: `chat.js` (385 líneas, con su tabla de precios y sus respuestas), el bloque fab+panel de las 16 páginas, el CSS del chat (`styles.css`, ex l.861-875) y `qa-chat-v30.js` entero. El botón de sonido del héroe también se fue (lo cableaba `chat.js`); el `<video>` queda como slot pendiente, con su foto como póster, sin `<source>`.
+- **WhatsApp en todas partes:** un solo número constante, `WA_NUMBER = '528123884279'` en `i18n.js` — el de Mauricio (812 388 4279, el de Zamcarlist); el número de IMPARE sigue por confirmar y se cambia en una línea. Botón flotante verde (#25D366, abajo a la derecha, a 78 px despejando el sticky CTA), icono en el header, enlace en el footer, en el menú móvil y en el overlay, botón por volante (mensaje prellenado "IMPARE — me interesa el volante X, tengo un BMW [modelo/año]") y en el resultado del buscador (con serie/generación/año). Todos los mensajes prellenados empiezan con "IMPARE" y van en el idioma de la página.
+- **ES/EN con diccionario (`i18n.js`, nuevo):** ~230 claves ES/EN para todo el texto visible (nav, héroe, secciones, tarjetas, botones, formulario, pie, FAQ, veredictos del buscador, mensajes de WhatsApp, alt, placeholders, aria-labels, `<title>` y meta descripción). Toggle "ES | EN" arriba a la derecha, en el pie y en el menú móvil (también en el overlay que construye `app.js`). Auto-detección por idioma del navegador en la primera visita (es → ES, si no → EN); la elección se recuerda en `localStorage` ("impare-lang") y el toggle nunca vuelve a detectar. Cambio en la misma página, sin recargar ni cambiar la URL. `<html lang>` cambia a es-MX/en. Sin partir URLs por idioma (el sitio es noindex; eso queda para cuando importe el SEO). Nombres de volantes, códigos de chasis (F30/G20…), "IMPARE" y "ATELIER" no se traducen.
+- **Inicio, 13 secciones:** header (logo, nav, WhatsApp, ES|EN) → héroe (foto, titular "El volante lo cambia todo." intacto, fix de legibilidad v3.1.2 intacto; CTAs "Encontrar mi volante" → buscador compacto y WhatsApp) → buscador compacto (Serie → generación → año, salta a `finder.html?serie=&gen=&ano=`, más "¿No estás seguro? Manda tu VIN por WhatsApp") → grid de los 5 volantes (sin precios, con disponibilidad y WhatsApp por tarjeta) → antes/después (X5/X6 y 220i) → por qué original (la prueba es verlo en persona, sin números de parte) → cómo funciona en 3 pasos → qué incluye (volante OEM + revisión en persona + instalación en Monterrey) → "Sin sorpresas" (en lugar de una sección de garantía inventada) → taller (Monterrey, San Pedro, sin dirección ni horarios) → FAQ (5, sin preguntas de airbag/calefacción/coding: eso va a WhatsApp) → banda final "Ven a ver los volantes" (San Pedro + WhatsApp + ATELIER) → pie.
+- **Buscador, veredictos corregidos:** antes daba "Aplica en principio" a TODAS las series. Ahora: Serie 1/2/3/4 en F o G → "Aplica en principio"; X5/X6, Serie 5, Serie 6 (y Serie 7, X1–X4, Z4, Otro BMW) → "Por confirmar — se revisa caso por caso, mándanos tu VIN por WhatsApp" (el proyecto X5/X6 muestra UN instalado, no un veredicto general); MINI → "No aplica por ahora"; sin generación → "Por estudiar". El año solo se recoge para el resumen y el mensaje; nunca decide el veredicto. Sin checklists de funciones (los botones/paletas/calefacción del 220i no están verificados: nunca en público). El resultado termina en WhatsApp (prellenado) + ATELIER prefill; el enlace compartible (`history.replaceState`) y el deep-link `?serie=&gen=&ano=` se conservan. Si cambia el idioma con el resultado a la vista, el resultado se vuelve a redactar.
+- **Collection y fichas:** 5 volantes sin precios; insignia de disponibilidad; "Qué incluye"; botón WhatsApp por volante; "Me interesa" (Titanio, → ATELIER `?pieza=`) y "Revisar mi modelo" se conservan; línea de compatibilidad estándar ("Serie 1, 2, 3, 4, M3, M4 — generación G20 en adelante — y Serie F. X5, X6, Serie 5 y Serie 6: se revisa caso por caso."). Origen: "OEM." solo, como antes. Se quitaron: "los M más bravos" (×3), "El tope" (×~8, también de los meta), "desde que lo agarras", "el detalle que se nota sin gritar" → "el detalle que se nota", "Es el más escaso de los cinco", las líneas de calefacción/Driving Assistant y la de "la bolsa, los botones y las tapas se reutilizan" (proceso, nunca en público). La línea honesta de M1/M2 se conserva.
+- **Proyecto 220i, historia en dos pasos:** Paso 1 se queda (M Competition, foto nocturna real del instalado). Paso 2, nuevo: ahora el 220i lleva el M LCI de Alcántara, base plana — con la foto de CATÁLOGO del volante (`assets/volantes/volante-m-lci-flatbottom.webp`), claramente presentada como el volante mismo y con la línea honesta "Foto del instalado, en camino". Nunca se presenta una foto de catálogo como foto instalada. Proyecto X5/X6 se queda como está (M Sport, fotos de referencia + nota honesta).
+- **ATELIER, ahora chequeo físico por WhatsApp:** campos nombre (requerido), WhatsApp/teléfono (requerido), tu BMW modelo + año (requerido), volante de interés (select: los 5 + "Aún no lo sé"), mensaje (opcional). Sin campo de correo (no hay correo). Al enviar se abre WhatsApp con el mensaje ya armado; no hay estado falso de "enviado" — abrir WhatsApp ES la entrega. Nada se guarda en la página. Contratos de prefill intactos: `?pieza=` (5 valores exactos) y `?modelo=&gen=&ano=` (→ campo BMW). FAQ de precio reescrita (sin precio fijo: cotización por WhatsApp). San Pedro, sin dirección ni horarios.
+- **La Firma:** reescrita en palabras naturales — un negocio de Monterrey para retrofits y volantes. Sin nombres de fundadores, sin claims. Se conserva la línea aprobada "La idea es la misma: que cada auto se sienta hecho a tu medida." El aviso "Proyecto empresarial en desarrollo" se conserva.
+- **404 / Aviso / Términos:** sin chat, con toggle + WhatsApp en header/pie, sin precios. Términos §Precios reescrita (ver arriba). Aviso: el contacto ahora es WhatsApp o ATELIER.
+- **Pie nuevo en las 16 páginas:** "La compatibilidad se verifica por vehículo. Las fotos de los proyectos X5/X6 son de referencia y se cambiarán por fotos de nuestros propios instalados."
+- **CSS (`styles.css`, sección v4.0 al final, sin reescribir):** toggle de idioma, icono WhatsApp del header, flotante verde, insignias de disponibilidad, botón WhatsApp por tarjeta, envoltura de tarjeta (`.wheel-card-wrap`, el carrusel móvil ahora la usa), formulario compacto del buscador, "Qué incluye" del dossier, foto del Paso 2 del 220i, acciones del menú móvil. Borrados: CSS del chat y las reglas `.wheel-price` / `.price-row` (muertas). Se conserva: override del héroe v3.1.2, carrusel móvil (scroll-snap ≤700px), dossier con foto sticky, intro 2 s, hover solo dentro de `@media (hover:hover)`. `media.css` no se tocó.
+- **JS (`app.js`):** veredictos del buscador v4.0, buscador compacto de Inicio, ATELIER → compositor de WhatsApp, toggle + WhatsApp en el overlay del menú móvil, re-redactado del resultado al cambiar de idioma. Nada de router (siguen los `<a href="*.html">` normales). Código muerto del audit (§10) se dejó como estaba, salvo el comentario del handler de compartir ("precio de referencia").
+- **Conflictos con la investigación, resueltos (no se re-litigan):** sin checklist de funciones por volante (no verificado); sin "Desde $X" (Mauricio: sin precios); sin sección de garantía con duración (no inventada — "Sin sorpresas" en su lugar); sin URLs /es/ /en/ (diccionario ahora, URLs cuando importe el SEO); sin números de parte (no verificados); sin conteos de instalaciones ni "desde" (no verificados).
+
+### QA (por script)
+- **qa-v30.js: 1058/1058** (reescrita como QA v4.0: mueren los checks de precios y de chat; nuevos checks de sin-precios, sin-chat, toggle ×3 por página, WhatsApp ≥4 enlaces por página + flotante, i18n completo cargado en `vm` — cada clave `data-i18n*` existe en ES y EN, cada clave del diccionario se usa, ~230 claves —, veredictos v4.0, ATELIER por WhatsApp, 31 imgs de volantes 1400×1400). **qa-chat-v30.js: ELIMINADA** (63 casos, 100% obsoleta). `node --check` pasa en `app.js` e `i18n.js`. Sin navegador aquí: no hay prueba de consola en vivo; el smoke test es estático (node).
+- **Corrección en verificación (coordinador, 2026-11-21):** el build dejó 4 de los 5 Origen como "OEM, original de agencia/BMW" (ES y EN, diccionario + HTML), contra el estado aprobado v3.1.1, donde los 5 dicen solo "OEM.". Corregido a "OEM." en los 5 (10 valores del diccionario + 4 líneas HTML) y con 2 checks nuevos en la QA (HTML + diccionario). QA final: **1058/1058**.
+
+### Pendiente (no se puede hacer sin los fundadores o sin fotos)
+- Foto real del 220i con el M LCI Alcántara D instalado (la más importante; hoy solo la foto de catálogo, presentada como tal).
+- Número de WhatsApp de IMPARE — por mientras se usa el de Mauricio, 812 388 4279 (constante única `WA_NUMBER` en `i18n.js`).
+- Horarios y dirección de ATELIER/oficina San Pedro; video real del héroe (10 s); foto real G20 para el héroe; instalados propios de X5/X6 para sustituir las fotos de referencia.
+- Lanzamiento en vivo: sigue necesitando la palabra expresa de Mauricio. Esto es solo fuente.
+
+## v3.1.2 — El héroe se lee (2026-11-17)
+
+Mauricio: en la portada las letras no se alcanzaban a ver por la imagen, "alomejor un blur o transparencia". Causa: el M4 rojo a plena luz — el eyebrow Titanio se perdía sobre el cofre claro y el texto cruzaba zonas claras de la foto.
+- **Lo hecho (sin caja de cristal):** la sombra oscura del héroe, que ya existía, se hizo más profunda justo donde cae el texto (de .18/.08/.72 a .30/.20/.52/.86); el eyebrow pasó a Marfil (casi blanco, contrasta con el rojo); titular y párrafo llevan una sombra suave que los despega de la foto. No se puso un panel con blur porque taparía el auto y rompería el héroe estilo BMW — si Mauricio lo prefiere, se añade encima.
+- Titular, párrafo, botones, foto y video pendiente: sin cambios.
+
+### QA (por script)
+- **qa-v30.js: 762/762** (757 de v3.1.1 + 5 checks nuevos de v3.1.2: sombra profunda, eyebrow Marfil, sombra de texto en titular y párrafo, sin caja de cristal, titular sin cambios). **qa-chat-v30.js: 63/63.**
+
+## v3.1.1 — Fuera "las bolsas" + título que no se veía (2026-11-17)
+
+Mauricio revisó la vista previa v3.1 y marcó 2 cosas en la ficha del M Competition: (1) el título "M Competition · Piel" se veía cortado a la mitad, no se leía; (2) "Hasta las bolsas son OEM" — fuera: en Origen solo va OEM y ya.
+- **Origen:** la ficha del M Competition ahora dice solo `<li><strong>Origen:</strong> OEM.</li>`. Era la única página con la frase de las bolsas (las demás ya decían solo OEM).
+- **Título cortado:** causa encontrada — al abrir una ficha desde la tira de volantes, la vista previa conservaba la posición de scroll de la página anterior, así que la ficha abría ya bajada y el título quedaba cortado arriba. La corrección es que al cambiar de sección la vista siempre vuelva arriba del todo. En el sitio real esto no pasa (cada página carga desde arriba), es solo de la vista previa.
+
+### QA (por script)
+- **qa-v30.js: 757/757** (755 de v3.1 + 2 checks nuevos de v3.1.1: sin "bolsas" en ninguna página, origen del Competition es solo OEM). **qa-chat-v30.js: 63/63.**
+
+## v3.1 — Pulido de diseño (2026-11-17)
+
+Mauricio: "viendo las páginas, nuestro enfoque y los grandes negocios, ¿qué podríamos añadir que nos agregue valor?" — Pecas propuso 5 de negocio (WhatsApp real, garantía por escrito, agenda real, "desde $X", certificado OEM) y 5 de diseño; Mauricio pidió más de diseño y luego: "DALE CON lo que puedas". Lo que se pudo hacer sin decisiones de los fundadores:
+
+- **Ficha dossier por volante:** en las 5 fichas, "Me interesa este volante" ahora es el botón principal (Titanio sólido) y "Revisar mi modelo" pasa a enlace discreto. El precio de referencia tiene su propio renglón en Didone con números tabulares, en Titanio. En escritorio la columna de la foto queda fija al bajar mientras se leen los datos.
+- **Precios con voz propia en las tarjetas:** el precio de cada volante en Inicio, Collection y relacionados ahora va en Didone, con números tabulares, en Titanio oscuro (legible sobre Marfil).
+- **Carrusel en celular:** la tira de los 5 volantes en móvil ya no se apila: es un carrusel horizontal con arrastre (scroll-snap), estilo Apple. En computadora sigue la cuadrícula.
+- **Proyectos contados como historias:** cada proyecto suma un párrafo corto con hechos verificados. 220i: "Llegó con su volante M Sport original, el de todos los días. Salió con el M Competition de generación G ya montado: piel, brazos plateados, M1 y M2 rojos." X5/X6: "Es el primer antes y después que mostramos: la misma cabina, primero con su volante original y luego con un volante M Sport de generación G." Sin mencionar módulo, kit ni proceso.
+- **Auditoría honesta — lo que ya estaba y NO se tocó:** la medida de lectura ya es 65ch en todo el sitio; los separadores M ya van solo entre bloques grandes; el botón principal ya era Titanio sólido; la etiqueta "Aplica" del buscador ya era Titanio; el ritmo claro/oscuro ya existe (banda Marfil de ATELIER entre héroe y pie oscuros). La intro de 2 s se queda como la dejaron los fundadores.
+- **Pendiente de los fundadores (no se puede hacer sin ellos):** WhatsApp real de IMPARE (falta el número), garantía y reversibilidad por escrito (falta el texto aprobado), agenda real de ATELIER (falta quién recibe y qué días/horarios), precios finales (Edgard), foto real de los G20 para el héroe y video con sonido.
+
+### QA (por script)
+- **qa-v30.js: 755/755** (733 de v3.0.1 + 22 checks nuevos de v3.1: price-row en las 5 fichas, CTA "Me interesa" como botón principal, precio en Didone con tabular-nums, foto fija en escritorio, carrusel scroll-snap en móvil, historias con hechos verificados, intro intacta en 2 s). **qa-chat-v30.js: 63/63.**
+
 ## v3.0.1 — Los 7 puntos de Mauricio + chat blindado (2026-11-16)
 
 Mauricio revisó la vista previa v3.0 y marcó 7 puntos; dijo "anótalo, no hagas nada" y después, a las 22:54, dio la palabra: "haz los cambios y ajustes", lista para compartirla con Edgard, con QA y UX. Los 7, aplicados:

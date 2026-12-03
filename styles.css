@@ -325,7 +325,9 @@ h3.serif{font-size:clamp(1.5rem,2vw,2.2rem);line-height:1.12}
   padding:0 6px;border-radius:999px;background:var(--titanio);color:var(--obsidian);
   font-size:.72rem;font-weight:700;letter-spacing:0}
 
-/* Precio de referencia — siempre con su nota, nunca solo. */
+/* v4.0: sin precios en el sitio — estas reglas (.price, .price-amount,
+   .price-note) quedaron huérfanas y no las usa ningún HTML. Se dejan
+   por no tocar más de lo necesario; no se renderiza nada con ellas. */
 .price{margin:0}
 .price-amount{display:block;font-family:var(--serif);font-size:1.5rem;letter-spacing:-.02em;color:var(--marfil)}
 .price-note{display:block;font-size:.78rem;color:var(--faint);margin-top:2px}
@@ -830,7 +832,13 @@ html.js-ba-film .ba-film .ba-slider{margin-top:0}
 .wheel-photo img{width:100%;height:100%;object-fit:contain;display:block}
 .wheel-name{font-family:Didot,"Bodoni MT",Playfair Display,Georgia,serif;font-size:1.25rem;line-height:1.2}
 .wheel-line{font-size:.95rem;color:#534b43}
-.wheel-price{font-size:.85rem;color:#534b43;border-top:1px solid rgba(16,18,21,.12);padding-top:10px;margin-top:4px}
+.wheel-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:12px 0 2px}
+.wheel-price-now{font-family:Didot,"Bodoni MT",Playfair Display,Georgia,serif;font-size:1.6rem;line-height:1.1;color:#101215}
+.wheel-price-first{font-size:.92rem;color:#534b43}
+.wheel-price-card{display:block;font-family:Didot,"Bodoni MT",Playfair Display,Georgia,serif;font-size:1.15rem;line-height:1.2;color:#101215}
+.photo-pending{display:flex;align-items:center;justify-content:center;background:#e9e4db;color:#534b43;font-family:Didot,"Bodoni MT",Playfair Display,Georgia,serif;font-size:1.05rem;text-align:center;padding:24px}
+.wheel-detail-photo.photo-pending{aspect-ratio:1/1;min-height:220px}
+.photo-note{margin-top:10px;font-size:.9rem}
 .home-fit{padding:clamp(72px,11vw,150px) 0}
 .home-fit .shell{max-width:860px}
 .wheel-detail{display:grid;grid-template-columns:1fr;gap:32px;padding:clamp(48px,7vw,96px) 0}
@@ -858,18 +866,89 @@ html.js-ba-film .ba-film .ba-slider{margin-top:0}
 .project-photo{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:#fff}
 .project-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .ref-note{font-size:.85rem;color:#534b43;border:1px dashed rgba(183,161,135,.6);border-radius:12px;padding:12px 14px;margin-top:20px}
-/* Chat */
-.chat-fab{position:fixed;right:18px;bottom:78px;z-index:60;background:#101215;color:#F2EEE8;border:1px solid #B7A187;border-radius:999px;padding:13px 20px;font-size:.95rem;cursor:pointer;box-shadow:0 10px 30px rgba(16,18,21,.35)}
-.chat-panel{position:fixed;right:18px;bottom:134px;z-index:61;width:min(360px,calc(100vw - 36px));background:#F2EEE8;color:#101215;border:1px solid rgba(16,18,21,.14);border-radius:18px;box-shadow:0 24px 60px rgba(16,18,21,.35);overflow:hidden}
-.chat-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#101215;color:#F2EEE8}
-.chat-title{font-size:.95rem;letter-spacing:.04em}
-.chat-close{background:none;border:0;color:#F2EEE8;font-size:1.4rem;cursor:pointer;line-height:1}
-.chat-log{height:280px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.chat-msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:.92rem;line-height:1.45}
-.chat-msg.bot{background:#fff;border:1px solid rgba(16,18,21,.1);align-self:flex-start}
-.chat-msg.user{background:#101215;color:#F2EEE8;align-self:flex-end}
-.chat-msg a{color:inherit}
-.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(16,18,21,.12)}
-.chat-form input{flex:1;padding:11px 12px;border:1px solid rgba(16,18,21,.25);border-radius:10px;font:inherit;background:#fff;color:#101215;min-width:0}
-.chat-form button{padding:11px 16px;border:0;border-radius:10px;background:#101215;color:#F2EEE8;font:inherit;cursor:pointer}
-.chat-note{margin:0;padding:0 16px 14px;font-size:.78rem;color:#534b43}
+
+
+/* ---- v3.1 · Pulido de diseño (2026-11-17) ----
+   Solo lo que faltaba: el dossier en la ficha, el precio con voz propia
+   y el carrusel en celular. Lo demás ya estaba: la medida de lectura es
+   65ch en todo el sitio, los separadores M ya van solo entre bloques
+   grandes, el botón principal ya es Titanio sólido, la etiqueta "Aplica"
+   del buscador ya es Titanio y la intro de 2 s se queda como la dejaron
+   los fundadores. */
+@media (min-width:900px){.wheel-detail>.shell:first-child{position:sticky;top:96px}}
+@media (max-width:700px){
+  .wheel-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:10px}
+  .wheel-grid::-webkit-scrollbar{display:none}
+  .wheel-grid .wheel-card{flex:0 0 78%;scroll-snap-align:start}
+}
+
+/* ---- v3.1.2 · El héroe se lee (2026-11-17) ----
+   Mauricio: en la portada las letras no se alcanzan a ver por la foto.
+   La foto es un M4 rojo a plena luz: el Titanio del eyebrow se perdía
+   sobre el cofre y el texto cruzaba zonas claras. Sin caja de cristal
+   (taparía el auto y rompería el héroe estilo BMW): la sombra oscura
+   que ya existía se hace más profunda justo donde cae el texto, el
+   eyebrow pasa a Marfil (casi blanco, contrasta con el rojo) y el
+   titular y el párrafo llevan una sombra suave que los despega de
+   la foto. Si Mauricio prefiere el panel con blur, se añade encima. */
+.hero-banner-shade{background:linear-gradient(180deg,rgba(16,18,21,.30) 0%,rgba(16,18,21,.20) 42%,rgba(16,18,21,.52) 68%,rgba(16,18,21,.86) 100%)}
+.hero-banner-content .eyebrow{color:#F2EEE8;text-shadow:0 1px 10px rgba(16,18,21,.8),0 1px 3px rgba(16,18,21,.7)}
+.hero-banner-content h1{text-shadow:0 2px 22px rgba(16,18,21,.65),0 1px 6px rgba(16,18,21,.55)}
+.hero-banner-content p{text-shadow:0 1px 12px rgba(16,18,21,.8),0 1px 3px rgba(16,18,21,.6)}
+
+/* ---- v4.0 · Rediseño (2026-11-21) ----
+   Sin precios en ningún lado, sin widget de mensajes: WhatsApp es la
+   conversación (un solo número, WA_NUMBER en i18n.js). ES/EN con
+   diccionario (i18n.js).
+   Se conserva: override de legibilidad del héroe v3.1.2, carrusel móvil
+   del grid (≤700px, scroll-snap), dossier con foto sticky, intro 2 s,
+   M divider, hover solo dentro de @media (hover:hover). */
+.header-actions{display:flex;align-items:center;gap:16px}
+.wa-icon{display:inline-flex;align-items:center;gap:8px;color:var(--marfil);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;min-height:44px;white-space:nowrap}
+.wa-icon svg{color:#25D366;flex:none}
+.lang-toggle{display:inline-flex;align-items:center;gap:4px}
+.lang-toggle button{background:none;border:0;color:var(--muted);font:inherit;font-size:.74rem;letter-spacing:.08em;cursor:pointer;min-height:44px;min-width:44px;padding:0 4px}
+.lang-toggle button.active{color:var(--marfil);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--titanio)}
+.lang-toggle>span{color:var(--muted);font-size:.74rem}
+.wa-float{position:fixed;right:18px;bottom:78px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.4);text-decoration:none}
+.wa-float svg{width:28px;height:28px}
+.avail-badge{display:inline-block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#2e5c3a;background:rgba(46,92,58,.14);border:1px solid rgba(46,92,58,.4);border-radius:999px;padding:6px 12px;margin-top:4px}
+.wheel-card-wrap{display:flex;flex-direction:column;gap:10px}
+.wheel-card-wrap .wheel-card{flex:1}
+.wheel-wa{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #25D366;color:#25D366;border-radius:999px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:transparent}
+@media (hover:hover) and (pointer:fine){.wheel-wa:hover{background:rgba(37,211,102,.12)}}
+.button.button-wa{background:#25D366;border-color:#25D366;color:#fff}
+@media (hover:hover) and (pointer:fine){.button.button-wa:hover{background:#1fb857;border-color:#1fb857}}
+.home-finder,.home-oem,.home-how,.home-inc,.home-ss,.home-ws{padding:clamp(72px,11vw,150px) 0}
+.home-finder .shell,.home-oem .shell,.home-how .shell,.home-inc .shell,.home-ss .shell,.home-ws .shell{max-width:860px}
+.home-ba .shell{max-width:1080px}
+.home-finder-form{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.home-finder-form .button{grid-column:1/-1;justify-self:start}
+.wheel-included{margin-top:28px}
+.wheel-included h3{font-size:1.05rem;margin:0 0 6px}
+.wheel-included ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wheel-included li{border-top:1px solid rgba(183,161,135,.35);padding-top:8px;font-size:.95rem}
+.project-video{max-width:420px;margin:28px auto 0;border-radius:20px;overflow:hidden;background:#101215}
+.project-video video{width:100%;height:auto;display:block}
+/* ---- v4.0.3 · Brabus/Mansory (2026-11-26) ----
+   Línea de datos al inicio del proyecto (como Brabus: cifras primero)
+   y foto única del volante con su pie. */
+.spec-line{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.single-photo{max-width:420px;margin:28px auto 0}
+.single-photo img{width:100%;height:auto;display:block;border-radius:16px}
+.single-photo figcaption{margin-top:10px;font-size:.9rem;color:#534b43}
+.field--error select{border:2px solid #534b43}
+.menu-panel .lang-toggle{padding:8px 0}
+.menu-overlay-actions{display:flex;flex-direction:column;gap:18px;margin-top:32px}
+.menu-overlay-actions .menu-wa{font-size:1.1rem;color:var(--marfil);text-decoration:none}
+.menu-overlay-actions .lang-toggle button{font-size:.9rem}
+.footer-wa{color:var(--marfil);text-decoration:none}
+@media (max-width:700px){
+  .wheel-grid .wheel-card-wrap{flex:0 0 78%;scroll-snap-align:start}
+  .home-finder-form{grid-template-columns:1fr}
+  .home-finder-form .button{justify-self:stretch}
+}
+@media (max-width:900px){
+  .header-actions{gap:10px}
+  .header-actions .wa-icon span{display:none}
+}
