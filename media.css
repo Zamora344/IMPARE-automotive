@@ -13,14 +13,26 @@
   .menu-toggle { display: inline-block; }
   .wa-icon span.wa-label { display: none; }
   .hero-editorial { grid-template-columns: 1fr; gap: 28px; padding-top: 48px; }
-  .hero-editorial .hero-photo { order: -1; aspect-ratio: 4 / 3; }
+  .hero-editorial .hero-photo { order: 2; aspect-ratio: 4 / 3; }
   .hero-editorial .hero-photo img { object-position: center 28%; }
   .principles { grid-template-columns: 1fr; gap: 28px; }
   .wheel-row { grid-template-columns: 1fr; gap: 24px; padding: 36px 0; }
   .wheel-row.flip .wheel-photo-wrap { order: 0; }
-  .wheel-detail { grid-template-columns: 1fr; gap: 28px; }
+  .wheel-detail { display: flex; flex-direction: column; gap: 24px; }
+  .wheel-copy { display: contents; }
+  .wheel-copy > .eyebrow { order: 1; }
+  .wheel-copy > h1 { order: 2; }
+  .wheel-detail-photo { order: 3; }
+  .wheel-copy > .wheel-price-block { order: 4; }
+  .wheel-copy > .button-row { order: 5; }
+  .wheel-copy > .incl-summary { order: 6; }
+  .wheel-copy > .avail { order: 7; }
+  .wheel-copy > .wheel-data { order: 8; }
   .wheel-detail-photo { position: static; }
   .project-list { grid-template-columns: 1fr; }
+  .project-card--featured { grid-template-columns: 1fr; }
+  .project-card--featured img { height: 220px; min-height: 0; }
+  .project-card--featured .project-body { padding: 22px 24px 26px; }
   .detail-grid { grid-template-columns: 1fr 1fr; }
   .form-grid { grid-template-columns: 1fr; }
   .form-grid .field.span-2 { grid-column: span 1; }
@@ -33,6 +45,16 @@
 
 /* ---------- ≤ 640px ---------- */
 @media (max-width: 640px) {
+  .top { gap: 12px; padding: 12px 16px; }
+  .wa-icon { padding: 8px; }
+  .collection-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .collection-grid .wheel-card { padding: 12px; }
+  .collection-grid .wheel-name { font-size: 1.05rem; }
+  .collection-grid .wheel-line { font-size: .84rem; }
+  .collection-grid .wheel-price-card { font-size: 1.05rem; }
+  .ba-pair { grid-template-columns: 1fr; }
+  body.has-sticky .wa-float { bottom: 78px; }
+  body.has-sticky .to-top { bottom: 142px; }
   .wheel-grid { grid-template-columns: 1fr; }
   .detail-grid { grid-template-columns: 1fr; }
   .finder-opts { grid-template-columns: 1fr 1fr; }
