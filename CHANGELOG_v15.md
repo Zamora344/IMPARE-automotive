@@ -1,3 +1,28 @@
+## v4.1.3 — Foto de estudio del M Sport M1/M2, a la primera (2026-12-03)
+
+El volante 2 es el mismo que el 1, solo con los botones M1 y M2 en rojo. El prompt para ChatGPT fue justo eso: tomar la foto aprobada del volante 1 y agregarle únicamente el M1 y el M2, sin tocar nada más.
+
+- **M Sport M1/M2 ya tiene su foto LCI:** estudio en fondo blanco 1400×1400 — el mismo volante que el 1 (piel, brazos plateados, raya roja, fondo plano suave, celosía, botones estándar, paletas plateadas, bolsa puesta) más los botones M1 y M2 en rojo. Sin botón MODE, sin carbono, sin costura tricolor. Salió bien al primer intento.
+- **La nota de foto provisional desaparece de todo el sitio:** ya ningún volante la usa, así que se quitó la nota de la ficha del M Sport M1/M2 y se borró su clave del diccionario (ES+EN). Los 4 volantes ya tienen foto de estudio.
+- **QA:** qa-v30.js a v4.1.3 (nuevo chequeo de foto de estudio del M Sport M1/M2; el chequeo de la nota provisional pasa a verificar que no queda en ningún lado y que la clave ya no existe). **qa-v30.js: 1001/1001.**
+
+## v4.1.2 — Foto de estudio del M Sport LCI, la correcta (2026-12-03)
+
+Los renders de la página para los volantes 1 y 2 eran pre-LCI (2024 y anteriores); los volantes reales de Edgard son LCI 2025+ (fondo plano, radio tipo celosía, raya roja). Mauricio lo detectó y pidió la foto de estudio del volante 1, generada con ChatGPT a partir de la foto real y de referencias de internet.
+
+- **M Sport ya tiene su foto LCI:** estudio en fondo blanco 1400×1400 — piel, brazos plateados, raya roja a las 12, botones estándar (RESUME, CANCEL, SET, LIM), paletas plateadas, bolsa puesta con el logo de BMW, distintivo M. Sin M1/M2. La nota "Foto provisional" desaparece de su ficha; la del M Sport M1/M2 sigue, su foto está pendiente.
+- **Tres intentos hasta dar con la forma:** v1 salió con el aro redondo (pre-LCI); v2 con el fondo plano pero demasiado marcado, línea recta con ángulos duros; v3 es el punto medio correcto — achatado suave con esquinas redondeadas, como la foto del M340i de referencia. Mauricio corrigió la v2; Pecas la había aprobado demasiado rápido. Los intentos quedan en `referencias-lci/` (v1, v2 rechazadas, v3 aprobada).
+- **QA:** qa-v30.js a v4.1.2 (el chequeo de la nota provisional pasa a cubrir solo el M Sport M1/M2; nuevo chequeo de foto de estudio del M Sport). **qa-v30.js: 1000/1000.**
+
+## v4.1.1 — Foto de estudio del M Performance + corrección del texto alternativo (2026-12-03)
+
+ChatGPT subió dos commits al repositorio (09:41 y 09:53, autor Zamora344) sobre la rama v4.1.0, y los empujó a main y a v4.1.0 — el sitio en vivo ya sirve este contenido. Pecas trajo los cambios a la fuente (`v1.5/`), corrigió un detalle y actualizó el QA.
+
+- **M Performance ya tiene foto:** estudio en fondo blanco 1400×1400 — piel, radios de fibra de carbono, botones M1/M2 en rojo, paletas de cambio, raya roja a las 12. El placeholder "Fotografía en producción" desaparece de las 6 páginas donde estaba (inicio, Collection, las 4 fichas y su propia ficha).
+- **Las 4 fotos normalizadas a 1400×1400** (antes la del M Performance venía en 1254×1254). M Sport y M Sport M1/M2 siguen SIN raya roja: la nota "Foto provisional" sigue vigente para esos dos; la raya sigue pendiente.
+- **Corrección de Pecas (regla dura):** los textos alternativos que puso ChatGPT decían "bolsa de aire" — eso es copy interno, nunca público. Se quitó de los 6 textos y se pasaron al diccionario (`alt.performance` y `alt.performance.detail`, ES+EN) con `data-i18n-alt`, como las demás fotos. Se borró la clave `wheel.photo.pending`, que ya nadie usaba. Los atributos width/height se corrigieron a 1400.
+- **QA:** qa-v30.js a v4.1.1 (el chequeo del placeholder pasa a chequeo de foto real; el conteo de imágenes del catálogo sube de 18 a 24). **qa-v30.js: 999/999.**
+
 ## v4.1.0 — Catálogo real de 4 volantes con precios de Edgard (2026-11-30)
 
 Mauricio ordenó (30 Nov ~23:18) que el catálogo sean solo los 4 volantes reales que tiene Edgard, con sus precios públicos. Sustituye la regla v4.0 de no mostrar precios — estos son precios reales, no inventados.
