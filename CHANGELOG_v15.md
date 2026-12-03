@@ -1,3 +1,17 @@
+## v5.1.2 — Tercera ronda de correcciones (2026-12-03)
+
+Siete defectos de la verificación con navegador en el preview de v5.1.1, en la misma rama `mejora/v5.1`. Sin publicar en vivo en esta entrega.
+
+- **D1 CTA a Finder:** el CTA principal de las 4 fichas ya no abre WhatsApp: ahora es `finder.html?volante=<clave>` (m-sport, m-sport-m1-m2, m-performance, m-custom-alcantara), clase `button` (no `button-wa`), sin `target="_blank"` ni `data-wa`, rótulo «Consultar compatibilidad» intacto. El enlace fantasma «¿Le queda a mi BMW?» sigue al mismo Finder. **Pendiente:** el tap al botón de WhatsApp del Finder en el in-app no está verificado (riesgo residual: mismo patrón `wa.me` + `target="_blank"` que el CTA viejo).
+- **D2 Primera vista móvil de ficha:** el `button-row` se mueve en el DOM justo después del bloque de precio y antes del `incl-summary` en las 4 fichas; en `media.css` ≤640px la foto se limita a `max-height: 300px` y se reducen márgenes/gaps. Presupuesto de altura a 390×844: 749 px con h1 a 1 línea, 796 con h1 a 2 líneas, caso pesimista 823 ≤ 844. Escritorio sin cambios.
+- **D3 Píldora:** hallazgo — en v5.1 NO hay píldora en las 4 fichas (en v5.0 sí la había): lo del teléfono en ficha pudo ser caché viejo; en el Finder sí estaba y el observador no vigilaba `.result-row`/`.result-tag`. Fix en 3 capas: (1) `app.js` elimina la píldora del DOM en móvil en fichas (`data-page` volante-*) y Finder; (2) `media.css` ≤768px `display:none` a `.sticky-cta` en esas páginas por clase de body; (3) el observador vigila además `.incl-summary`, `.result-row`, `.result-tag`, `.finder-step` y otros. **Hipótesis sin tocar:** el círculo verde `.wa-float` (52 px, fijo abajo-derecha) podría ser el que tapa el extremo de líneas en ficha — queda constancia, no se tocó en esta ronda.
+- **D4 «ES» invisible:** el «ES» era el overlay construido por JS (`app.js`), que caía en la regla base de cabecera (tinta Obsidiana sobre fondo Obsidiana, 1:1); fix con reglas `.menu-overlay .lang-toggle` y las mismas en `.footer` (activo en Marfil, inactivo en Marfil atenuado).
+- **D5 Lazy:** `loading="lazy"` quitado de las 12 ampliaciones de «El detalle» (3 por ficha); las ruedas relacionadas conservan lazy (3 por ficha). La regla A2 de v5.1.1 (6 lazy por ficha) queda sustituida por esta.
+- **D6 Cabecera opaca:** fondo sólido `var(--marfil)`, sin `backdrop-filter`; retirada la llamada `liquidGlass(nav, …)` en `app.js` que lo reinyectaba. `liquid-glass.js` se conserva como utilidad, sin uso en la cabecera.
+- **D7 ATELIER opcional:** etiqueta `atelier.f.pres` → «Tu presupuesto (opcional)» / «Your budget (optional)», fallback en `atelier.html:91`; el campo sigue sin `required`; «Lo vemos en persona» intacto.
+- **Pendiente:** la prueba en el iPhone requiere recarga forzada por el caché viejo (píldora pre-A1); la verificación visual real a 390 px la hará el padre después con el navegador del dispositivo.
+- **QA:** qa-v5.1.js con §24 nuevo (D1–D7) y el check A2 actualizado a la regla D5.
+
 ## v5.1.1 — Segunda ronda de correcciones (2026-12-03)
 
 Inspección visual del 220i (23 fotos de `fotos-220i-lci/originales/`): el MISMO volante M Competition de Alcántara LCI en todas; el único archivo incorrecto era `assets/volante-220i-despues.webp` (pre-LCI circular de piel con M1/M2, origen no acreditado como este 220i). Correcciones de Mauricio + 5 defectos de la verificación con navegador, en la misma rama `mejora/v5.1`. Sin publicar en vivo en esta entrega.

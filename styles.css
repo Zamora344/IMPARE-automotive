@@ -90,12 +90,16 @@ section.tight { padding: clamp(48px, 7vw, 88px) 0; }
 .paper-band { background: var(--paper); }
 
 /* ---------- Header ---------- */
+/* V5.1.2 D6: cabecera COMPLETAMENTE opaca. Antes: fondo Marfil al 92%
+   + blur(12px) y, por JS, liquid glass sobre .top: al bajar se
+   transparentaba el contenido detrás (texto y foto tras el logotipo).
+   Ahora fondo sólido Marfil y sin backdrop-filter; el liquid glass de
+   la cabecera se retiró también en app.js. */
 .top {
   position: sticky; top: 0; z-index: 100;
   display: flex; align-items: center; gap: 20px;
   padding: 14px clamp(20px, 4vw, 60px);
-  background: rgba(242, 238, 232, .92);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  background: var(--marfil);
   border-bottom: 1px solid var(--line);
 }
 .logo {
@@ -373,6 +377,12 @@ section.tight { padding: clamp(48px, 7vw, 88px) 0; }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; border-top: 1px solid var(--dark-line); padding-top: 24px; font-size: .86rem; color: var(--dark-muted); }
 .footer-bottom a { color: var(--dark-muted); text-decoration: none; }
 .footer-wa { color: var(--dark-ink); font-weight: 600; }
+/* V5.1.2 D4 (misma clase de defecto que el overlay): el pie también es
+   fondo Obsidiana y su selector de idioma caía en la regla base de
+   cabecera (tinta oscura sobre fondo oscuro). Activo en Marfil,
+   inactivo en Marfil atenuado. */
+.footer .lang-toggle button { color: var(--dark-muted); }
+.footer .lang-toggle button.active, .footer .lang-toggle button[aria-pressed="true"] { color: var(--dark-ink); font-weight: 700; }
 
 /* ---------- Flotantes ---------- */
 .sticky-cta {
@@ -470,6 +480,17 @@ html.js details.menu { display: none; }
 .menu-overlay-actions { margin-top: auto; display: flex; flex-direction: column; gap: 14px; }
 .menu-overlay-actions .menu-wa { color: var(--dark-ink); font-weight: 600; text-decoration: none; }
 .menu-overlay-note { color: var(--dark-muted); font-size: .86rem; }
+/* V5.1.2 D4: el menú que se abre en el teléfono es este overlay
+   construido por JS (app.js), NO el <details> .menu-panel. El overlay
+   no tenía regla propia de idioma y caía en la regla base de cabecera
+   (.lang-toggle button[aria-pressed="true"] { color: var(--ink) }):
+   tinta Obsidiana #101215 sobre fondo Obsidiana #101215 = «ES» invisible
+   (contraste 1:1). La regla de .menu-panel (~línea 447) sí era correcta
+   — --dark-ink ES Marfil #F2EEE8 — pero no aplica a este overlay.
+   Activo en Marfil, inactivo en Marfil atenuado; la cabecera (fondo
+   claro, tinta oscura) no se toca. */
+.menu-overlay .lang-toggle button { color: var(--dark-muted); }
+.menu-overlay .lang-toggle button.active, .menu-overlay .lang-toggle button[aria-pressed="true"] { color: var(--dark-ink); font-weight: 700; }
 
 
 /* ---------- v5.1 ---------- */
