@@ -13,8 +13,8 @@
   .menu-toggle { display: inline-block; }
   .wa-icon span.wa-label { display: none; }
   .hero-editorial { grid-template-columns: 1fr; gap: 28px; padding-top: 48px; }
-  .hero-editorial .hero-photo { order: -1; }
-  .hero-editorial .hero-photo img { aspect-ratio: 4 / 3; object-position: center 28%; }
+  .hero-editorial .hero-photo { order: -1; aspect-ratio: 4 / 3; }
+  .hero-editorial .hero-photo img { object-position: center 28%; }
   .principles { grid-template-columns: 1fr; gap: 28px; }
   .wheel-row { grid-template-columns: 1fr; gap: 24px; padding: 36px 0; }
   .wheel-row.flip .wheel-photo-wrap { order: 0; }
