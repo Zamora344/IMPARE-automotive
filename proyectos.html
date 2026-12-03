@@ -29,7 +29,7 @@
 
 <header class="top">
   <a class="logo" href="index.html" aria-label="IMPARE, ir al inicio">IMPARE</a>
-  <nav aria-label="Navegación principal" class="desktop-nav">
+  <nav data-i18n-aria="nav.main.aria" aria-label="Navegación principal" class="desktop-nav">
     <a href="index.html" data-i18n="nav.inicio">Inicio</a>
     <a href="collection.html" data-i18n="nav.collection">Collection</a>
     <a href="proyectos.html" aria-current="page" data-i18n="nav.proyectos">Proyectos</a>
@@ -42,7 +42,7 @@
   </div>
   <details class="menu">
     <summary data-i18n="menu.summary">Menú</summary>
-    <nav class="menu-panel" aria-label="Menú móvil">
+    <nav class="menu-panel" data-i18n-aria="nav.mobile.aria" aria-label="Menú móvil">
       <a href="index.html" data-i18n="nav.inicio">Inicio</a>
       <a href="collection.html" data-i18n="nav.collection">Collection</a>
       <a href="proyectos.html" aria-current="page" data-i18n="nav.proyectos">Proyectos</a>
@@ -60,17 +60,17 @@
       <span class="eyebrow" data-i18n="proj.kicker">Proyectos</span>
       <h1 class="serif" data-i18n="proj.h1">Dos cabinas, dos historias.</h1>
       <p class="lede" data-i18n="proj.p">Un proyecto documentado, foto por foto, y una referencia de lo que la generación G hace en una X5/X6.</p>
-      <div class="project-list" style="margin-top:48px">
-        <a class="project-card reveal" href="proyecto-220i.html">
-          <img src="assets/volante-220i-lci-frontal.webp" width="1600" height="2133" alt="Cabina del BMW 220i con el volante M Competition de Alcántara" data-i18n-alt="alt.p220.frontal" loading="lazy">
+      <div class="project-list project-list--featured" style="margin-top:48px">
+        <a class="project-card project-card--featured" href="proyecto-220i.html">
+          <img src="assets/volante-220i-lci-frontal.webp" width="1600" height="2133" alt="Cabina del BMW 220i con el volante M Competition de Alcántara" data-i18n-alt="alt.p220.frontal">
           <span class="project-body">
             <span class="tag-doc" data-i18n="proj.tag.doc">Proyecto documentado</span>
             <h3 class="serif" data-i18n="proj.c220.h">El 220i, con el M Competition de Alcántara</h3>
             <p data-i18n="proj.c220.p">Un 220i M Sport 2021: llegó con el M Sport de fábrica, hoy lleva el M Competition de Alcántara.</p>
           </span>
         </a>
-        <a class="project-card reveal" href="proyecto-x5-x6.html">
-          <img src="assets/despues.webp" width="1200" height="800" alt="Cabina de una X5/X6 con un volante M de generación G" data-i18n-alt="alt.x6.despues" loading="lazy">
+        <a class="project-card project-card--x6" href="proyecto-x5-x6.html">
+          <img src="assets/despues.webp" width="1200" height="800" alt="Cabina de una X5/X6 con un volante M de generación G" data-i18n-alt="alt.x6.despues">
           <span class="project-body">
             <span class="tag-ref" data-i18n="proj.tag.ref">Imagen de referencia</span>
             <h3 class="serif" data-i18n="proj.cx6.h">La generación G, en una X5/X6</h3>
@@ -87,7 +87,7 @@
   <div class="shell">
     <div class="footer-top">
       <span class="ftlogo">IMPARE</span>
-      <nav aria-label="Secciones">
+      <nav data-i18n-aria="footer.nav.sections" aria-label="Secciones">
         <a href="index.html" data-i18n="nav.inicio">Inicio</a>
         <a href="collection.html" data-i18n="nav.collection">Collection</a>
         <a href="proyectos.html" data-i18n="nav.proyectos">Proyectos</a>
@@ -97,7 +97,7 @@
     </div>
     <p class="footer-note" data-i18n="footer.note">La compatibilidad se verifica por vehículo. Las fotos de los proyectos X5/X6 son de referencia y se cambiarán por fotos de nuestros propios instalados.</p>
     <div class="footer-bottom">
-      <nav aria-label="Avisos">
+      <nav data-i18n-aria="footer.nav.notices" aria-label="Avisos">
         <a href="aviso-privacidad.html" data-i18n="footer.aviso">Aviso de privacidad</a>
         <a href="terminos.html" data-i18n="footer.terminos">Términos</a>
       </nav>
@@ -109,10 +109,9 @@
     </div>
   </div>
 </footer>
-<a class="sticky-cta" href="atelier.html" data-i18n="sticky.cta">Hablar de mi proyecto</a>
 <a class="wa-float" data-wa="generic" href="https://wa.me/528123884279" target="_blank" rel="noopener" data-i18n-aria="wa.aria" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
 <div class="scroll-progress" aria-hidden="true"></div>
-<button class="to-top" type="button" data-to-top aria-label="Volver arriba">↑</button>
+<button class="to-top" type="button" data-to-top data-i18n-aria="footer.top" aria-label="Volver arriba">↑</button>
 <div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <figure><img alt=""><figcaption></figcaption><div class="lightbox-count"></div></figure>
   <button type="button" class="lightbox-close" data-i18n-aria="lightbox.close.aria" aria-label="Cerrar">✕</button>

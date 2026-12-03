@@ -29,7 +29,7 @@
 
 <header class="top">
   <a class="logo" href="index.html" aria-label="IMPARE, ir al inicio">IMPARE</a>
-  <nav aria-label="Navegación principal" class="desktop-nav">
+  <nav data-i18n-aria="nav.main.aria" aria-label="Navegación principal" class="desktop-nav">
     <a href="index.html" data-i18n="nav.inicio">Inicio</a>
     <a href="collection.html" data-i18n="nav.collection">Collection</a>
     <a href="proyectos.html" data-i18n="nav.proyectos">Proyectos</a>
@@ -42,7 +42,7 @@
   </div>
   <details class="menu">
     <summary data-i18n="menu.summary">Menú</summary>
-    <nav class="menu-panel" aria-label="Menú móvil">
+    <nav class="menu-panel" data-i18n-aria="nav.mobile.aria" aria-label="Menú móvil">
       <a href="index.html" data-i18n="nav.inicio">Inicio</a>
       <a href="collection.html" data-i18n="nav.collection">Collection</a>
       <a href="proyectos.html" data-i18n="nav.proyectos">Proyectos</a>
@@ -60,6 +60,7 @@
       <span class="eyebrow" data-i18n="finder.eyebrow">Compatibilidad</span>
       <h1 class="serif" data-i18n="finder.h1">¿Le queda a mi BMW?</h1>
       <p class="lede" data-i18n="finder.p">Tres preguntas, una respuesta honesta: cuáles de los cuatro volantes le quedan a tu BMW.</p>
+      <p class="fine-print" id="finder-chosen" hidden><span data-i18n="finder.wheel.chosen">Volante elegido:</span> <strong id="finder-chosen-name"></strong></p>
 
       <form id="finder-form" class="finder-steps" style="margin-top:48px" novalidate>
         <div class="finder-step" data-step="1">
@@ -132,6 +133,7 @@
             <span class="result-tag" data-result-tag></span>
           </div>
         </div>
+        <p class="fine-print" data-i18n="finder.controls.note">Los mandos que trae cada pieza no son funciones verificadas en tu auto: se confirman en persona, antes de instalar.</p>
         <div class="button-row">
           <a class="button button-wa" data-wa="finder" href="https://wa.me/528123884279" target="_blank" rel="noopener" data-i18n="finder.r.cta">Consultar por WhatsApp</a>
           <button type="button" class="button-ghost" data-finder-reset data-i18n="finder.reset">Volver a empezar</button>
@@ -146,7 +148,7 @@
   <div class="shell">
     <div class="footer-top">
       <span class="ftlogo">IMPARE</span>
-      <nav aria-label="Secciones">
+      <nav data-i18n-aria="footer.nav.sections" aria-label="Secciones">
         <a href="index.html" data-i18n="nav.inicio">Inicio</a>
         <a href="collection.html" data-i18n="nav.collection">Collection</a>
         <a href="proyectos.html" data-i18n="nav.proyectos">Proyectos</a>
@@ -156,7 +158,7 @@
     </div>
     <p class="footer-note" data-i18n="footer.note">La compatibilidad se verifica por vehículo. Las fotos de los proyectos X5/X6 son de referencia y se cambiarán por fotos de nuestros propios instalados.</p>
     <div class="footer-bottom">
-      <nav aria-label="Avisos">
+      <nav data-i18n-aria="footer.nav.notices" aria-label="Avisos">
         <a href="aviso-privacidad.html" data-i18n="footer.aviso">Aviso de privacidad</a>
         <a href="terminos.html" data-i18n="footer.terminos">Términos</a>
       </nav>
@@ -171,7 +173,7 @@
 <a class="sticky-cta" href="atelier.html" data-i18n="sticky.cta">Hablar de mi proyecto</a>
 <a class="wa-float" data-wa="generic" href="https://wa.me/528123884279" target="_blank" rel="noopener" data-i18n-aria="wa.aria" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
 <div class="scroll-progress" aria-hidden="true"></div>
-<button class="to-top" type="button" data-to-top aria-label="Volver arriba">↑</button>
+<button class="to-top" type="button" data-to-top data-i18n-aria="footer.top" aria-label="Volver arriba">↑</button>
 <div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <figure><img alt=""><figcaption></figcaption><div class="lightbox-count"></div></figure>
   <button type="button" class="lightbox-close" data-i18n-aria="lightbox.close.aria" aria-label="Cerrar">✕</button>

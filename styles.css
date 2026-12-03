@@ -25,8 +25,14 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; scroll-padding-top: 88px; }
+/* A3 (v5.1.1): la cabecera fija (.top, ~65px) recortaba los titulares al
+   navegar desde el menú (La Firma). 88px de aire para el ancla y para
+   #main y los h1/h2 de sección. */
+#main { scroll-margin-top: 88px; }
+main h1, main h2 { scroll-margin-top: 88px; }
 body {
+  overflow-x: hidden; overflow-x: clip;
   margin: 0;
   background: var(--marfil);
   color: var(--ink);
@@ -35,7 +41,6 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
-body.leaving { opacity: 0; transition: opacity .18s ease; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
@@ -53,6 +58,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 .shell { width: var(--shell); margin-inline: auto; }
 .muted { color: var(--muted); }
+
+/* Los hijos de las rejillas nunca empujan la página más allá del viewport. */
+.hero-editorial > *, .wheel-detail > *, .wheel-row > *, .wheel-grid > * { min-width: 0; }
 
 /* ---------- Tipografía editorial ---------- */
 .serif { font-family: var(--serif); font-weight: 400; line-height: 1.08; letter-spacing: -.01em; }
@@ -152,14 +160,26 @@ section.tight { padding: clamp(48px, 7vw, 88px) 0; }
 }
 .hero-editorial h1 { font-size: clamp(2.9rem, 6.6vw, 5.2rem); }
 .hero-editorial h1 em { font-style: italic; color: var(--titanio-deep); }
-.hero-photo { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 4px; }
+/* El aspect-ratio vive en el figure (contenedor, regla v5.0); el recorte
+   (overflow) vive solo en .ratio-frame, el envoltorio de la imagen, para
+   que el figcaption —fuera del recorte— se vea siempre. El figure es
+   columna flex: la imagen toma lo que queda y el pie queda dentro de la
+   caja del ratio. Con object-fit: cover el volante conserva su tamaño
+   visual; solo se recorta un poco más en vertical. */
+.hero-photo { margin: 0; aspect-ratio: 3 / 4; display: flex; flex-direction: column; }
 .hero-photo img {
   width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
 }
 .hero-photo figcaption { font-size: .82rem; color: var(--muted); margin-top: 12px; }
-.hero-band { margin: 0; aspect-ratio: 5 / 3; overflow: hidden; border-radius: 4px; }
+.hero-band { margin: 0; aspect-ratio: 5 / 3; display: flex; flex-direction: column; }
 .hero-band img { width: 100%; height: 100%; object-fit: cover; }
 .hero-band figcaption { font-size: .82rem; color: var(--muted); margin-top: 12px; }
+.ratio-frame { flex: 1 1 auto; min-height: 0; overflow: hidden; border-radius: 4px; background: var(--marfil); }
+.dark-band .ratio-frame { background: rgba(242, 238, 232, .08); }
+.hero-photo, .hero-band { background: var(--marfil); }
+.dark-band .hero-band { background: rgba(242, 238, 232, .08); }
+.ba-pair img, .project-full { background: var(--marfil); }
+.ratio-frame > picture { display: block; height: 100%; }
 
 /* ---------- Principios ---------- */
 .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 48px); }
@@ -219,7 +239,7 @@ section.tight { padding: clamp(48px, 7vw, 88px) 0; }
 .wheel-facts li { padding: 12px 0; border-top: 1px solid var(--line); font-size: .97rem; }
 .wheel-facts li:last-child { border-bottom: 1px solid var(--line); }
 .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.detail-grid figure { margin: 0; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 4px; }
+.detail-grid figure { margin: 0; aspect-ratio: 1 / 1; display: flex; flex-direction: column; }
 .detail-grid img {
   width: 100%; height: 100%; object-fit: cover;
   background: var(--white); border: 1px solid var(--line);
@@ -356,11 +376,19 @@ section.tight { padding: clamp(48px, 7vw, 88px) 0; }
 
 /* ---------- Flotantes ---------- */
 .sticky-cta {
-  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 90;
+  position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 12px); z-index: 90;
   background: var(--obsidian); color: var(--marfil); text-decoration: none;
   border-radius: 999px; padding: 12px 24px; font-size: .9rem; font-weight: 600;
   box-shadow: 0 6px 24px rgba(16, 18, 21, .28); white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
 }
+.sticky-cta.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+/* Mientras el CTA flotante está visible se reserva su espacio al final
+   de la página y se suben el flotante de WhatsApp y el volver arriba. */
+body.has-sticky { padding-bottom: 76px; }
+body.has-sticky .wa-float { bottom: 84px; }
+body.has-sticky .to-top { bottom: 148px; }
 .wa-float {
   position: fixed; right: 18px; bottom: 18px; z-index: 90;
   width: 52px; height: 52px; border-radius: 50%;
@@ -376,10 +404,6 @@ section.tight { padding: clamp(48px, 7vw, 88px) 0; }
   font-size: 1.1rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .25s ease;
 }
 .to-top.show { opacity: 1; pointer-events: auto; }
-
-/* ---------- Reveal discreto ---------- */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.in { opacity: 1; transform: none; }
 
 /* ---------- Lightbox ---------- */
 .lightbox {
@@ -447,8 +471,46 @@ html.js details.menu { display: none; }
 .menu-overlay-actions .menu-wa { color: var(--dark-ink); font-weight: 600; text-decoration: none; }
 .menu-overlay-note { color: var(--dark-muted); font-size: .86rem; }
 
+
+/* ---------- v5.1 ---------- */
+/* Ficha: resumen verificable junto al precio (usa las claves v5.incl.l1-l3). */
+.incl-summary { margin: 20px 0 4px; }
+.incl-sum-label { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.incl-summary ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.incl-summary li { font-size: .94rem; color: var(--ink-soft); padding: 9px 0; border-bottom: 1px solid var(--line); }
+
+/* Collection v5.1: cuadrícula 2x2 y comparador de dos modelos. */
+.collection-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.collection-grid .wheel-price-first { display: block; font-size: .9rem; color: var(--muted); margin-top: 2px; }
+.compare2 { max-width: 760px; }
+.compare2-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.compare2-pick label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: 6px; }
+.compare2-pick select { width: 100%; font: inherit; color: var(--ink); background: var(--white); border: 1px solid var(--line-strong); border-radius: 4px; padding: 12px 14px; }
+.compare2-table { width: 100%; border-collapse: collapse; font-size: .95rem; margin-top: 20px; }
+.compare2-table th, .compare2-table td { text-align: left; vertical-align: top; padding: 12px 12px 12px 0; border-top: 1px solid var(--line); }
+.compare2-table thead th { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-top: 0; }
+.compare2-table tbody tr:last-child th, .compare2-table tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+.compare2-table th[scope="row"] { font-weight: 600; width: 30%; }
+.collection-common { margin-top: 36px; }
+.collection-common p { margin: 0 0 16px; color: var(--ink-soft); }
+
+/* Proyectos v5.1: el 220i protagonista a todo lo ancho, X5/X6 en segundo plano. */
+.project-list--featured { grid-template-columns: 1fr; }
+.project-card--featured { display: grid; grid-template-columns: 1.15fr 1fr; }
+.project-card--featured img { height: 100%; min-height: 300px; }
+.project-card--featured .project-body { padding: 32px 32px 36px; align-self: center; }
+.project-card--x6 { max-width: 640px; }
+
+/* Proyecto 220i v5.1: antes/después como imágenes independientes (los
+   ángulos no coinciden), cada una con su procedencia. */
+.ba-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ba-pair figure { margin: 0; }
+.ba-pair img { width: 100%; border-radius: 4px; aspect-ratio: 16 / 9; object-fit: cover; cursor: zoom-in; }
+.ba-pair figcaption { font-size: .92rem; margin-top: 10px; }
+.ba-pair .ba-src { font-size: .84rem; color: var(--muted); margin: 4px 0 0; }
+.ba-src { font-size: .84rem; color: var(--muted); margin: 4px 0 0; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
   * { animation: none !important; transition: none !important; }
 }

@@ -29,7 +29,7 @@
 
 <header class="top">
   <a class="logo" href="index.html" aria-label="IMPARE, ir al inicio">IMPARE</a>
-  <nav aria-label="Navegación principal" class="desktop-nav">
+  <nav data-i18n-aria="nav.main.aria" aria-label="Navegación principal" class="desktop-nav">
     <a href="index.html" data-i18n="nav.inicio">Inicio</a>
     <a href="collection.html" data-i18n="nav.collection">Collection</a>
     <a href="proyectos.html" aria-current="page" data-i18n="nav.proyectos">Proyectos</a>
@@ -42,7 +42,7 @@
   </div>
   <details class="menu">
     <summary data-i18n="menu.summary">Menú</summary>
-    <nav class="menu-panel" aria-label="Menú móvil">
+    <nav class="menu-panel" data-i18n-aria="nav.mobile.aria" aria-label="Menú móvil">
       <a href="index.html" data-i18n="nav.inicio">Inicio</a>
       <a href="collection.html" data-i18n="nav.collection">Collection</a>
       <a href="proyectos.html" aria-current="page" data-i18n="nav.proyectos">Proyectos</a>
@@ -59,25 +59,35 @@
     <div class="shell">
       <span class="tag-doc" data-i18n="proj.tag.doc">Proyecto documentado</span>
       <h1 class="serif" style="margin-top:16px" data-i18n="p220.h1">El 220i, con el M Competition de Alcántara</h1>
-      <p class="lede" data-i18n="p220.p1">Un 220i M Sport 2021: llegó con el M Sport de fábrica, ahora lleva el M Competition de Alcántara.</p>
+      <p class="lede" data-i18n="p220.p1">Un 220i M Sport 2021: llegó con el M Sport de fábrica. En su momento llevó el volante circular pre-LCI con M1 y M2, y después llegó el M Competition de Alcántara.</p>
 
-      <div class="ba-slider reveal" data-ba-slider style="margin-top:40px; aspect-ratio:16/9">
-        <img src="assets/volante-220i-antes.webp" width="960" height="540" alt="Interior del 220i con el M Sport de fábrica" data-i18n-alt="alt.ba.antes">
-        <div class="ba-after"><img src="assets/volante-220i-despues.webp" width="1280" height="720" alt="Interior del 220i con el M Competition de Alcántara" data-i18n-alt="alt.ba.despues"></div>
-        <span class="ba-label before" data-i18n="ba.before">Antes</span>
-        <span class="ba-label after" data-i18n="ba.after">Después</span>
-        <div class="ba-handle" data-ba-handle role="slider" aria-label="Comparar antes y después" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"></div>
+      <div class="ba-pair" style="margin-top:40px">
+        <figure>
+          <img src="assets/volante-220i-antes.webp" width="960" height="540" alt="Interior del 220i con el M Sport de fábrica" data-i18n-alt="alt.ba.antes" data-lightbox>
+          <figcaption data-i18n="p220.before.cap">Antes: el M Sport de fábrica.</figcaption>
+          <p class="ba-src" data-i18n="p220.before.src">Foto de referencia del interior de un 220i F22 con su volante de fábrica.</p>
+        </figure>
+        <figure>
+          <img src="assets/volante-220i-despues-alcantara.webp" width="1280" height="720" alt="El M Competition de Alcántara instalado en el 220i, visto desde el asiento del conductor" data-i18n-alt="alt.ba.despues" data-lightbox>
+          <figcaption data-i18n="p220.after.cap">Después: el M Competition de Alcántara.</figcaption>
+        </figure>
       </div>
-      <p class="fine-print" data-i18n="p220.slider.cap">Desliza para comparar: a la izquierda, el M Sport de fábrica; a la derecha, el M Competition de Alcántara.</p>
 
       <div style="margin-top:48px">
-        <figure class="hero-band reveal" style="aspect-ratio:16/10">
-          <img src="assets/volante-220i-lci-cabina.webp" width="1600" height="2133" alt="Cabina del BMW 220i con el volante M Competition de Alcántara, cluster analógico y detalles M Performance" data-i18n-alt="alt.p220.cabina" data-lightbox loading="lazy">
+        <figure class="hero-band" style="aspect-ratio:16/10">
+          <div class="ratio-frame">
+          <img src="assets/volante-220i-lci-cabina.webp" width="1600" height="2133" alt="Cabina del BMW 220i con el volante M Competition de Alcántara, cluster analógico y detalles M Performance" data-i18n-alt="alt.p220.cabina" data-lightbox>
+          </div>
           <figcaption data-i18n="p220.cabina.cap">La cabina hoy: volante M Competition de Alcántara, cluster analógico y detalles M Performance.</figcaption>
         </figure>
       </div>
 
-      <div class="video-wrap reveal" style="margin-top:32px">
+      <figure style="margin:32px auto 0; max-width:620px">
+        <img class="project-full" src="assets/volante-220i-lci-frontal.webp" width="1600" height="2133" alt="Cabina del BMW 220i con el volante M Competition de Alcántara" data-i18n-alt="alt.p220.frontal" data-lightbox>
+        <figcaption data-i18n="p220.frontal.cap">El resultado, de frente: Alcántara, carbono y botones M1 y M2.</figcaption>
+      </figure>
+
+      <div class="video-wrap" style="margin-top:32px">
         <video controls playsinline preload="metadata" poster="assets/video-220i-lci-poster.webp" data-i18n-aria="p220.video.aria" aria-label="Video: la puerta del 220i se abre y se ve la cabina con el volante nuevo">
           <source src="assets/video-220i-lci.mp4" type="video/mp4">
         </video>
@@ -94,8 +104,8 @@
       <p class="fine-print" data-i18n="p220.note">Lo decimos así, sin rodeos: el volumen y el crucero son el único punto abierto de este proyecto. Cuando se confirme, se actualizará esta página.</p>
 
       <div class="button-row" style="margin-top:36px">
-        <a class="button" href="volante-m-custom-alcantara.html" data-i18n="p220.cta.wheel">Ver el M Custom Alcántara</a>
-        <a class="button-ghost button-wa" data-wa="wheel:custom" href="https://wa.me/528123884279" target="_blank" rel="noopener" data-i18n="p220.cta.wa">Preguntar por este volante</a>
+        <a class="button" href="collection.html" data-i18n="p220.cta.wheel">Ver la Collection</a>
+        <a class="button-ghost button-wa" data-wa="generic" href="https://wa.me/528123884279" target="_blank" rel="noopener" data-i18n="p220.cta.wa">Preguntar por este proyecto</a>
       </div>
     </div>
   </section>
@@ -105,7 +115,7 @@
   <div class="shell">
     <div class="footer-top">
       <span class="ftlogo">IMPARE</span>
-      <nav aria-label="Secciones">
+      <nav data-i18n-aria="footer.nav.sections" aria-label="Secciones">
         <a href="index.html" data-i18n="nav.inicio">Inicio</a>
         <a href="collection.html" data-i18n="nav.collection">Collection</a>
         <a href="proyectos.html" data-i18n="nav.proyectos">Proyectos</a>
@@ -115,7 +125,7 @@
     </div>
     <p class="footer-note" data-i18n="footer.note">La compatibilidad se verifica por vehículo. Las fotos de los proyectos X5/X6 son de referencia y se cambiarán por fotos de nuestros propios instalados.</p>
     <div class="footer-bottom">
-      <nav aria-label="Avisos">
+      <nav data-i18n-aria="footer.nav.notices" aria-label="Avisos">
         <a href="aviso-privacidad.html" data-i18n="footer.aviso">Aviso de privacidad</a>
         <a href="terminos.html" data-i18n="footer.terminos">Términos</a>
       </nav>
@@ -127,10 +137,9 @@
     </div>
   </div>
 </footer>
-<a class="sticky-cta" href="atelier.html" data-i18n="sticky.cta">Hablar de mi proyecto</a>
 <a class="wa-float" data-wa="generic" href="https://wa.me/528123884279" target="_blank" rel="noopener" data-i18n-aria="wa.aria" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
 <div class="scroll-progress" aria-hidden="true"></div>
-<button class="to-top" type="button" data-to-top aria-label="Volver arriba">↑</button>
+<button class="to-top" type="button" data-to-top data-i18n-aria="footer.top" aria-label="Volver arriba">↑</button>
 <div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <figure><img alt=""><figcaption></figcaption><div class="lightbox-count"></div></figure>
   <button type="button" class="lightbox-close" data-i18n-aria="lightbox.close.aria" aria-label="Cerrar">✕</button>

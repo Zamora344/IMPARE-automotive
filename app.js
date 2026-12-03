@@ -22,18 +22,52 @@
   const menu = document.querySelector('.menu');
   if (menu) menu.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
 
-  /* ---- Reveal discreto al hacer scroll ---- */
-  const revealEls = document.querySelectorAll('.reveal');
-  if (revealEls.length) {
-    if (reducedMotion || !('IntersectionObserver' in window)) {
-      revealEls.forEach(el => el.classList.add('in'));
+  /* ---- v5.1: CTA flotante contextual. v5.1.1: se vigila CUALQUIER
+     contenido que la píldora podría tapar (botones, tarjetas, precios,
+     figuras, galerías, campos), no solo los .button: en Collection tapaba
+     precios y en las fichas el centro de la galería. En collection, las
+     4 fichas, proyecto-220i y proyectos ya no existe en el HTML: ahí la
+     acción vive en la página. En ATELIER no existe: ahí el formulario
+     ya es la acción. ---- */
+  const stickyCta = document.querySelector('.sticky-cta');
+  if (stickyCta) {
+    if (document.documentElement.getAttribute('data-page') === 'atelier') {
+      stickyCta.remove();
     } else {
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
-        });
-      }, { threshold: 0.12 });
-      revealEls.forEach(el => io.observe(el));
+      /* Contenido que la píldora no debe cubrir nunca: CTAs, tarjetas,
+         precios (las clases .wheel-price-* no se llaman .price), figuras,
+         galerías antes/después y campos de formulario. */
+      const mainCtas = [...document.querySelectorAll('main .button, main .wheel-card, main .project-card, main figure, main .price, main .wheel-price-card, main .wheel-price-first, main .wheel-price-now, main .wheel-price-block, main .ba-pair, main .field')];
+      const footerEl = document.querySelector('.footer');
+      const visibleCtas = new Set();
+      let footerVisible = false, pastTop = false;
+      const updateSticky = () => {
+        const show = pastTop && visibleCtas.size === 0 && !footerVisible;
+        stickyCta.classList.toggle('show', show);
+        document.body.classList.toggle('has-sticky', show);
+      };
+      const onScrollSticky = () => { pastTop = window.scrollY > 400; updateSticky(); };
+      window.addEventListener('scroll', onScrollSticky, { passive: true });
+      onScrollSticky();
+      if ('IntersectionObserver' in window) {
+        if (mainCtas.length) {
+          const ctaIo = new IntersectionObserver(entries => {
+            entries.forEach(en => {
+              if (en.isIntersecting) visibleCtas.add(en.target);
+              else visibleCtas.delete(en.target);
+            });
+            updateSticky();
+          }, { threshold: 0 });
+          mainCtas.forEach(el => ctaIo.observe(el));
+        }
+        if (footerEl) {
+          const footIo = new IntersectionObserver(entries => {
+            footerVisible = entries.some(en => en.isIntersecting);
+            updateSticky();
+          }, { threshold: 0 });
+          footIo.observe(footerEl);
+        }
+      }
     }
   }
 
@@ -139,6 +173,17 @@
     };
     const APPLIES = ['serie1', 'serie2', 'serie3', 'serie4'];
     const WHEELS = ['msport', 'msportm1m2', 'performance', 'custom'];
+    /* v5.1: si se llega desde una ficha (?volante=m-performance), se conserva
+       el volante elegido y se transmite al mensaje de WhatsApp. */
+    const VOLANTE_PARAM = { 'm-sport': 'msport', 'm-sport-m1-m2': 'msportm1m2', 'm-performance': 'performance', 'm-custom-alcantara': 'custom' };
+    const volanteParam = new URLSearchParams(location.search).get('volante');
+    const chosenWheel = VOLANTE_PARAM[volanteParam] || null;
+    const chosenLine = document.getElementById('finder-chosen');
+    const chosenName = document.getElementById('finder-chosen-name');
+    if (chosenWheel && chosenLine && chosenName) {
+      chosenName.textContent = t('wheel.' + chosenWheel + '.name');
+      chosenLine.hidden = false;
+    }
     const runFinder = () => {
       const serie = valueOf('serie'), gen = valueOf('gen'), ano = valueOf('ano');
       if (!serie || !gen || !ano) return;
@@ -164,13 +209,14 @@
         waBtn.href = window.IMPARE_I18N.waLink(
           t('finder.wa.msg').replace('{serie}', seriesNames[serie] || serie)
             .replace('{gen}', gen === 'nose' ? t('finder.summary.gen.nose') : gen.toUpperCase())
-            .replace('{ano}', labelOf('ano')));
+            .replace('{ano}', labelOf('ano'))
+            .replace('{volante}', chosenWheel ? t('wheel.' + chosenWheel + '.name') : t('finder.wa.novolante')));
       }
       steps.forEach(s => { s.hidden = true; });
       result.hidden = false;
       result.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
       try {
-        history.replaceState(null, '', 'finder.html?serie=' + encodeURIComponent(serie) + '&gen=' + encodeURIComponent(gen) + '&ano=' + encodeURIComponent(ano));
+        history.replaceState(null, '', 'finder.html?serie=' + encodeURIComponent(serie) + '&gen=' + encodeURIComponent(gen) + '&ano=' + encodeURIComponent(ano) + (chosenWheel ? '&volante=' + encodeURIComponent(volanteParam) : ''));
       } catch (e) { /* origen opaco */ }
     };
     finder.addEventListener('change', e => {
@@ -211,29 +257,51 @@
     document.addEventListener('impare-lang', () => { if (result && !result.hidden) runFinder(); });
   }
 
-  /* ---- Transiciones de página: salir con calma antes de navegar.
-     La vista previa corre en un origen opaco (location.origin es
-     'null'): ahí NO se intercepta la navegación, porque su enrutado
-     en memoria ya la resuelve. En el sitio real, el fundido es al
-     salir y al entrar. ---- */
-  const inPreview = location.origin === 'null';
-  if (!reducedMotion && !inPreview) {
-    document.addEventListener('click', e => {
-      const a = e.target.closest('a[href]');
-      if (!a) return;
-      const href = a.getAttribute('href');
-      if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
-      if (a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      let url;
-      try { url = new URL(href, location.href); } catch (err) { return; }
-      if (url.origin !== location.origin) return;
-      if (!url.pathname.endsWith('.html') && url.pathname !== '/' && url.pathname !== '') return;
-      if (url.pathname === location.pathname && url.search === location.search) return;
-      if (document.body.classList.contains('leaving')) return;
-      e.preventDefault();
-      document.body.classList.add('leaving');
-      setTimeout(() => { location.href = url.href; }, 180);
-    });
+  /* ---- v5.1: comparador de Collection (dos modelos a la vez) ----
+     Los valores salen del diccionario (v5.compare.* y wheel.*), así que
+     traducen con el resto del sitio; al cambiar de idioma se rellenan. ---- */
+  const cmpA = document.getElementById('cmp-a');
+  const cmpB = document.getElementById('cmp-b');
+  if (cmpA && cmpB) {
+    const CMP_WHEELS = ['msport', 'msportm1m2', 'performance', 'custom'];
+    const cmpField = (key, field) => {
+      if (field === 'material') return t('v5.compare.' + key + '.material');
+      if (field === 'radios') return t('v5.compare.' + key + '.radios');
+      if (field === 'buttons') return t('v5.compare.' + key + '.buttons');
+      if (field === 'price') return t('wheel.' + key + '.price');
+      if (field === 'first') return t('wheel.' + key + '.first');
+      return '';
+    };
+    /* La selección del usuario vive aquí, no en el <select>: al cambiar
+       de idioma se reconstruyen las opciones (innerHTML='') y restaurar
+       desde sel.value es frágil — si el select ya perdió la selección,
+       la reconstrucción cae en silencio a los valores por defecto. */
+    let cmpAKey = 'msport', cmpBKey = 'performance';
+    const fillCmpSelect = (sel, key) => {
+      sel.innerHTML = '';
+      CMP_WHEELS.forEach(k => {
+        const opt = document.createElement('option');
+        opt.value = k; opt.textContent = t('wheel.' + k + '.name');
+        if (k === key) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.value = key;
+    };
+    const renderCmp = () => {
+      document.querySelectorAll('[data-cmp-name]').forEach(el => {
+        const key = el.getAttribute('data-cmp-name') === 'a' ? cmpAKey : cmpBKey;
+        el.textContent = t('wheel.' + key + '.name');
+      });
+      document.querySelectorAll('[data-cmp]').forEach(el => {
+        const key = el.getAttribute('data-cmp') === 'a' ? cmpAKey : cmpBKey;
+        el.textContent = cmpField(key, el.getAttribute('data-field'));
+      });
+    };
+    cmpA.addEventListener('change', () => { cmpAKey = cmpA.value; renderCmp(); });
+    cmpB.addEventListener('change', () => { cmpBKey = cmpB.value; renderCmp(); });
+    document.addEventListener('impare-lang', () => { fillCmpSelect(cmpA, cmpAKey); fillCmpSelect(cmpB, cmpBKey); renderCmp(); });
+    fillCmpSelect(cmpA, cmpAKey); fillCmpSelect(cmpB, cmpBKey);
+    renderCmp();
   }
 
   /* ---- Progreso de lectura + volver arriba (ya están en el HTML;
@@ -250,7 +318,8 @@
     toTop = document.createElement('button');
     toTop.type = 'button';
     toTop.className = 'to-top';
-    toTop.setAttribute('aria-label', 'Volver arriba');
+    toTop.setAttribute('aria-label', t('footer.top'));
+    toTop.setAttribute('data-i18n-aria', 'footer.top');
     toTop.textContent = '↑';
     document.body.appendChild(toTop);
   }
@@ -355,25 +424,27 @@
     document.documentElement.classList.add('js');
     const menuLinks = [...menuDetails.querySelectorAll('.menu-panel a')].map(a => ({
       href: a.getAttribute('href'), text: a.textContent.trim(),
+      key: a.getAttribute('data-i18n'),
       current: a.getAttribute('aria-current') === 'page'
     }));
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'menu-toggle';
     toggle.textContent = 'Menú';
+    toggle.setAttribute('data-i18n', 'menu.summary');
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-controls', 'menu-overlay');
-    toggle.setAttribute('aria-label', 'Abrir menú');
+    toggle.setAttribute('aria-label', t('menu.open.aria'));
     topBar.appendChild(toggle);
     const overlay = document.createElement('div');
     overlay.className = 'menu-overlay';
     overlay.id = 'menu-overlay';
     overlay.hidden = true;
     overlay.innerHTML = '<button type="button" class="menu-close" aria-label="Cerrar menú">✕</button>' +
-      '<nav class="menu-overlay-nav" aria-label="Menú móvil"></nav>' +
+      '<nav class="menu-overlay-nav" data-i18n-aria="nav.mobile.aria" aria-label="Menú móvil"></nav>' +
       '<div class="menu-overlay-actions">' +
       '<a class="menu-wa" data-wa="generic" href="https://wa.me/528123884279" target="_blank" rel="noopener">WhatsApp</a>' +
-      '<div class="lang-toggle" role="group" aria-label="Idioma">' +
+      '<div class="lang-toggle" role="group" data-i18n-aria="lang.aria" aria-label="Idioma">' +
       '<button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">|</span>' +
       '<button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>' +
       '<p class="menu-overlay-note" data-i18n="footer.citas">Citas privadas · San Pedro</p>';
@@ -381,9 +452,11 @@
     menuLinks.forEach(l => {
       const a = document.createElement('a');
       a.href = l.href; a.textContent = l.text;
+      if (l.key) a.setAttribute('data-i18n', l.key);
       if (l.current) a.setAttribute('aria-current', 'page');
       overlayNav.appendChild(a);
     });
+    overlay.querySelector('.menu-close').setAttribute('aria-label', t('menu.close.aria'));
     document.body.appendChild(overlay);
     let menuOpen = false, menuLastFocus = null;
     const openMenu = () => {
@@ -391,7 +464,7 @@
       overlay.hidden = false;
       document.body.style.overflow = 'hidden';
       toggle.setAttribute('aria-expanded', 'true');
-      toggle.setAttribute('aria-label', 'Cerrar menú');
+      toggle.setAttribute('aria-label', t('menu.close.aria'));
       const first = overlayNav.querySelector('a');
       if (first) first.focus();
     };
@@ -401,7 +474,7 @@
       overlay.hidden = true;
       document.body.style.overflow = '';
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Abrir menú');
+      toggle.setAttribute('aria-label', t('menu.open.aria'));
       if (menuLastFocus && menuLastFocus.focus) menuLastFocus.focus();
     };
     toggle.addEventListener('click', () => { if (menuOpen) closeMenu(); else openMenu(); });
@@ -444,7 +517,6 @@
     const validateField = field => {
       const v = field.value.trim();
       if (field.required && !v) { showError(field, 'atelier.err.required'); return false; }
-      if (field.name === 'telefono' && v && !/^\d{10}$/.test(v.replace(/[\s-]/g, ''))) { showError(field, 'atelier.err.tel'); return false; }
       clearError(field);
       return true;
     };
@@ -459,15 +531,11 @@
       const val = name => { const f = bookingForm.querySelector('[name="' + name + '"]'); return f ? f.value.trim() : ''; };
       const presSel = bookingForm.querySelector('[name="presupuesto"]');
       const presLabel = presSel && presSel.value ? presSel.options[presSel.selectedIndex].textContent.trim() : '—';
-      const anoSel = bookingForm.querySelector('[name="ano"]');
-      const anoLabel = anoSel && anoSel.value ? anoSel.options[anoSel.selectedIndex].textContent.trim() : '—';
       const msg = t('atelier.wa.msg')
         .replace('{nombre}', val('nombre'))
-        .replace('{tel}', val('telefono'))
         .replace('{bmw}', val('modelo'))
-        .replace('{ano}', anoLabel)
-        .replace('{pres}', presLabel)
-        .replace('{msg}', val('mensaje') || '—');
+        .replace('{cambio}', val('cambio'))
+        .replace('{pres}', presLabel);
       if (window.IMPARE_I18N) window.open(window.IMPARE_I18N.waLink(msg), '_blank', 'noopener');
     });
   }
