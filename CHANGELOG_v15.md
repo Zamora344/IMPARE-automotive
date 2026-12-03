@@ -1,3 +1,12 @@
+## v5.1.4 — Quinta ronda de correcciones (2026-12-03)
+
+Orden explícita de Mauricio (voz, 3 Dic 17:40): «En los detalles de los volantes, lo de raya roja a las doce, no ocupas decirlo, explicarlo, la gente ya lo ve. Y lo entiende. Entonces nomás quítalo y ya.» Misma rama `mejora/v5.1`. Sin publicar en vivo en esta entrega.
+
+- **Ítems «Raya roja en las 12» fuera de «El detalle»:** se eliminan los ítems de la raya en M Sport y M Sport M1/M2 — archivo del recorte (`detalle-msport-raya.webp`, `detalle-msportm1m2-raya.webp`), claves de caption ES+EN (`wheel.msport.d1`/`d1.alt`, `wheel.msportm1m2.d1`/`d1.alt`) y `<figure>` en cada ficha. Ambas fichas quedan con 2 detalles y grid de 2 columnas en escritorio (`.detail-grid--2`, la misma clase que ya usaba M Performance). M Custom queda con 3 detalles, sin cambios. Quedan 9 recortes en total.
+- **Tercer detalle de M Performance — CANCELADA:** la propuesta pendiente de v5.1.3 (caption «Raya roja en las 12» con recorte de la raya como tercer detalle del M Performance) queda cancelada por la misma orden: el M Performance NO gana ningún ítem nuevo y se queda con sus 2 detalles.
+- **La raya NO se toca fuera de «El detalle»:** sigue visible en la foto frontal de cada volante y sigue mencionada en las descripciones (`wheel.msport.desc`, `wheel.msport.data`, alts de la foto frontal y metas) — ahí se ve y ahí se queda. Solo se quitan los ítems de la galería.
+- **QA:** qa-v5.1.js con §26 nuevo (cero referencias a los archivos y claves borrados, archivos inexistentes, conteo de figuras por ficha, raya intacta en descripciones) y checks viejos actualizados (paridad i18n 346/346, D5 por ficha, §25 C1, §4/§5/§9 sin la raya).
+
 ## v5.1.3 — Cuarta ronda de correcciones (2026-12-03)
 
 Verificación en nube del preview de v5.1.2 (16:50–16:53) + corrección de los recortes de «El detalle». Misma rama `mejora/v5.1`. Sin publicar en vivo en esta entrega.
