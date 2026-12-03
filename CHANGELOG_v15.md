@@ -1,3 +1,11 @@
+## v5.1.5 — Sexta ronda de correcciones (2026-12-03)
+
+Confirmación de Mauricio (17:48, respuesta a la tarjeta de v5.1.4): «Sí, quítala también del texto». Misma rama `mejora/v5.1`. Se publica en vivo en esta entrega.
+
+- **La raya sale también del texto visible:** se quita «Raya roja en las 12» / «red stripe at 12» de líneas wheel-data (`wheel.msport.data`, `wheel.msportm1m2.data`), líneas de tarjeta (`wheel.msport.line`), lede de la ficha M Sport (`wheel.msport.desc`), meta/og/twitter descriptions de `volante-m-sport.html` y descripciones JSON-LD de M Sport y M Sport M1/M2 (ES+EN). Reescritura mínima para que las frases queden gramaticales («Piel · Brazos plateados», «El M Sport de siempre, con piel y brazos plateados.»). Fallbacks ES en los HTML actualizados a juego con las claves.
+- **Fotos y alts NO se tocan:** la raya se sigue viendo en las fotos frontales, y los atributos `alt` la siguen describiendo (`alt.msport`, `alt.msportm1m2`, `alt.atelier.macro` ES+EN) — el alt es descripción de accesibilidad para quien no ve la foto; «la gente ya la ve» no aplica ahí. Documentado en QA §27.
+- **QA:** qa-v5.1.js con §27 nuevo (cero «raya»/«stripe» en texto visible con alts excluidos, JSON-LD y metas limpios, alts conservados) y los dos checks DICT de §26 invertidos (desc/data ya no mencionan la raya). Paridad i18n 346/346 (sin claves añadidas ni eliminadas).
+
 ## v5.1.4 — Quinta ronda de correcciones (2026-12-03)
 
 Orden explícita de Mauricio (voz, 3 Dic 17:40): «En los detalles de los volantes, lo de raya roja a las doce, no ocupas decirlo, explicarlo, la gente ya lo ve. Y lo entiende. Entonces nomás quítalo y ya.» Misma rama `mejora/v5.1`. Sin publicar en vivo en esta entrega.

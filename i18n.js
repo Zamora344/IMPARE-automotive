@@ -119,9 +119,9 @@
     "v5.cta.b": "Escribir por WhatsApp",
     "v5.cta.finder": "¿Le queda a mi BMW? Ver el buscador",
     "wheel.msport.name": "M Sport",
-    "wheel.msport.line": "Piel · brazos plateados · raya roja en las 12",
-    "wheel.msport.data": "Piel · Brazos plateados · Raya roja en las 12",
-    "wheel.msport.desc": "El M Sport de siempre, con piel, brazos plateados y la raya roja en las 12. El cambio más limpio para un Serie F o un Serie G.",
+    "wheel.msport.line": "Piel · brazos plateados",
+    "wheel.msport.data": "Piel · Brazos plateados",
+    "wheel.msport.desc": "El M Sport de siempre, con piel y brazos plateados. El cambio más limpio para un Serie F o un Serie G.",
     "wheel.msport.material": "Material: piel",
     "wheel.msport.buttons": "Botones: mandos multifunción a ambos lados",
     "wheel.msport.src": "Origen: OEM",
@@ -136,7 +136,7 @@
     "wheel.msport.d3.alt": "Insignia BMW al centro del volante M Sport",
     "wheel.msportm1m2.name": "M Sport M1/M2",
     "wheel.msportm1m2.line": "Piel · brazos plateados · M1 y M2",
-    "wheel.msportm1m2.data": "Piel · Brazos plateados · M1 y M2 · Raya roja en las 12",
+    "wheel.msportm1m2.data": "Piel · Brazos plateados · M1 y M2",
     "wheel.msportm1m2.desc": "El mismo M Sport, con los botones M1 y M2 al alcance del pulgar. En un auto que no es M, son parte del aspecto: los modos M no se activan.",
     "wheel.msportm1m2.material": "Material: piel",
     "wheel.msportm1m2.buttons": "Botones: mandos multifunción a ambos lados, con M1 y M2",
@@ -469,9 +469,9 @@
     "v5.cta.b": "Message on WhatsApp",
     "v5.cta.finder": "Does it fit my BMW? See the finder",
     "wheel.msport.name": "M Sport",
-    "wheel.msport.line": "Leather · silver arms · red stripe at 12",
-    "wheel.msport.data": "Leather · Silver arms · Red stripe at 12",
-    "wheel.msport.desc": "The M Sport you know, in leather, with silver arms and the red stripe at 12. The cleanest change for an F Series or a G Series.",
+    "wheel.msport.line": "Leather · silver arms",
+    "wheel.msport.data": "Leather · Silver arms",
+    "wheel.msport.desc": "The M Sport you know, in leather, with silver arms. The cleanest change for an F Series or a G Series.",
     "wheel.msport.material": "Material: leather",
     "wheel.msport.buttons": "Buttons: multifunction controls on both sides",
     "wheel.msport.src": "Origin: OEM",
@@ -486,7 +486,7 @@
     "wheel.msport.d3.alt": "BMW badge at the centre of the M Sport wheel",
     "wheel.msportm1m2.name": "M Sport M1/M2",
     "wheel.msportm1m2.line": "Leather · silver arms · M1 and M2",
-    "wheel.msportm1m2.data": "Leather · Silver arms · M1 and M2 · Red stripe at 12",
+    "wheel.msportm1m2.data": "Leather · Silver arms · M1 and M2",
     "wheel.msportm1m2.desc": "The same M Sport, with the M1 and M2 buttons within thumb's reach. On a car that isn't an M, they're part of the look: M modes don't activate.",
     "wheel.msportm1m2.material": "Material: leather",
     "wheel.msportm1m2.buttons": "Buttons: multifunction controls on both sides, with M1 and M2",
@@ -773,8 +773,8 @@
       "en": "M Sport | IMPARE Automotive"
     },
     "desc": {
-      "es": "Volante M Sport de BMW — piel, brazos plateados, raya roja en las 12, para Serie F y Serie G.",
-      "en": "BMW M Sport wheel — leather, silver arms, red stripe at 12 o’clock, for F Series and G Series."
+      "es": "Volante M Sport de BMW — piel, brazos plateados, para Serie F y Serie G.",
+      "en": "BMW M Sport wheel — leather, silver arms, for F Series and G Series."
     }
   },
   "volante-m-performance": {
@@ -793,8 +793,8 @@
       "en": "M Sport M1/M2 | IMPARE Automotive"
     },
     "desc": {
-      "es": "Volante M Sport M1/M2 de BMW — piel, brazos plateados, M1 y M2, raya roja en las 12, para Serie F y Serie G.",
-      "en": "BMW M Sport M1/M2 wheel — leather, silver arms, M1 and M2, red stripe at 12 o’clock, for F Series and G Series."
+      "es": "Volante M Sport M1/M2 de BMW — piel, brazos plateados, M1 y M2, para Serie F y Serie G.",
+      "en": "BMW M Sport M1/M2 wheel — leather, silver arms, M1 and M2, for F Series and G Series."
     }
   },
   "volante-m-custom-alcantara": {
