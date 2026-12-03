@@ -1,3 +1,17 @@
+## v5.0 — Rediseño integral (2026-12-03)
+
+Brief de ChatGPT (director creativo) en `brief-v5-chatgpt.md`; Pecas ejecuta. Base v4.1.3, rama nueva `redesign/v5.0`, trabajo en `v5.0/` (v1.5 queda intacto en v4.1.3). Sin publicar en vivo en esta entrega.
+
+- **Sistema claro, editorial:** Marfil de fondo, superficies blancas, Obsidiana y Titanio solo donde pesan (foto, pie, acentos). Sin sitio todo negro con dorado. Tipografía editorial, espacios negativos, transiciones discretas. Fuera la intro de 2 s, el titular cinético por letras, la numeración 01/02/03 y los divisores de diamantes.
+- **Inicio con el 220i real:** hero editorial con la cabina real del 220i (IMG_8323) + tesis + 3 principios; Collection compacta; proyecto 220i destacado; invitación ATELIER; FAQ; CTA final. Sin buscador de compatibilidad antes de generar interés, sin X5/X6 en Inicio, sin M4 de stock como héroe.
+- **Collection editorial:** 4 filas alternadas (foto grande, línea de datos, precio + primera compra, consulta), comparativa de diferencias reales (material, radios, M1/M2, precio) sin ranking, y nota de compatibilidad corregida.
+- **Escala visual medida:** las fotos #1/#2 miden 1264 px de ancho y las #3/#4 1151–1155 px; #1/#2 se muestran al 91,2% para igualar la escala (centros verticales ya alineados). Sin tocar las fotos aprobadas.
+- **Fichas:** línea de datos primero, foto protagonista, 3 ampliaciones reales de la foto de estudio (12 recortes nuevos en `assets/volantes/detalle-*`), qué incluye, nota de verificación (presencia ≠ función), diferencias con los otros tres, precio + primera compra, consulta.
+- **§6 resuelto:** (a) fuera "a un Serie G, van directos" — verificación por vehículo, en persona; (b) disponibilidad alineada: los 4 están en Monterrey y se ven con cita privada en San Pedro; la sala sigue en desarrollo (La Firma y Términos dicen lo mismo); (c) 220i: volumen y crucero "en verificación final" como único punto abierto; (d) X5/X6 con etiqueta REFERENCIA visible en Proyectos y en la página (no solo nota al pie); (e) Aviso de privacidad reescrito: fuera "no vende nada" — la página no guarda datos, las consultas van por WhatsApp; pendiente de revisión legal y de nombrar responsable de datos.
+- **Finder:** misma lógica y veredictos v4.0 (Serie 1–4 F/G aplican en principio; 5/6/7, X1–X6, Z4 y otro por confirmar; MINI no aplica; sin generación, por estudiar; el año no decide). Avance automático por pregunta; opciones con `data-i18n` (antes no traducían). ATELIER: sin pasos 01-02-03, mismo formulario por WhatsApp con las opciones traducidas.
+- **i18n:** 334 claves ES + 334 EN, paridad completa, cero huérfanas. Mecanismo sin cambios (t, waLink, apply, localStorage).
+- **QA:** `qa-v5.js` nuevo (qa-v30.js queda intacto para v4.1.3). **qa-v5.js: 988/988.** Corrección tras la auditoría del preview (3 Dic): el aspect-ratio va en el contenedor, no directo en el `<img>` (el navegador de la vista previa lo ignoraba y el hero se estiraba a su altura natural); quitado el `src=""` del lightbox. Verificación visual real (390/430/768/1440 px) pendiente por el padre en el preview.
+
 ## v4.1.3 — Foto de estudio del M Sport M1/M2, a la primera (2026-12-03)
 
 El volante 2 es el mismo que el 1, solo con los botones M1 y M2 en rojo. El prompt para ChatGPT fue justo eso: tomar la foto aprobada del volante 1 y agregarle únicamente el M1 y el M2, sin tocar nada más.
