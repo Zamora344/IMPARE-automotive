@@ -6,38 +6,50 @@
 (function () {
   const t = k => (window.IMPARE_I18N ? window.IMPARE_I18N.t(k) : k);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const reducedTransparency = window.matchMedia('(prefers-reduced-transparency: reduce)').matches;
 
-  /* ---- Liquid Glass: solo la barra superior flotante. Chromium tiene
-     refracción, el resto conserva el blur. Sin transparencia reducida
-     ni movimiento reducido: barra sólida, sin cristal. ---- */
-  const nav = document.querySelector('.top');
-  if (nav && typeof window.liquidGlass === 'function' && !reducedTransparency && !reducedMotion) {
-    try {
-      window.liquidGlass(nav, { scale: -112, chroma: 1, border: 1, mapBlur: 4, blur: 8, saturate: 1.4, radius: 999, fallbackBlur: 14 });
-    } catch (e) { /* el blur escarchado queda como respaldo */ }
-  }
+  /* V5.1.2 D6: la cabecera ya no lleva liquid glass. El cristal
+     (backdrop-filter en línea, blur 8px o escarchado 14px) + fondo
+     semitransparente dejaba ver el contenido al bajar. La cabecera es
+     ahora Marfil sólido en styles.css; liquid-glass.js se conserva
+     como utilidad, sin uso en la cabecera. */
 
   /* ---- Menú móvil: Escape cierra el <details> ---- */
   const menu = document.querySelector('.menu');
   if (menu) menu.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
 
-  /* ---- v5.1: CTA flotante contextual. v5.1.1: se vigila CUALQUIER
-     contenido que la píldora podría tapar (botones, tarjetas, precios,
-     figuras, galerías, campos), no solo los .button: en Collection tapaba
-     precios y en las fichas el centro de la galería. En collection, las
-     4 fichas, proyecto-220i y proyectos ya no existe en el HTML: ahí la
-     acción vive en la página. En ATELIER no existe: ahí el formulario
-     ya es la acción. ---- */
+  /* ---- v5.1: CTA flotante contextual. v5.1.2 D3: la píldora NO debe
+     cubrir nunca texto. Origen real, verificado por grep:
+     - En las 4 fichas NO hay píldora en el HTML de v5.1 (grep: solo
+       404, aviso-privacidad, finder, firma, index, proyecto-x5-x6 y
+       términos la tienen) y app.js nunca crea una (solo crea
+       .scroll-progress, .to-top y el overlay del menú). En v5.0 las
+       fichas SÍ la tenían: lo que vio el teléfono en ficha solo puede
+       ser una página en caché anterior a A1, o la píldora del Finder.
+     - En el Finder SÍ hay píldora en el markup, y el observador no
+       vigilaba las tarjetas de resultado (.result-row / .result-tag)
+       ni los pasos del buscador: al bajar, la píldora aparecía sobre
+       el distintivo «REQUIERE REVISIÓN» y sobre el texto del resumen.
+     Fix en 3 capas: (1) en móvil la píldora se elimina del DOM en
+     fichas y Finder (como ya se hacía en ATELIER); (2) media.css
+     ≤768px la oculta con display:none en esas páginas por si llega
+     JS en caché; (3) en el resto de páginas el observador vigila
+     además .incl-summary (y sus li), distintivos, tarjetas de
+     resultado del Finder, pasos del buscador y notas, así que la
+     píldora se esconde mientras cualquiera de esos textos se ve. ---- */
   const stickyCta = document.querySelector('.sticky-cta');
   if (stickyCta) {
-    if (document.documentElement.getAttribute('data-page') === 'atelier') {
+    const pageId = document.documentElement.getAttribute('data-page') || '';
+    const noPillOnMobile = pageId === 'finder' || pageId.indexOf('volante-') === 0;
+    if (document.documentElement.getAttribute('data-page') === 'atelier' ||
+        (noPillOnMobile && window.matchMedia('(max-width: 768px)').matches)) {
       stickyCta.remove();
     } else {
       /* Contenido que la píldora no debe cubrir nunca: CTAs, tarjetas,
          precios (las clases .wheel-price-* no se llaman .price), figuras,
-         galerías antes/después y campos de formulario. */
-      const mainCtas = [...document.querySelectorAll('main .button, main .wheel-card, main .project-card, main figure, main .price, main .wheel-price-card, main .wheel-price-first, main .wheel-price-now, main .wheel-price-block, main .ba-pair, main .field')];
+         galerías antes/después, campos de formulario, el resumen
+         «Qué incluye» de las fichas y las tarjetas y distintivos del
+         resultado del Finder. */
+      const mainCtas = [...document.querySelectorAll('main .button, main .wheel-card, main .project-card, main figure, main .price, main .wheel-price-card, main .wheel-price-first, main .wheel-price-now, main .wheel-price-block, main .ba-pair, main .field, main .incl-summary, main .incl-summary li, main .result-row, main .result-tag, main .finder-step, main .finder-opt, main #finder-result, main .fine-print, main .verify-note, main .avail, main .wheel-data')];
       const footerEl = document.querySelector('.footer');
       const visibleCtas = new Set();
       let footerVisible = false, pastTop = false;
