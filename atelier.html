@@ -29,7 +29,7 @@
 
 <header class="top">
   <a class="logo" href="index.html" aria-label="IMPARE, ir al inicio">IMPARE</a>
-  <nav aria-label="Navegación principal" class="desktop-nav">
+  <nav data-i18n-aria="nav.main.aria" aria-label="Navegación principal" class="desktop-nav">
     <a href="index.html" data-i18n="nav.inicio">Inicio</a>
     <a href="collection.html" data-i18n="nav.collection">Collection</a>
     <a href="proyectos.html" data-i18n="nav.proyectos">Proyectos</a>
@@ -42,7 +42,7 @@
   </div>
   <details class="menu">
     <summary data-i18n="menu.summary">Menú</summary>
-    <nav class="menu-panel" aria-label="Menú móvil">
+    <nav class="menu-panel" data-i18n-aria="nav.mobile.aria" aria-label="Menú móvil">
       <a href="index.html" data-i18n="nav.inicio">Inicio</a>
       <a href="collection.html" data-i18n="nav.collection">Collection</a>
       <a href="proyectos.html" data-i18n="nav.proyectos">Proyectos</a>
@@ -65,9 +65,9 @@
       </div>
       <figure class="hero-band" style="margin-top:40px; aspect-ratio:16/9">
         <div class="ratio-frame">
-        <img src="assets/atelier-alcantara-macro.webp" width="1600" height="900" alt="Alcántara del volante instalado en el BMW 220i, con la raya roja en las 12" data-i18n-alt="alt.atelier.macro" loading="lazy">
+        <img src="assets/atelier-alcantara-macro.webp" width="1600" height="900" alt="Alcántara del volante instalado en el BMW 220i, con la raya roja en las 12" data-i18n-alt="alt.atelier.macro">
         </div>
-        <figcaption style="color:var(--dark-muted)" data-i18n="atelier.cap">Alcántara del M Competition instalado en el 220i. Foto real (IMG_8321).</figcaption>
+        <figcaption style="color:var(--dark-muted)" data-i18n="atelier.cap">Alcántara del M Competition instalado en el 220i.</figcaption>
       </figure>
     </div>
   </section>
@@ -127,7 +127,7 @@
   <div class="shell">
     <div class="footer-top">
       <span class="ftlogo">IMPARE</span>
-      <nav aria-label="Secciones">
+      <nav data-i18n-aria="footer.nav.sections" aria-label="Secciones">
         <a href="index.html" data-i18n="nav.inicio">Inicio</a>
         <a href="collection.html" data-i18n="nav.collection">Collection</a>
         <a href="proyectos.html" data-i18n="nav.proyectos">Proyectos</a>
@@ -137,7 +137,7 @@
     </div>
     <p class="footer-note" data-i18n="footer.note">La compatibilidad se verifica por vehículo. Las fotos de los proyectos X5/X6 son de referencia y se cambiarán por fotos de nuestros propios instalados.</p>
     <div class="footer-bottom">
-      <nav aria-label="Avisos">
+      <nav data-i18n-aria="footer.nav.notices" aria-label="Avisos">
         <a href="aviso-privacidad.html" data-i18n="footer.aviso">Aviso de privacidad</a>
         <a href="terminos.html" data-i18n="footer.terminos">Términos</a>
       </nav>
@@ -151,7 +151,7 @@
 </footer>
 <a class="wa-float" data-wa="generic" href="https://wa.me/528123884279" target="_blank" rel="noopener" data-i18n-aria="wa.aria" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
 <div class="scroll-progress" aria-hidden="true"></div>
-<button class="to-top" type="button" data-to-top aria-label="Volver arriba">↑</button>
+<button class="to-top" type="button" data-to-top data-i18n-aria="footer.top" aria-label="Volver arriba">↑</button>
 <div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
   <figure><img alt=""><figcaption></figcaption><div class="lightbox-count"></div></figure>
   <button type="button" class="lightbox-close" data-i18n-aria="lightbox.close.aria" aria-label="Cerrar">✕</button>

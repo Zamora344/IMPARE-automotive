@@ -25,7 +25,12 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; }
+html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; scroll-padding-top: 88px; }
+/* A3 (v5.1.1): la cabecera fija (.top, ~65px) recortaba los titulares al
+   navegar desde el menú (La Firma). 88px de aire para el ancla y para
+   #main y los h1/h2 de sección. */
+#main { scroll-margin-top: 88px; }
+main h1, main h2 { scroll-margin-top: 88px; }
 body {
   overflow-x: hidden; overflow-x: clip;
   margin: 0;
@@ -169,7 +174,11 @@ section.tight { padding: clamp(48px, 7vw, 88px) 0; }
 .hero-band { margin: 0; aspect-ratio: 5 / 3; display: flex; flex-direction: column; }
 .hero-band img { width: 100%; height: 100%; object-fit: cover; }
 .hero-band figcaption { font-size: .82rem; color: var(--muted); margin-top: 12px; }
-.ratio-frame { flex: 1 1 auto; min-height: 0; overflow: hidden; border-radius: 4px; }
+.ratio-frame { flex: 1 1 auto; min-height: 0; overflow: hidden; border-radius: 4px; background: var(--marfil); }
+.dark-band .ratio-frame { background: rgba(242, 238, 232, .08); }
+.hero-photo, .hero-band { background: var(--marfil); }
+.dark-band .hero-band { background: rgba(242, 238, 232, .08); }
+.ba-pair img, .project-full { background: var(--marfil); }
 .ratio-frame > picture { display: block; height: 100%; }
 
 /* ---------- Principios ---------- */
@@ -396,10 +405,6 @@ body.has-sticky .to-top { bottom: 148px; }
 }
 .to-top.show { opacity: 1; pointer-events: auto; }
 
-/* ---------- Reveal discreto ---------- */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.in { opacity: 1; transform: none; }
-
 /* ---------- Lightbox ---------- */
 .lightbox {
   position: fixed; inset: 0; z-index: 300; background: rgba(16, 18, 21, .94);
@@ -507,6 +512,5 @@ html.js details.menu { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
   * { animation: none !important; transition: none !important; }
 }

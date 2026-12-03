@@ -22,32 +22,22 @@
   const menu = document.querySelector('.menu');
   if (menu) menu.addEventListener('keydown', e => { if (e.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); } });
 
-  /* ---- Reveal discreto al hacer scroll ---- */
-  const revealEls = document.querySelectorAll('.reveal');
-  if (revealEls.length) {
-    if (reducedMotion || !('IntersectionObserver' in window)) {
-      revealEls.forEach(el => el.classList.add('in'));
-    } else {
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
-        });
-      }, { threshold: 0.12 });
-      revealEls.forEach(el => io.observe(el));
-    }
-  }
-
-  /* ---- v5.1: CTA flotante contextual ----
-     El botón fijo «Hablar de mi proyecto» solo aparece cuando ningún CTA
-     principal de la página está a la vista y el pie aún no se ve; mientras
-     está visible, body.has-sticky reserva su espacio al final de la página.
-     En ATELIER no existe: ahí el formulario ya es la acción. ---- */
+  /* ---- v5.1: CTA flotante contextual. v5.1.1: se vigila CUALQUIER
+     contenido que la píldora podría tapar (botones, tarjetas, precios,
+     figuras, galerías, campos), no solo los .button: en Collection tapaba
+     precios y en las fichas el centro de la galería. En collection, las
+     4 fichas, proyecto-220i y proyectos ya no existe en el HTML: ahí la
+     acción vive en la página. En ATELIER no existe: ahí el formulario
+     ya es la acción. ---- */
   const stickyCta = document.querySelector('.sticky-cta');
   if (stickyCta) {
     if (document.documentElement.getAttribute('data-page') === 'atelier') {
       stickyCta.remove();
     } else {
-      const mainCtas = [...document.querySelectorAll('main .button')];
+      /* Contenido que la píldora no debe cubrir nunca: CTAs, tarjetas,
+         precios (las clases .wheel-price-* no se llaman .price), figuras,
+         galerías antes/después y campos de formulario. */
+      const mainCtas = [...document.querySelectorAll('main .button, main .wheel-card, main .project-card, main figure, main .price, main .wheel-price-card, main .wheel-price-first, main .wheel-price-now, main .wheel-price-block, main .ba-pair, main .field')];
       const footerEl = document.querySelector('.footer');
       const visibleCtas = new Set();
       let footerVisible = false, pastTop = false;
@@ -282,31 +272,35 @@
       if (field === 'first') return t('wheel.' + key + '.first');
       return '';
     };
-    const fillCmpSelect = sel => {
-      const current = sel.value;
+    /* La selección del usuario vive aquí, no en el <select>: al cambiar
+       de idioma se reconstruyen las opciones (innerHTML='') y restaurar
+       desde sel.value es frágil — si el select ya perdió la selección,
+       la reconstrucción cae en silencio a los valores por defecto. */
+    let cmpAKey = 'msport', cmpBKey = 'performance';
+    const fillCmpSelect = (sel, key) => {
       sel.innerHTML = '';
-      CMP_WHEELS.forEach(key => {
+      CMP_WHEELS.forEach(k => {
         const opt = document.createElement('option');
-        opt.value = key; opt.textContent = t('wheel.' + key + '.name');
+        opt.value = k; opt.textContent = t('wheel.' + k + '.name');
+        if (k === key) opt.selected = true;
         sel.appendChild(opt);
       });
-      if (current) sel.value = current;
+      sel.value = key;
     };
     const renderCmp = () => {
       document.querySelectorAll('[data-cmp-name]').forEach(el => {
-        const key = el.getAttribute('data-cmp-name') === 'a' ? cmpA.value : cmpB.value;
+        const key = el.getAttribute('data-cmp-name') === 'a' ? cmpAKey : cmpBKey;
         el.textContent = t('wheel.' + key + '.name');
       });
       document.querySelectorAll('[data-cmp]').forEach(el => {
-        const key = el.getAttribute('data-cmp') === 'a' ? cmpA.value : cmpB.value;
+        const key = el.getAttribute('data-cmp') === 'a' ? cmpAKey : cmpBKey;
         el.textContent = cmpField(key, el.getAttribute('data-field'));
       });
     };
-    cmpA.addEventListener('change', renderCmp);
-    cmpB.addEventListener('change', renderCmp);
-    document.addEventListener('impare-lang', () => { fillCmpSelect(cmpA); fillCmpSelect(cmpB); renderCmp(); });
-    fillCmpSelect(cmpA); fillCmpSelect(cmpB);
-    cmpA.value = 'msport'; cmpB.value = 'performance';
+    cmpA.addEventListener('change', () => { cmpAKey = cmpA.value; renderCmp(); });
+    cmpB.addEventListener('change', () => { cmpBKey = cmpB.value; renderCmp(); });
+    document.addEventListener('impare-lang', () => { fillCmpSelect(cmpA, cmpAKey); fillCmpSelect(cmpB, cmpBKey); renderCmp(); });
+    fillCmpSelect(cmpA, cmpAKey); fillCmpSelect(cmpB, cmpBKey);
     renderCmp();
   }
 
@@ -324,7 +318,8 @@
     toTop = document.createElement('button');
     toTop.type = 'button';
     toTop.className = 'to-top';
-    toTop.setAttribute('aria-label', 'Volver arriba');
+    toTop.setAttribute('aria-label', t('footer.top'));
+    toTop.setAttribute('data-i18n-aria', 'footer.top');
     toTop.textContent = '↑';
     document.body.appendChild(toTop);
   }
@@ -446,10 +441,10 @@
     overlay.id = 'menu-overlay';
     overlay.hidden = true;
     overlay.innerHTML = '<button type="button" class="menu-close" aria-label="Cerrar menú">✕</button>' +
-      '<nav class="menu-overlay-nav" aria-label="Menú móvil"></nav>' +
+      '<nav class="menu-overlay-nav" data-i18n-aria="nav.mobile.aria" aria-label="Menú móvil"></nav>' +
       '<div class="menu-overlay-actions">' +
       '<a class="menu-wa" data-wa="generic" href="https://wa.me/528123884279" target="_blank" rel="noopener">WhatsApp</a>' +
-      '<div class="lang-toggle" role="group" aria-label="Idioma">' +
+      '<div class="lang-toggle" role="group" data-i18n-aria="lang.aria" aria-label="Idioma">' +
       '<button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">|</span>' +
       '<button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>' +
       '<p class="menu-overlay-note" data-i18n="footer.citas">Citas privadas · San Pedro</p>';
