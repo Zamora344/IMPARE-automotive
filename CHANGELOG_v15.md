@@ -1,3 +1,230 @@
+## v5.2 — Ronda de las 20 skills (2026-12-04)
+
+Ronda de diseño + estructura/SEO sobre la base v5.1.5, en la rama
+`mejora/v5.2`. Especificación: las dos auditorías
+(`v5.2-audit/auditoria-diseno-copy.md`, `auditoria-estructura-seo.md`)
+y la lista fusionada de 61 ítems (P0 #1–12, P1 #13–41, P2 #42–61).
+Sin publicar en vivo en esta entrega; el preview es el vehículo de
+revisión. Documentos de proyecto nuevos en `~/workspace/impare/`:
+`tokens.md`, `indexacion-preparacion.md`, `PRODUCT.md`, `DESIGN.md`.
+
+- **Contraste y tokens (cro/a11y, #1, #40):** `--titanio-deep`
+  `#8f7a63` → `#6d5b49`; `--wa` `#1faa55` → `#0e6b34`. Derivados
+  extraídos a `:root`: `--ok` `#2e5c3a`, `--error` `#8c2f2f`
+  (sustituidos en `.result-tag--aplica/--no`, `.field--error`,
+  `.field-error`); `#fff` como color → `var(--white)` en
+  `.button-wa:hover` y `.wa-float`. El anillo `:focus-visible`
+  sigue visible sobre Marfil (2 px `--titanio-deep`) y sobre
+  Obsidiana (Marfil, regla nueva en `.dark-band`/`.footer`/
+  `.menu-overlay`/`.menu-panel`, #59).
+- **CTA a WhatsApp (cro, #3, #4, #7):** CTA primario de hero
+  (`hero.cta.wa` «Escribir por WhatsApp») y de las 4 fichas
+  (`v5.ficha.cta.wa` «Consultar este volante por WhatsApp») → enlace
+  directo `wa.me/528123884279` con `target="_blank"`; «Ver la
+  Collection» pasa a fantasma y el fantasma de ficha sigue a
+  `finder.html?volante=<clave>`. Clave `v5.ficha.cta` eliminada.
+  **Advertencia conocida (no resuelta):** en v5.1.2 se observó que
+  `wa.me` no respondía al tocarlo en el navegador in-app de iOS
+  (hipótesis sin probar del todo). El cambio se implementa igual,
+  pero DEBE verificarse en el teléfono de Mauricio antes de
+  cualquier publicación en vivo.
+- **Fichas (#2, #17, #32):** quitado el `grid-template-columns`
+  inline de «Los otros tres» (nueva clase `.wheel-grid--3`);
+  eliminado el `.incl-summary` duplicado (HTML + claves
+  `v5.ficha.incl.sum` + CSS + regla de orden en `media.css`) —
+  queda solo «Qué incluye»; `wheel.*.fit` dividido en `fit.a`/`fit.b`
+  (dos `<li>`, textos exactos de la auditoría §3.6).
+- **Finder (a11y, #5, #21, #23, #46):** resultado con
+  `tabindex="-1"` + `focus({ preventScroll: true })` tras mostrarlo
+  y `aria-live="polite"` en `#finder-summary`/`#finder-result`;
+  `data-i18n-aria` en los radiogroups (`finder.aria.modelo/gen/ano`);
+  paso 1 en 3 fieldsets (Serie / X / Otros) con legend, sin cambiar
+  `name`/valores ni `app.js`; precio en cada fila del resultado
+  (`.result-price`, claves `wheel.<clave>.price` existentes).
+- **La Firma (#6, #19, #20, #48):** eliminada «Foto pendiente…»
+  (HTML + clave `firma.photo.note` ES/EN); «Lo que no hacemos» →
+  «Nuestro compromiso» («Solo piezas OEM, verificadas auto por auto
+  y revisadas contigo, en persona, antes de instalar.»); H1 nuevo
+  «Una firma de personalización premium para BMW.» y lede sin su
+  primera frase repetida; `<figure>` con `assets/atelier-cabina.webp`
+  y pie «La cabina del 220i, con el M Competition de Alcántara.»
+  (`firma.founders.cap`).
+- **Hero (#15, #16, #41):** `<em>` fuera del h1 (claves `hero.h1`
+  ES/EN, regla CSS eliminada); línea de confianza bajo el CTA
+  (`hero.trust`, estilo `.hero-trust`); entrada animada por
+  IntersectionObserver sobre `.hero-editorial > *` (clase `.in`,
+  800 ms `var(--ease-out)`, solo transform/opacity, respetando
+  `prefers-reduced-motion` con la variable `reducedMotion`
+  existente; CSS cerrado sobre `html.js`).
+- **Copy (#18, #31, #45, #49, #56):** reescritos `wheel.msport.desc`
+  y `wheel.custom.desc` (textos exactos §3.4–3.5); rango de precios
+  añadido a `faq.a3` y `atelier.faq.a2` («Los cuatro volantes van de
+  $38,000 a $59,000 MXN.»); `·` → `, ` en `wheel.*.line`/`data`
+  (el eyebrow ALL-CAPS se mantiene por decisión); placeholders con
+  `…` final («Nombre y apellido…», «Ej. Serie 3 2020…»); lede de
+  Collection reescrito (§2.4).
+- **Movimiento y táctil (#8, #25, #26, #27, #47, #53, #60, #61):**
+  `:root` con `--ease-out` y `--ease-drawer`; 160 ms
+  `var(--ease-out)` en `.button`, `.wheel-card`, `.sticky-cta`,
+  `.to-top`; `.button:active { transform: scale(.97) }`; targets
+  ≥44 px (`.lang-toggle button`, `.wa-icon` en móvil,
+  `details.menu summary`, `.menu-toggle`); hover solo bajo
+  `@media (hover: hover) and (pointer: fine)` (`.wheel-card`,
+  `.button` incl. `.on-dark`/`.button-wa`, `.button-ghost`,
+  `.quiet-link`, `.wheel-wa` — con `.wheel-wa:hover` nuevo);
+  texto mínimo `.75rem` en `.eyebrow`, `.avail-badge`,
+  `.result-tag`; reduced-motion a `.01ms` (no `none`);
+  `touch-action: manipulation` en botones;
+  `overscroll-behavior: contain` en `.menu-panel`/`.menu-overlay`/
+  `.lightbox`; `--sans` sin Roboto/Helvetica/Arial; nudge del
+  slider 1500 ms → una sola ida de 300 ms, amplitud 12 → 8.
+- **Flotantes y safe areas (#9, #28):** `visibility: hidden` en el
+  estado oculto de `.sticky-cta` y `.to-top` (con transición de
+  visibilidad retardada para que el fade-out siga funcionando);
+  `env(safe-area-inset-*)` en `.wa-float`, `.sticky-cta`, `.to-top`
+  (+ variantes `body.has-sticky`, ≤640 y ≤360) y
+  `viewport-fit=cover` en las 15 páginas.
+- **liquid-glass y theme-color (#29, #30):** etiqueta
+  `<script src="liquid-glass.js">` eliminada de las **15** páginas
+  (la auditoría decía 12; el grep probó que las 15 lo cargaban) y
+  archivo conservado en el repo, sin uso; `<meta name="theme-color"
+  content="#F2EEE8">` en las 15.
+- **JSON-LD y SEO (#11, #12, #36, #37, #38):** JSON-LD estático en
+  `<head>` (nunca por JS): Inicio Organization+WebSite (`@graph`,
+  sin sameAs/SearchAction/telephone); cada ficha Product (precio
+  38000/45000/50000/59000 MXN, `InStock`, «Primera compra: 10% de
+  descuento» como texto) + BreadcrumbList; Collection ItemList +
+  BreadcrumbList; BreadcrumbList en proyecto-220i, proyecto-x5-x6,
+  proyectos, finder, atelier, firma. Sin aggregateRating/review ni
+  FAQPage. Breadcrumbs visuales en 13 páginas (todas salvo Inicio y
+  404) con `aria-current="page"`. Títulos/meta reescritos (§2.2):
+  fichas «Volante M Sport BMW — $38,000 MXN | IMPARE Automotive»
+  (y análogas), Inicio «Volantes BMW OEM en Monterrey | IMPARE
+  Automotive» + description 150–160 (ES 150, EN 160 — la variante
+  EN elegida es «…, no obligation.»); M1/M2 recortada a ≤160;
+  firma ampliada a 150–160 (ES 151, EN 154). Em dash → `:` en las
+  8 meta descriptions de fichas. `og:image:alt` en las 14 páginas
+  que lo carecían. Enlaces a proyecto-x5-x6 desde Inicio (FAQ q4)
+  y Collection («Antes de elegir»); a proyecto-220i desde
+  Collection y desde volante-m-custom-alcantara.
+- **Navegación y pie (#35, #50, #51, #52):** Finder como 6.º ítem
+  de nav (escritorio + móvil) y columna «Volantes» en el footer
+  (4 fichas + Finder) en las 15 páginas; eliminado el enlace
+  «Volver arriba» del footer (queda el botón flotante);
+  `footer.note` dividido en `footer.note.a` (global) y
+  `footer.note.b` (frase X5/X6 solo en proyectos.html y
+  proyecto-x5-x6.html); `translate="no"` en logo, nombres de
+  volante y «ATELIER».
+- **Comparador (#33):** las 4 `<option>` escritas en cada `<select>`
+  de collection.html (con `data-i18n`, traducen solas);
+  `fillCmpSelect` en `app.js` ya no borra ni duplica opciones: si
+  el select ya tiene opciones, solo fija `sel.value`.
+- **Rendimiento (#13, #14, #57):** `loading="lazy"`
+  `decoding="async"` en las 5 imgs bajo el fold de Inicio y las 4
+  de Collection (hero con `fetchpriority="high"`); variantes ~800 px
+  WebP generadas con PIL (LANCZOS, calidad 80) —
+  `volante-m-sport-800.webp`, `volante-m-competition-800.webp`,
+  `volante-m-performance-800.webp`,
+  `volante-m-custom-alcantara-800.webp` (~38–46 KB frente a
+  ~155–188 KB), `hero-220i-cabina-800.webp` — con `srcset`+`sizes`
+  en Inicio/Collection/fichas (25 referencias); `width`/`height`
+  corregidos a los reales medidos con PIL (detalles 400→480/500,
+  `despues.webp` 1200×800→1290×735); `width`/`height` en el `<img>`
+  del lightbox; `min-height` reservado en `.compare2` (340 px) y
+  `#finder-result` (220 px); `tabular-nums` en precios y
+  `.compare2-table td`.
+- **Menú móvil (#39, #44):** overlay con `role="dialog"`,
+  `aria-modal="true"`, `aria-label` = `t('nav.mobile.aria')`
+  («Menú móvil», no el literal «Menú» de la lista) y trampa de foco
+  con Tab (mismo patrón que el lightbox); hamburguesa con morph a
+  X (dos `.burger-line`, `rotate ±45deg`, clase `open` en el botón
+  y `details[open]` en el respaldo sin JS) + stagger de entrada
+  (300 ms, delays 0/40/80/120/160/200/240 ms — 7 enlaces, no 5/6:
+  el panel y el overlay incluyen el enlace WhatsApp además de los
+  6 de navegación).
+- **ATELIER (#22):** `id` en cada `.field-error` (`err-nombre`,
+  `err-modelo`, `err-cambio`) + `aria-describedby` en
+  `showError`/`clearError`; quitado `autocomplete="off"` de
+  «Tu BMW».
+- **Bento y Double-Bezel (#42, #43):** bento asimétrico solo en
+  escritorio y solo en Inicio (3 columnas: primera tarjeta 2 filas
+  con foto más grande, última 2 columnas) y Collection (2 columnas:
+  primera 2 filas, última 2 columnas en la fila 3); sin huecos en
+  ambos; a ≤640 colapsa a 1 columna y los spans se anulan (la regla
+  `.page-index .wheel-grid` tiene más especificidad que
+  `.wheel-grid`, así que el reset se repite explícitamente en
+  `media.css`; a 901–1200 px el bento de 3 columnas persiste por la
+  misma especificidad y llena las 6 celdas sin huecos).
+  Double-Bezel: `.wheel-card-wrap` marco exterior (`var(--paper)`,
+  borde, `radius: 2rem`, `padding: 6px`) + `.wheel-card` núcleo
+  (`radius: calc(2rem - 6px)`); SVG de WhatsApp envuelto en
+  `<span class="btn-ico">` (círculo 28 px,
+  `rgba(255,255,255,.14)`; hover `translate(1px,-1px) scale(1.05)`).
+- **Encabezados (#58):** h3→h2 en aviso-privacidad (3), términos
+  (4), proyectos (2), firma (3), con estilos `.principle h2`,
+  `.faq-item h2`, `.project-card h2` a juego.
+- **Proyecto X5/X6 y vídeo (#54, #55):** enlace a Collection al
+  final de proyecto-x5-x6.html (`x6.cta.collection`, clase
+  `.quiet-link`); pie del vídeo de proyecto-220i con la duración
+  medida con ffprobe: **7.207200 s, sin pista de audio** → «Vídeo
+  de 7 segundos, sin sonido».
+- **Presupuesto de altura a 390 px (fichas):** las breadcrumbs
+  nuevas añaden ~41 px a la primera pantalla, así que el presupuesto
+  D2 se reequilibró con tres recortes pequeños en `media.css`
+  ≤640: padding superior de breadcrumbs 18→10, padding-top de
+  ficha 24→16, foto 300→290 px (el aro sigue viéndose entero).
+  Nuevo cálculo documentado: **765 px** (h1 a 1 línea) /
+  **812 px** (2 líneas); pesimista (h1 2 líneas + precio a 3
+  líneas) **839 px ≤ 844**. Nota: el precio a 3 líneas no se
+  alcanza con los textos actuales a 360–390 px; el caso pesimista
+  es margen de seguridad.
+- **i18n:** 363 claves ES + 363 EN, paridad completa. Eliminadas:
+  `v5.ficha.cta`, `firma.photo.note`, `hero.cta2`,
+  `v5.ficha.incl.sum`, `menu.summary`, `footer.note` (→ `.a`/`.b`),
+  `wheel.*.fit` (→ `fit.a`/`fit.b`). Nuevas: `hero.cta.wa`,
+  `hero.trust`, `v5.ficha.cta.wa`, `nav.finder`,
+  `footer.nav.wheels`, `crumb.aria`, `lightbox.open.aria`,
+  `finder.aria.modelo/gen/ano`, `finder.legend.serie/x/otros`,
+  `v5.compat.p220/x6`, `x6.cta.collection`, `firma.founders.cap`.
+- **Fallbacks ES estáticos:** sincronizados con las claves nuevas en
+  los HTML (el `apply()` de i18n los corregiría en runtime, pero el
+  HTML sin JS ya debe decir lo mismo): `·` → `, ` en
+  `wheel.*.line`/`data` (24 ocurrencias), descs de M Sport y M
+  Custom, lede de Collection, `faq.a3`, `atelier.faq.a2`, H1/lede/
+  §2 de La Firma y pie del vídeo 220i. Al hacerlo se encontraron y
+  eliminaron 8 atributos `translate="no"` duplicados en las
+  `<option>` del comparador (el HTML toleraba el duplicado; ya no
+  queda ninguno en el sitio).
+- **QA:** `node --check` OK en `app.js` e `i18n.js`; script de
+  verificación `/tmp/v52_verify.py`: 324 claves `data-i18n*` del
+  HTML existen en ES; 12 bloques JSON-LD parsean como JSON válido;
+  cero Mauricio/Edgard/«Foto real»/«raya roja en las 12»/módulo/
+  kit/adaptador/bolsas de aire en texto visible («raya roja»
+  aparece 16x solo en `alt` de fotos, excepción permitida);
+  precios exactos en Inicio, Collection y fichas (los precios de
+  primera compra nunca estuvieron en las tarjetas de Inicio, ni
+  en v5.1 — no es una regresión; el 10% se comunica en la línea de
+  confianza del hero); theme-color, `viewport-fit=cover` y cero
+  `liquid-glass.js` en las 15 páginas; breadcrumbs en 13;
+  `nav.finder` 45 ocurrencias (3 por página: escritorio, móvil,
+  footer); columna Volantes en los 15 footers; noindex intacto en
+  las 15 páginas y `robots.txt` con Disallow.
+- **Tensiones documentadas:** (1) hero oscuro Obsidiana vs guía de
+  taste-skill — gana la identidad fijada por Mauricio; (2)
+  casi-negro + un solo acento vs defaults de frontend-design —
+  gana la identidad; la diferenciación viene de tipografía, layout
+  y fotografía real.
+- **Pendiente (decisión de Mauricio):** header como píldora
+  flotante; alternativas de h1 del hero; h1 de ATELIER «Tu
+  proyecto, a tu medida.»; URLs `/en/` con hreflang; quitar el
+  noindex / publicar sitemap / canonicales (paquete preparado en
+  `~/workspace/impare/indexacion-preparacion.md` — hay que resolver
+  antes de activar si aviso/términos van en el sitemap de 14 URLs
+  o se quedan fuera, sitemap de 12); `og:type=product` en fichas
+  (cuando se indexe); migrar a `/volantes/{slug}` (no migrar sin
+  301 reales). Verificación en el teléfono de Mauricio del tap
+  `wa.me` en el in-app de iOS y del resto de la ronda en el preview.
+
 ## v5.1.5 — Sexta ronda de correcciones (2026-12-03)
 
 Confirmación de Mauricio (17:48, respuesta a la tarjeta de v5.1.4): «Sí, quítala también del texto». Misma rama `mejora/v5.1`. Se publica en vivo en esta entrega.
