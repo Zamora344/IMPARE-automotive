@@ -1,3 +1,94 @@
+## v5.3 — Catálogo + contraste y ritmo (2026-12-04)
+
+Ronda sobre la base v5.2 (main `1b13bfa`), sin publicar en vivo en esta
+entrega; el preview es el vehículo de revisión. Plan exacto: las dos
+auditorías `v5.3-audit/auditoria-recorrido-ritmo.md` (contraste,
+Collection, ficha M Performance, ritmo visual) y
+`v5.3-audit/diseno-catalogo.md` (mecanismo de catálogo, copy exacto,
+eliminación de cantidades fijas, prueba de crecimiento G1–G12).
+Conflictos entre auditorías resueltos: el diseño de catálogo manda en
+datos/estructura y la auditoría de recorrido en contraste/ritmo
+(detalle en el reporte de entrega).
+
+- **Contraste WCAG (recorrido §1):** `.button-wa` ahora sólido por
+  defecto (blanco sobre `#0e6b34`, 6.62:1); hover `#0b5c2e`
+  (8.13:1); token nuevo `--wa-on-dark #25D366` (9.46:1 sobre
+  Obsidiana) solo para oscuro + variante `.button-wa.on-dark` como
+  blindaje (ningún elemento la usa en v5.3); `--wa` como texto sobre
+  Obsidiana (2.83:1) queda prohibido y así se anota en `tokens.md`.
+  Migas de ATELIER en `.dark-band` corregidas de verdad (Titanio
+  7.56:1, Marfil 16.23:1, `dark-muted` 7.46:1).
+- **Collection (recorrido §2 + catálogo §2):** tarjetas primero y
+  comparador después en `<details>` colapsado («Comparar dos
+  volantes», clave nueva `v5.compare2.toggle`); presupuesto de primera
+  pantalla en 390×844 con la lede exacta del catálogo (opción B: foto
+  de tarjeta máx. 260 px en ≤640 px, total ≈824 px); hero ≤900 px
+  `gap 20px / padding-top 32px`; foto de ficha máx. 220 px en móvil.
+- **Ficha M Performance (recorrido §3):** se conservan los dos
+  destinos (primario `.button-wa` con `wa.wheel.performance`; fantasma
+  a `finder.html?volante=m-performance`); línea de alcance
+  `v5.ficha.scope` junto al precio. Sin respaldo/garantía/condiciones.
+- **Ritmo visual (recorrido §4):** Inicio en Obsidiana con la foto
+  monocromática real del 220i (sin cambiar la foto); CTA primario
+  «Explorar Collection» (`hero.cta1`), secundario «Ver el proyecto
+  220i» (`hero.cta2`); descuento fuera del `hero.trust`. Collection en
+  Marfil, rejilla ordenada 2×2 sin bento, `object-fit: contain` +
+  scale-91 en volantes. Proyecto 220i: NO se repuso el vínculo
+  220i→M Custom (SKU sin confirmar). ATELIER en Obsidiana con h1 «Tu
+  proyecto, a tu medida» y lede con la pregunta por el proyecto
+  completo; menú global «Compatibilidad» (`nav.finder`); «¿Le queda a
+  mi BMW?» solo en fichas.
+- **Catálogo (diseño completo):** `data/catalog.json` (esquema §1.7:
+  4 productos reales con fotos/dimensiones/precios exactos +
+  categorías, proyectos y `finder_rules`; 3 registros ficticios
+  «PRUEBA — no publicar» en `draft`, nunca publicados),
+  `templates/` (11 páginas + parciales `card`, `category-block`,
+  `finder-rows`, `project-card`, `head-meta`, `jsonld-product`,
+  `jsonld-itemlist`, `ficha`), `scripts/build.mjs` +
+  `scripts/validate.mjs` (validaciones V1–V9, incluido grep de copy
+  prohibido y de cantidades fijas), región GENERATED en `i18n.js`
+  (ES+EN) y `app.js` leyendo las listas del JSON generado
+  (`window.IMPARE_CATALOG`) en vez de `WHEELS`/`CMP_WHEELS`/`APPLIES`
+  hardcodeados. Las categorías aparecen solo con ≥1 publicado; el
+  Finder sigue siendo solo volantes BMW; rines/asientos solo
+  «revisión por vehículo» sin veredicto automático; auto = consulta de
+  unidad sin precio ni comparador. Relacionadas: misma categoría,
+  hasta 3, sección oculta si hay 0.
+- **Copy (diseño §6–7):** textos exactos ES/EN (title, H1 «El carácter
+  de tu auto cambia en los detalles.», descripción, lede, FAQ — solo
+  cambia `faq.a3` conservando el rango $38,000–$59,000 —, título
+  «Collection», «Piezas relacionadas»); eliminadas TODAS las
+  cantidades fijas de los grupos A–F (conservado el grupo G de
+  mecanismo). Claves nuevas: `hero.cta2`, `v5.compare2.toggle`,
+  `v5.ficha.scope`, `v5.compare.r.diameter_in/width_in/finish`;
+  retiradas: `wheel.*`, `alt.msport*`, `wa.wheel.*`,
+  `v5.compare.<id>.*`, `v5.ficha.eyebrow` (la eyebrow de ficha es
+  ahora la etiqueta de categoría).
+- **Prueba de crecimiento (diseño §6, solo en `v5.3-qa/`, eliminada
+  al final):** G1–G12 pasaron (Collection con 3 bloques, menú/pie con
+  Rines y Autos, 3 fichas de prueba, relacionadas, comparador con 5
+  volantes, Finder con 4 filas, JSON-LD ItemList con 7 ítems, cambio
+  ES→EN funcional verificado ejecutando `i18n.js`, sin regresión en
+  las 4 fichas reales) y la retirada también (a `draft` y por borrado:
+  404 en las 3 fichas, 0 menciones de PRUEBA, Collection con 4).
+  La entrega en `v5.3/` lleva únicamente inventario real.
+- **Correcciones durante la implementación:** la descripción EN de
+  los proyectos en `data/catalog.json` se igualó a las claves de mano
+  publicadas (§4.5 «sin cambio»); el escaneo V6 excluye también
+  `og:image:alt` (misma excepción de accesibilidad que `alt`); el
+  reemplazo de regiones GENERATED en `i18n.js` pasó a ser por líneas
+  exactas (un `$` en un precio como `$1 MXN` ya no puede corromper el
+  archivo — un build intermedio lo corrompió con líneas `$1`/`$2`
+  literales; reparado y verificado byte a byte).
+- **Verificación propia:** `node --check` 4/4; `validate: OK — 4
+  publicados`; paridad ES/EN 389/389; noindex en 15/15 páginas;
+  `robots.txt Disallow: /`; 0 cantidades fijas/prohibidas en texto
+  visible; todas las imágenes referenciadas existen; regeneración
+  limpia desde cero byte-idéntica (md5sum 17/17).
+- **Pendientes que quedan:** fotos F1–F4 (costura, canto de carbono,
+  paletas, reverso); respaldo/garantía sin aprobar; `wa.me` en Safari
+  iOS/Instagram sin probar — ninguno se da por probado.
+
 ## v5.2 — Ronda de las 20 skills (2026-12-04)
 
 Ronda de diseño + estructura/SEO sobre la base v5.1.5, en la rama

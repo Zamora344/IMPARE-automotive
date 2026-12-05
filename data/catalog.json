@@ -1,0 +1,1005 @@
+{
+  "version": 1,
+  "site": {
+    "name": "IMPARE Automotive",
+    "base_url": "https://zamora344.github.io/IMPARE-automotive/",
+    "whatsapp_number": "528123884279",
+    "currency": "MXN",
+    "first_purchase_discount": 0.1
+  },
+  "categories": [
+    {
+      "id": "volantes",
+      "slug": "volantes",
+      "sort_order": 1,
+      "label": {
+        "es": "Volantes",
+        "en": "Steering wheels"
+      },
+      "nav_label": {
+        "es": "Volantes",
+        "en": "Wheels"
+      },
+      "blurb": {
+        "es": "Volantes OEM de BMW, para verlos en persona.",
+        "en": "Genuine OEM BMW steering wheels, to see in person."
+      },
+      "compare_fields": [
+        "material",
+        "radios",
+        "buttons",
+        "price",
+        "first"
+      ],
+      "default_includes": [
+        {
+          "es": "El volante, con sus botones y mandos",
+          "en": "The wheel, with its buttons and controls"
+        },
+        {
+          "es": "Verificación de compatibilidad por vehículo, en persona",
+          "en": "Fitment verification car by car, in person"
+        },
+        {
+          "es": "Instalación documentada: fotos del antes y el después",
+          "en": "Documented installation: before and after photos"
+        },
+        {
+          "es": "Primera compra: 10% de descuento",
+          "en": "First purchase: 10% discount"
+        }
+      ]
+    },
+    {
+      "id": "rines",
+      "slug": "rines",
+      "sort_order": 2,
+      "label": {
+        "es": "Rines",
+        "en": "Wheels"
+      },
+      "nav_label": {
+        "es": "Rines",
+        "en": "Rims"
+      },
+      "blurb": {
+        "es": "Rines para BMW, revisados por vehículo.",
+        "en": "Wheels for BMW, checked car by car."
+      },
+      "compare_fields": [
+        "diameter_in",
+        "width_in",
+        "finish",
+        "price",
+        "first"
+      ],
+      "default_includes": null
+    },
+    {
+      "id": "autos",
+      "slug": "autos",
+      "sort_order": 6,
+      "label": {
+        "es": "Autos",
+        "en": "Cars"
+      },
+      "nav_label": {
+        "es": "Autos",
+        "en": "Cars"
+      },
+      "blurb": {
+        "es": "Autos completos, por consulta de unidad.",
+        "en": "Complete cars, by unit enquiry."
+      },
+      "compare_fields": [],
+      "default_includes": null
+    }
+  ],
+  "products": [
+    {
+      "id": "msport",
+      "slug": "volante-m-sport",
+      "category_id": "volantes",
+      "status": "published",
+      "sort_order": 1,
+      "name": {
+        "es": "M Sport",
+        "en": "M Sport"
+      },
+      "name_seo": {
+        "es": "Volante M Sport BMW",
+        "en": "M Sport BMW Wheel"
+      },
+      "line": {
+        "es": "Piel, brazos plateados",
+        "en": "Leather, silver arms"
+      },
+      "data_line": {
+        "es": "Piel, Brazos plateados",
+        "en": "Leather, Silver arms"
+      },
+      "desc": {
+        "es": "El M Sport de siempre, con piel y brazos plateados. El de entrada a la Collection, para Serie F y Serie G.",
+        "en": "The M Sport you know, in leather, with silver arms. The entry point to the Collection, for F Series and G Series."
+      },
+      "seo_desc": {
+        "es": "Volante M Sport de BMW: piel, brazos plateados, para Serie F y Serie G.",
+        "en": "BMW M Sport wheel: leather, silver arms, for F Series and G Series."
+      },
+      "vs": {
+        "es": "Es el más sobrio: piel, brazos plateados y sin botones M1/M2. El M Sport M1/M2 añade esos botones; el M Performance cambia los radios a fibra de carbono; el M Custom Alcántara cambia el aro a Alcántara.",
+        "en": "It's the most understated: leather, silver arms and no M1/M2 buttons. The M Sport M1/M2 adds those buttons; the M Performance changes the spokes to carbon fibre; the M Custom Alcantara changes the rim to Alcantara."
+      },
+      "spec_material": {
+        "es": "Material: piel",
+        "en": "Material: leather"
+      },
+      "spec_buttons": {
+        "es": "Botones: mandos multifunción a ambos lados",
+        "en": "Buttons: multifunction controls on both sides"
+      },
+      "spec_src": {
+        "es": "Origen: OEM",
+        "en": "Origin: OEM"
+      },
+      "price": {
+        "mode": "fixed",
+        "amount_mxn": 38000,
+        "first_purchase_mxn": 34200
+      },
+      "photos": {
+        "hero": {
+          "src": "assets/volantes/volante-m-sport.webp",
+          "src_800": "assets/volantes/volante-m-sport-800.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "es": "Volante M Sport de BMW, piel, brazos plateados, raya roja en las 12",
+            "en": "BMW M Sport wheel, leather, silver arms, red stripe at 12 o'clock"
+          }
+        },
+        "details": [
+          {
+            "src": "assets/volantes/detalle-msport-botones.webp",
+            "width": 480,
+            "height": 480,
+            "alt": {
+              "es": "Mandos del lado izquierdo del volante M Sport",
+              "en": "Controls on the left side of the M Sport wheel"
+            },
+            "caption": {
+              "es": "Mandos del lado izquierdo",
+              "en": "Controls on the left side"
+            }
+          },
+          {
+            "src": "assets/volantes/detalle-msport-insignia.webp",
+            "width": 400,
+            "height": 400,
+            "alt": {
+              "es": "Insignia BMW al centro del volante M Sport",
+              "en": "BMW badge at the centre of the M Sport wheel"
+            },
+            "caption": {
+              "es": "Insignia BMW al centro",
+              "en": "BMW badge at the centre"
+            }
+          }
+        ]
+      },
+      "scale_91": true,
+      "availability_label": {
+        "es": "Disponible en Monterrey",
+        "en": "Available in Monterrey"
+      },
+      "contact": {
+        "primary": "whatsapp",
+        "wa_key": "msport",
+        "finder_param": "m-sport"
+      },
+      "wa_message": {
+        "es": "Hola IMPARE, me interesa el volante M Sport ($38,000 MXN). ¿Me confirmas la compatibilidad para mi BMW?",
+        "en": "Hi IMPARE, I'm interested in the M Sport wheel ($38,000 MXN). Can you confirm fitment for my BMW?"
+      },
+      "includes": null,
+      "compatibility": {
+        "finder_eligible": true,
+        "rules_verified": true,
+        "fit_lines": [
+          {
+            "es": "Aplica en principio: Serie 1, 2, 3 y 4 y M3/M4 desde G20, y Serie F.",
+            "en": "Applies in principle: Series 1, 2, 3 and 4 and M3/M4 from G20 on, and F Series."
+          },
+          {
+            "es": "X5, X6, Serie 5 y Serie 6: se revisa caso por caso, por VIN.",
+            "en": "X5, X6, Series 5 and Series 6: reviewed case by case, by VIN."
+          }
+        ],
+        "review_note": {
+          "es": "La compatibilidad se verifica por vehículo, en persona, antes de instalar.",
+          "en": "Fitment is verified car by car, in person, before fitting."
+        }
+      },
+      "attributes": {
+        "material": "piel",
+        "radios": "plateados",
+        "buttons": "multifuncion"
+      },
+      "related_override": null
+    },
+    {
+      "id": "msportm1m2",
+      "slug": "volante-m-sport-m1-m2",
+      "category_id": "volantes",
+      "status": "published",
+      "sort_order": 2,
+      "name": {
+        "es": "M Sport M1/M2",
+        "en": "M Sport M1/M2"
+      },
+      "name_seo": {
+        "es": "Volante M Sport M1/M2 BMW",
+        "en": "M Sport M1/M2 BMW Wheel"
+      },
+      "line": {
+        "es": "Piel, brazos plateados, M1 y M2",
+        "en": "Leather, silver arms, M1 and M2"
+      },
+      "data_line": {
+        "es": "Piel, Brazos plateados, M1 y M2",
+        "en": "Leather, Silver arms, M1 and M2"
+      },
+      "desc": {
+        "es": "El mismo M Sport, con los botones M1 y M2 al alcance del pulgar. En un auto que no es M, son parte del aspecto: los modos M no se activan.",
+        "en": "The same M Sport, with the M1 and M2 buttons within thumb's reach. On a car that isn't an M, they're part of the look: M modes don't activate."
+      },
+      "seo_desc": {
+        "es": "Volante M Sport M1/M2 de BMW: piel, brazos plateados, M1 y M2, para Serie F y Serie G.",
+        "en": "BMW M Sport M1/M2 wheel: leather, silver arms, M1 and M2, for F Series and G Series."
+      },
+      "vs": {
+        "es": "Frente al M Sport, añade los botones M1 y M2. Frente al M Performance, mantiene los brazos plateados en vez de la fibra de carbono. Frente al M Custom Alcántara, el aro es de piel, no de Alcántara.",
+        "en": "Against the M Sport, it adds the M1 and M2 buttons. Against the M Performance, it keeps the silver arms instead of carbon fibre. Against the M Custom Alcantara, the rim is leather, not Alcantara."
+      },
+      "spec_material": {
+        "es": "Material: piel",
+        "en": "Material: leather"
+      },
+      "spec_buttons": {
+        "es": "Botones: mandos multifunción a ambos lados, con M1 y M2",
+        "en": "Buttons: multifunction controls on both sides, with M1 and M2"
+      },
+      "spec_src": {
+        "es": "Origen: OEM",
+        "en": "Origin: OEM"
+      },
+      "price": {
+        "mode": "fixed",
+        "amount_mxn": 45000,
+        "first_purchase_mxn": 40500
+      },
+      "photos": {
+        "hero": {
+          "src": "assets/volantes/volante-m-competition.webp",
+          "src_800": "assets/volantes/volante-m-competition-800.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "es": "Volante M Sport M1/M2 de BMW, piel, brazos plateados, botones M1 y M2, raya roja en las 12",
+            "en": "BMW M Sport M1/M2 wheel, leather, silver arms, M1 and M2 buttons, red stripe at 12 o'clock"
+          }
+        },
+        "details": [
+          {
+            "src": "assets/volantes/detalle-msportm1m2-m1m2.webp",
+            "width": 500,
+            "height": 500,
+            "alt": {
+              "es": "Botones M1 y M2 del volante M Sport M1/M2",
+              "en": "M1 and M2 buttons on the M Sport M1/M2 wheel"
+            },
+            "caption": {
+              "es": "Botones M1 y M2",
+              "en": "M1 and M2 buttons"
+            }
+          },
+          {
+            "src": "assets/volantes/detalle-msportm1m2-botones.webp",
+            "width": 480,
+            "height": 480,
+            "alt": {
+              "es": "Mandos del lado izquierdo del volante M Sport M1/M2",
+              "en": "Controls on the left side of the M Sport M1/M2 wheel"
+            },
+            "caption": {
+              "es": "Mandos del lado izquierdo",
+              "en": "Controls on the left side"
+            }
+          }
+        ]
+      },
+      "scale_91": true,
+      "availability_label": {
+        "es": "Disponible en Monterrey",
+        "en": "Available in Monterrey"
+      },
+      "contact": {
+        "primary": "whatsapp",
+        "wa_key": "msportm1m2",
+        "finder_param": "m-sport-m1-m2"
+      },
+      "wa_message": {
+        "es": "Hola IMPARE, me interesa el volante M Sport M1/M2 ($45,000 MXN). ¿Me confirmas la compatibilidad para mi BMW?",
+        "en": "Hi IMPARE, I'm interested in the M Sport M1/M2 wheel ($45,000 MXN). Can you confirm fitment for my BMW?"
+      },
+      "includes": null,
+      "compatibility": {
+        "finder_eligible": true,
+        "rules_verified": true,
+        "fit_lines": [
+          {
+            "es": "Aplica en principio: Serie 1, 2, 3 y 4 y M3/M4 desde G20, y Serie F.",
+            "en": "Applies in principle: Series 1, 2, 3 and 4 and M3/M4 from G20 on, and F Series."
+          },
+          {
+            "es": "X5, X6, Serie 5 y Serie 6: se revisa caso por caso, por VIN.",
+            "en": "X5, X6, Series 5 and Series 6: reviewed case by case, by VIN."
+          }
+        ],
+        "review_note": {
+          "es": "La compatibilidad se verifica por vehículo, en persona, antes de instalar.",
+          "en": "Fitment is verified car by car, in person, before fitting."
+        }
+      },
+      "attributes": {
+        "material": "piel",
+        "radios": "plateados",
+        "buttons": "m1m2"
+      },
+      "related_override": null
+    },
+    {
+      "id": "performance",
+      "slug": "volante-m-performance",
+      "category_id": "volantes",
+      "status": "published",
+      "sort_order": 3,
+      "name": {
+        "es": "M Performance",
+        "en": "M Performance"
+      },
+      "name_seo": {
+        "es": "Volante M Performance BMW",
+        "en": "M Performance BMW Wheel"
+      },
+      "line": {
+        "es": "Piel, radios de fibra de carbono, M1 y M2",
+        "en": "Leather, carbon-fibre spokes, M1 and M2"
+      },
+      "data_line": {
+        "es": "Piel, Radios de fibra de carbono, M1 y M2",
+        "en": "Leather, Carbon-fibre spokes, M1 and M2"
+      },
+      "desc": {
+        "es": "Piel con radios de fibra de carbono y botones M1 y M2. El más deportivo de la Collection en tacto y en aspecto.",
+        "en": "Leather with carbon-fibre spokes and M1 and M2 buttons. The sportiest in the Collection, in feel and in looks."
+      },
+      "seo_desc": {
+        "es": "Volante M Performance de BMW: piel, radios de fibra de carbono, M1 y M2, para Serie F y Serie G.",
+        "en": "BMW M Performance wheel: leather, carbon-fibre spokes, M1 and M2, for F Series and G Series."
+      },
+      "vs": {
+        "es": "Frente al M Sport y al M Sport M1/M2, los radios son de fibra de carbono en vez de plateados. Frente al M Custom Alcántara, el aro es de piel, no de Alcántara.",
+        "en": "Against the M Sport and the M Sport M1/M2, the spokes are carbon fibre instead of silver. Against the M Custom Alcantara, the rim is leather, not Alcantara."
+      },
+      "spec_material": {
+        "es": "Material: piel",
+        "en": "Material: leather"
+      },
+      "spec_buttons": {
+        "es": "Botones: mandos multifunción a ambos lados, con M1 y M2",
+        "en": "Buttons: multifunction controls on both sides, with M1 and M2"
+      },
+      "spec_src": {
+        "es": "Origen: OEM",
+        "en": "Origin: OEM"
+      },
+      "price": {
+        "mode": "fixed",
+        "amount_mxn": 50000,
+        "first_purchase_mxn": 45000
+      },
+      "photos": {
+        "hero": {
+          "src": "assets/volantes/volante-m-performance.webp",
+          "src_800": "assets/volantes/volante-m-performance-800.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "es": "Volante M Performance de BMW, piel, radios de fibra de carbono, botones M1 y M2",
+            "en": "BMW M Performance wheel, leather, carbon-fibre spokes, M1 and M2 buttons"
+          }
+        },
+        "details": [
+          {
+            "src": "assets/volantes/detalle-performance-carbono.webp",
+            "width": 500,
+            "height": 500,
+            "alt": {
+              "es": "Fibra de carbono del radio del volante M Performance",
+              "en": "Carbon fibre on the spoke of the M Performance wheel"
+            },
+            "caption": {
+              "es": "Fibra de carbono del radio",
+              "en": "Carbon fibre on the spoke"
+            }
+          },
+          {
+            "src": "assets/volantes/detalle-performance-m1m2.webp",
+            "width": 500,
+            "height": 500,
+            "alt": {
+              "es": "Botones M1 y M2 del volante M Performance",
+              "en": "M1 and M2 buttons on the M Performance wheel"
+            },
+            "caption": {
+              "es": "Botones M1 y M2",
+              "en": "M1 and M2 buttons"
+            }
+          }
+        ]
+      },
+      "scale_91": false,
+      "availability_label": {
+        "es": "Disponible en Monterrey",
+        "en": "Available in Monterrey"
+      },
+      "contact": {
+        "primary": "whatsapp",
+        "wa_key": "performance",
+        "finder_param": "m-performance"
+      },
+      "wa_message": {
+        "es": "Hola IMPARE, me interesa el volante M Performance ($50,000 MXN). ¿Me confirmas la compatibilidad para mi BMW?",
+        "en": "Hi IMPARE, I'm interested in the M Performance wheel ($50,000 MXN). Can you confirm fitment for my BMW?"
+      },
+      "includes": null,
+      "compatibility": {
+        "finder_eligible": true,
+        "rules_verified": true,
+        "fit_lines": [
+          {
+            "es": "Aplica en principio: Serie 1, 2, 3 y 4 y M3/M4 desde G20, y Serie F.",
+            "en": "Applies in principle: Series 1, 2, 3 and 4 and M3/M4 from G20 on, and F Series."
+          },
+          {
+            "es": "X5, X6, Serie 5 y Serie 6: se revisa caso por caso, por VIN.",
+            "en": "X5, X6, Series 5 and Series 6: reviewed case by case, by VIN."
+          }
+        ],
+        "review_note": {
+          "es": "La compatibilidad se verifica por vehículo, en persona, antes de instalar.",
+          "en": "Fitment is verified car by car, in person, before fitting."
+        }
+      },
+      "attributes": {
+        "material": "piel",
+        "radios": "carbono",
+        "buttons": "m1m2"
+      },
+      "related_override": null
+    },
+    {
+      "id": "custom",
+      "slug": "volante-m-custom-alcantara",
+      "category_id": "volantes",
+      "status": "published",
+      "sort_order": 4,
+      "name": {
+        "es": "M Custom Alcántara",
+        "en": "M Custom Alcantara"
+      },
+      "name_seo": {
+        "es": "Volante M Custom Alcántara BMW",
+        "en": "M Custom Alcantara BMW Wheel"
+      },
+      "line": {
+        "es": "Alcántara, radios de fibra de carbono, M1 y M2",
+        "en": "Alcantara, carbon-fibre spokes, M1 and M2"
+      },
+      "data_line": {
+        "es": "Alcántara, Radios de fibra de carbono, M1 y M2",
+        "en": "Alcantara, Carbon-fibre spokes, M1 and M2"
+      },
+      "desc": {
+        "es": "Alcántara en el aro, carbono en los radios y M1 y M2 al pulgar. El más táctil de la Collection, para Serie F y Serie G.",
+        "en": "Alcantara on the rim, carbon on the spokes, M1 and M2 at your thumb. The most tactile wheel in the Collection, for F Series and G Series."
+      },
+      "seo_desc": {
+        "es": "Volante M Custom Alcántara de BMW: Alcántara, radios de fibra de carbono, M1 y M2, para Serie F y Serie G.",
+        "en": "BMW M Custom Alcantara wheel: Alcantara, carbon-fibre spokes, M1 and M2, for F Series and G Series."
+      },
+      "vs": {
+        "es": "Es el único con el aro de Alcántara. Comparte los radios de fibra de carbono y los botones M1 y M2 con el M Performance.",
+        "en": "It's the only one with an Alcantara rim. It shares the carbon-fibre spokes and the M1 and M2 buttons with the M Performance."
+      },
+      "spec_material": {
+        "es": "Material: Alcántara",
+        "en": "Material: Alcantara"
+      },
+      "spec_buttons": {
+        "es": "Botones: mandos multifunción a ambos lados, con M1 y M2",
+        "en": "Buttons: multifunction controls on both sides, with M1 and M2"
+      },
+      "spec_src": {
+        "es": "Origen: OEM",
+        "en": "Origin: OEM"
+      },
+      "price": {
+        "mode": "fixed",
+        "amount_mxn": 59000,
+        "first_purchase_mxn": 53100
+      },
+      "photos": {
+        "hero": {
+          "src": "assets/volantes/volante-m-custom-alcantara.webp",
+          "src_800": "assets/volantes/volante-m-custom-alcantara-800.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "es": "Volante M Custom Alcántara de BMW, Alcántara, radios de fibra de carbono, botones M1 y M2",
+            "en": "BMW M Custom Alcantara wheel, Alcantara, carbon-fibre spokes, M1 and M2 buttons"
+          }
+        },
+        "details": [
+          {
+            "src": "assets/volantes/detalle-custom-alcantara.webp",
+            "width": 500,
+            "height": 500,
+            "alt": {
+              "es": "Alcántara del aro del volante M Custom Alcántara",
+              "en": "Alcantara on the rim of the M Custom Alcantara wheel"
+            },
+            "caption": {
+              "es": "Alcántara del aro",
+              "en": "Alcantara on the rim"
+            }
+          },
+          {
+            "src": "assets/volantes/detalle-custom-carbono.webp",
+            "width": 400,
+            "height": 400,
+            "alt": {
+              "es": "Fibra de carbono del radio inferior del volante M Custom Alcántara",
+              "en": "Carbon fibre on the lower spoke of the M Custom Alcantara wheel"
+            },
+            "caption": {
+              "es": "Fibra de carbono del radio inferior",
+              "en": "Carbon fibre on the lower spoke"
+            }
+          },
+          {
+            "src": "assets/volantes/detalle-custom-m1m2.webp",
+            "width": 500,
+            "height": 500,
+            "alt": {
+              "es": "Botones M1 y M2 del volante M Custom Alcántara",
+              "en": "M1 and M2 buttons on the M Custom Alcantara wheel"
+            },
+            "caption": {
+              "es": "Botones M1 y M2",
+              "en": "M1 and M2 buttons"
+            }
+          }
+        ]
+      },
+      "scale_91": false,
+      "availability_label": {
+        "es": "Disponible en Monterrey",
+        "en": "Available in Monterrey"
+      },
+      "contact": {
+        "primary": "whatsapp",
+        "wa_key": "custom",
+        "finder_param": "m-custom-alcantara"
+      },
+      "wa_message": {
+        "es": "Hola IMPARE, me interesa el volante M Custom Alcántara ($59,000 MXN). ¿Me confirmas la compatibilidad para mi BMW?",
+        "en": "Hi IMPARE, I'm interested in the M Custom Alcantara wheel ($59,000 MXN). Can you confirm fitment for my BMW?"
+      },
+      "includes": null,
+      "compatibility": {
+        "finder_eligible": true,
+        "rules_verified": true,
+        "fit_lines": [
+          {
+            "es": "Aplica en principio: Serie 1, 2, 3 y 4 y M3/M4 desde G20, y Serie F.",
+            "en": "Applies in principle: Series 1, 2, 3 and 4 and M3/M4 from G20 on, and F Series."
+          },
+          {
+            "es": "X5, X6, Serie 5 y Serie 6: se revisa caso por caso, por VIN.",
+            "en": "X5, X6, Series 5 and Series 6: reviewed case by case, by VIN."
+          }
+        ],
+        "review_note": {
+          "es": "La compatibilidad se verifica por vehículo, en persona, antes de instalar.",
+          "en": "Fitment is verified car by car, in person, before fitting."
+        }
+      },
+      "attributes": {
+        "material": "alcantara",
+        "radios": "carbono",
+        "buttons": "m1m2"
+      },
+      "related_override": null
+    },
+    {
+      "id": "prueba-volante",
+      "slug": "volante-prueba",
+      "category_id": "volantes",
+      "status": "draft",
+      "sort_order": 99,
+      "name": {
+        "es": "PRUEBA — no publicar (volante ficticio)",
+        "en": "TEST — do not publish (fictional wheel)"
+      },
+      "name_seo": {
+        "es": "PRUEBA — no publicar (volante ficticio)",
+        "en": "TEST — do not publish (fictional wheel)"
+      },
+      "line": {
+        "es": "PRUEBA — material ficticio",
+        "en": "TEST — fictional material"
+      },
+      "data_line": {
+        "es": "PRUEBA — material ficticio",
+        "en": "TEST — fictional material"
+      },
+      "desc": {
+        "es": "PRUEBA — no publicar. Volante ficticio solo para la prueba de crecimiento.",
+        "en": "TEST — do not publish. Fictional wheel for the growth test only."
+      },
+      "seo_desc": {
+        "es": "PRUEBA — no publicar.",
+        "en": "TEST — do not publish."
+      },
+      "vs": {
+        "es": "PRUEBA — no publicar.",
+        "en": "TEST — do not publish."
+      },
+      "spec_material": {
+        "es": "Material: PRUEBA",
+        "en": "Material: TEST"
+      },
+      "spec_buttons": {
+        "es": "Botones: PRUEBA",
+        "en": "Buttons: TEST"
+      },
+      "spec_src": {
+        "es": "Origen: OEM",
+        "en": "Origin: OEM"
+      },
+      "price": {
+        "mode": "fixed",
+        "amount_mxn": 1,
+        "first_purchase_mxn": 1
+      },
+      "photos": {
+        "hero": {
+          "src": "assets/volantes/volante-m-sport.webp",
+          "src_800": "assets/volantes/volante-m-sport-800.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "es": "PRUEBA — no publicar",
+            "en": "TEST — do not publish"
+          }
+        },
+        "details": []
+      },
+      "scale_91": false,
+      "availability_label": {
+        "es": "PRUEBA — no publicar",
+        "en": "TEST — do not publish"
+      },
+      "contact": {
+        "primary": "whatsapp",
+        "wa_key": "prueba-volante",
+        "finder_param": null
+      },
+      "wa_message": {
+        "es": "PRUEBA — no publicar.",
+        "en": "TEST — do not publish."
+      },
+      "includes": null,
+      "compatibility": {
+        "finder_eligible": false,
+        "rules_verified": false,
+        "fit_lines": [],
+        "review_note": {
+          "es": "PRUEBA — no publicar.",
+          "en": "TEST — do not publish."
+        }
+      },
+      "attributes": {
+        "material": "piel",
+        "radios": "plateados",
+        "buttons": "multifuncion"
+      },
+      "related_override": null
+    },
+    {
+      "id": "prueba-rin",
+      "slug": "rin-prueba",
+      "category_id": "rines",
+      "status": "draft",
+      "sort_order": 99,
+      "name": {
+        "es": "PRUEBA — no publicar (rin ficticio)",
+        "en": "TEST — do not publish (fictional rim)"
+      },
+      "name_seo": {
+        "es": "PRUEBA — no publicar (rin ficticio)",
+        "en": "TEST — do not publish (fictional rim)"
+      },
+      "line": {
+        "es": "PRUEBA — rin ficticio",
+        "en": "TEST — fictional rim"
+      },
+      "data_line": {
+        "es": "PRUEBA — rin ficticio",
+        "en": "TEST — fictional rim"
+      },
+      "desc": {
+        "es": "PRUEBA — no publicar. Rin ficticio solo para la prueba de crecimiento.",
+        "en": "TEST — do not publish. Fictional rim for the growth test only."
+      },
+      "seo_desc": {
+        "es": "PRUEBA — no publicar.",
+        "en": "TEST — do not publish."
+      },
+      "vs": {
+        "es": "PRUEBA — no publicar.",
+        "en": "TEST — do not publish."
+      },
+      "spec_material": null,
+      "spec_buttons": null,
+      "spec_src": null,
+      "price": {
+        "mode": "fixed",
+        "amount_mxn": 2,
+        "first_purchase_mxn": 2
+      },
+      "photos": {
+        "hero": {
+          "src": "assets/volantes/volante-m-sport.webp",
+          "src_800": "assets/volantes/volante-m-sport-800.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "es": "PRUEBA — no publicar",
+            "en": "TEST — do not publish"
+          }
+        },
+        "details": []
+      },
+      "scale_91": false,
+      "availability_label": {
+        "es": "PRUEBA — no publicar",
+        "en": "TEST — do not publish"
+      },
+      "contact": {
+        "primary": "whatsapp",
+        "wa_key": "prueba-rin",
+        "finder_param": null
+      },
+      "wa_message": {
+        "es": "PRUEBA — no publicar.",
+        "en": "TEST — do not publish."
+      },
+      "includes": [
+        {
+          "es": "PRUEBA — no publicar.",
+          "en": "TEST — do not publish."
+        }
+      ],
+      "compatibility": {
+        "finder_eligible": false,
+        "rules_verified": false,
+        "fit_lines": [],
+        "review_note": {
+          "es": "Se revisa por vehículo, en persona, antes de instalar.",
+          "en": "Checked car by car, in person, before fitting."
+        }
+      },
+      "attributes": {
+        "diameter_in": "19",
+        "width_in": "8.5",
+        "pcd": "5x112",
+        "finish": "negro"
+      },
+      "related_override": null
+    },
+    {
+      "id": "prueba-auto",
+      "slug": "auto-prueba",
+      "category_id": "autos",
+      "status": "draft",
+      "sort_order": 99,
+      "name": {
+        "es": "PRUEBA — no publicar (auto ficticio)",
+        "en": "TEST — do not publish (fictional car)"
+      },
+      "name_seo": {
+        "es": "PRUEBA — no publicar (auto ficticio)",
+        "en": "TEST — do not publish (fictional car)"
+      },
+      "line": {
+        "es": "PRUEBA — auto ficticio",
+        "en": "TEST — fictional car"
+      },
+      "data_line": {
+        "es": "PRUEBA — auto ficticio",
+        "en": "TEST — fictional car"
+      },
+      "desc": {
+        "es": "PRUEBA — no publicar. Auto ficticio solo para la prueba de crecimiento.",
+        "en": "TEST — do not publish. Fictional car for the growth test only."
+      },
+      "seo_desc": {
+        "es": "PRUEBA — no publicar.",
+        "en": "TEST — do not publish."
+      },
+      "vs": {
+        "es": "PRUEBA — no publicar.",
+        "en": "TEST — do not publish."
+      },
+      "spec_material": null,
+      "spec_buttons": null,
+      "spec_src": null,
+      "price": {
+        "mode": "on_request",
+        "label": {
+          "es": "Consulta de unidad",
+          "en": "Enquire about this unit"
+        }
+      },
+      "photos": {
+        "hero": {
+          "src": "assets/volantes/volante-m-sport.webp",
+          "src_800": "assets/volantes/volante-m-sport-800.webp",
+          "width": 1400,
+          "height": 1400,
+          "alt": {
+            "es": "PRUEBA — no publicar",
+            "en": "TEST — do not publish"
+          }
+        },
+        "details": []
+      },
+      "scale_91": false,
+      "availability_label": {
+        "es": "PRUEBA — no publicar",
+        "en": "TEST — do not publish"
+      },
+      "contact": {
+        "primary": "whatsapp",
+        "wa_key": "prueba-auto",
+        "finder_param": null
+      },
+      "wa_message": {
+        "es": "PRUEBA — no publicar.",
+        "en": "TEST — do not publish."
+      },
+      "includes": [
+        {
+          "es": "PRUEBA — no publicar.",
+          "en": "TEST — do not publish."
+        }
+      ],
+      "compatibility": {
+        "finder_eligible": false,
+        "rules_verified": false,
+        "fit_lines": [],
+        "review_note": {
+          "es": "Cada unidad se revisa en persona.",
+          "en": "Each unit is checked in person."
+        }
+      },
+      "attributes": {
+        "model_year": "2000",
+        "mileage_km": "0"
+      },
+      "related_override": null
+    }
+  ],
+  "projects": [
+    {
+      "id": "proyecto-220i",
+      "slug": "proyecto-220i",
+      "status": "published",
+      "sort_order": 1,
+      "car": {
+        "es": "BMW 220i M Sport 2021",
+        "en": "2021 BMW 220i M Sport"
+      },
+      "intervention": {
+        "es": "Volante M Competition de Alcántara",
+        "en": "Alcantara M Competition steering wheel"
+      },
+      "kind": "documented",
+      "title": {
+        "es": "El 220i, con el M Competition de Alcántara",
+        "en": "The 220i, with the Alcantara M Competition"
+      },
+      "desc": {
+        "es": "Un 220i M Sport 2021: llegó con el M Sport de fábrica, hoy lleva el M Competition de Alcántara.",
+        "en": "A 2021 220i M Sport: it arrived with the factory M Sport, today it wears the Alcantara M Competition."
+      },
+      "photo": {
+        "src": "assets/volante-220i-lci-frontal.webp",
+        "width": 1600,
+        "height": 2133,
+        "alt": {
+          "es": "Cabina del BMW 220i con el volante M Competition de Alcántara",
+          "en": "Cabin of the BMW 220i with the Alcantara M Competition wheel"
+        }
+      },
+      "product_ids": [
+        "custom"
+      ]
+    },
+    {
+      "id": "proyecto-x5-x6",
+      "slug": "proyecto-x5-x6",
+      "status": "published",
+      "sort_order": 2,
+      "car": {
+        "es": "BMW X5/X6",
+        "en": "BMW X5/X6"
+      },
+      "intervention": {
+        "es": "Volante M de generación G",
+        "en": "G-generation M steering wheel"
+      },
+      "kind": "reference",
+      "title": {
+        "es": "La generación G, en una X5/X6",
+        "en": "The G generation, in an X5/X6"
+      },
+      "desc": {
+        "es": "Así se ve un volante M de generación G en la cabina de una X5/X6. Imagen de referencia, no una instalación propia terminada.",
+        "en": "This is what a G-generation M wheel looks like in the cabin of an X5/X6. A reference image, not a finished install of our own."
+      },
+      "photo": {
+        "src": "assets/despues.webp",
+        "width": 1290,
+        "height": 735,
+        "alt": {
+          "es": "Cabina de una X5/X6 con un volante M de generación G",
+          "en": "Cabin of an X5/X6 with a G-generation M wheel"
+        }
+      },
+      "product_ids": []
+    }
+  ],
+  "finder_rules": {
+    "families": [
+      "volantes"
+    ],
+    "volantes": {
+      "applies_series": [
+        "serie1",
+        "serie2",
+        "serie3",
+        "serie4"
+      ],
+      "no_series": [
+        "mini"
+      ],
+      "unknown_generation": "estudio",
+      "other_series": "confirmar",
+      "note": "La confirmación final es en persona, con tu auto."
+    }
+  }
+}

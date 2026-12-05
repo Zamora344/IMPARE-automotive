@@ -1,0 +1,133 @@
+<!-- templates/partials/ficha.html — Plantilla única de ficha de producto.
+     La usa scripts/build.mjs: un <slug>.html por producto publicado.
+     {{...}} son parámetros del producto; GENERATED:related lo calcula el build. -->
+<!doctype html>
+<html lang="es-MX" data-page="{{slug}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F2EEE8">
+{{headMeta}}
+{{jsonld}}
+</head>
+<body class="page-{{slug}}">
+<a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+<header class="top">
+  <a class="logo" href="index.html" aria-label="IMPARE, ir al inicio" translate="no">IMPARE</a>
+  <nav data-i18n-aria="nav.main.aria" aria-label="Navegación principal" class="desktop-nav">
+    <a href="index.html" data-i18n="nav.inicio">Inicio</a>
+    <a href="collection.html" aria-current="page" data-i18n="nav.collection">Collection</a>
+    <!-- GENERATED:nav-categories --><!-- /GENERATED:nav-categories -->
+    <a href="proyectos.html" data-i18n="nav.proyectos">Proyectos</a>
+    <a href="atelier.html" translate="no" data-i18n="nav.atelier">ATELIER</a>
+    <a href="firma.html" data-i18n="nav.firma">La Firma</a>
+    <a href="finder.html" data-i18n="nav.finder">Compatibilidad</a>
+  </nav>
+  <div class="header-actions">
+    <a class="wa-icon" data-wa="generic" href="https://wa.me/528123884279" target="_blank" rel="noopener" data-i18n-aria="wa.aria" aria-label="Escribir por WhatsApp"><span class="btn-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="wa-label">WhatsApp</span></a>
+    <div class="lang-toggle" role="group" data-i18n-aria="lang.aria" aria-label="Idioma"><button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">|</span><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  </div>
+  <details class="menu">
+    <summary data-i18n-aria="menu.open.aria" aria-label="Abrir menú"><span class="burger-line"></span><span class="burger-line"></span></summary>
+    <nav class="menu-panel" data-i18n-aria="nav.mobile.aria" aria-label="Menú móvil">
+      <a href="index.html" data-i18n="nav.inicio">Inicio</a>
+    <a href="collection.html" aria-current="page" data-i18n="nav.collection">Collection</a>
+    <!-- GENERATED:nav-categories --><!-- /GENERATED:nav-categories -->
+    <a href="proyectos.html" data-i18n="nav.proyectos">Proyectos</a>
+    <a href="atelier.html" translate="no" data-i18n="nav.atelier">ATELIER</a>
+    <a href="firma.html" data-i18n="nav.firma">La Firma</a>
+    <a href="finder.html" data-i18n="nav.finder">Compatibilidad</a>
+      <a class="menu-wa" data-wa="generic" href="https://wa.me/528123884279" target="_blank" rel="noopener">WhatsApp</a>
+      <div class="lang-toggle" role="group" data-i18n-aria="lang.aria" aria-label="Idioma"><button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">|</span><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    </nav>
+  </details>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="shell">
+    <nav class="breadcrumbs" data-i18n-aria="crumb.aria" aria-label="Migas de pan"><a href="index.html" data-i18n="nav.inicio">Inicio</a><span aria-hidden="true"> › </span><a href="collection.html" data-i18n="nav.collection">Collection</a><span aria-hidden="true"> › </span><span aria-current="page" translate="no" data-i18n="wheel.{{waKey}}.name">{{nameEs}}</span></nav>
+    <div class="wheel-detail">
+      <figure class="wheel-detail-photo" style="margin:0">
+        <img{{heroImgClass}} src="{{heroSrc}}" width="{{heroW}}" height="{{heroH}}" srcset="{{src800}} 800w, {{heroSrc}} 1400w" sizes="(max-width: 640px) 90vw, 560px" alt="{{heroAltEs}}" data-i18n-alt="alt.{{waKey}}" data-lightbox fetchpriority="high">
+      </figure>
+      <div class="wheel-copy">
+        <span class="eyebrow" data-i18n="cat.{{categoryId}}.label">{{categoryLabelEs}}</span>
+        <h1 class="serif" translate="no" data-i18n="wheel.{{waKey}}.name">{{nameEs}}</h1>
+        <p class="wheel-data" data-i18n="wheel.{{waKey}}.data">{{dataLineEs}}</p>
+        {{priceBlock}}
+        {{scopeBlock}}
+{{ctaRow}}
+        <p class="avail" data-i18n="wheel.{{waKey}}.avail">{{availEs}}</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="tight" aria-labelledby="specs-h">
+    <div class="shell">
+      <h2 class="serif" id="specs-h" data-i18n="v5.ficha.specs.h">Especificaciones</h2>
+        <p class="lede" data-i18n="wheel.{{waKey}}.desc">{{descEs}}</p>
+{{specsList}}
+    </div>
+  </section>
+
+{{detailSection}}
+
+  <section class="tight" aria-labelledby="incl-h">
+    <div class="shell">
+      <h2 class="serif" id="incl-h" data-i18n="v5.ficha.incl.h">Qué incluye</h2>
+{{includesList}}
+      <div class="verify-note">
+        <h3 data-i18n="v5.ficha.ver.h">Cómo lo verificamos</h3>
+        <p data-i18n="v5.ficha.ver.p">Que un volante tenga botones no significa que todos funcionen en tu auto. La presencia de los botones y la compatibilidad del sistema se verifican en persona, volante en mano, antes de instalar. La foto de estudio muestra el volante; no acredita su funcionamiento en tu BMW.</p>
+      </div>
+      <h2 class="serif" style="margin-top:48px" data-i18n="v5.ficha.compare.h">Cómo se diferencia</h2>
+      <p class="lede" data-i18n="wheel.{{waKey}}.vs">{{vsEs}}</p>
+{{projectLink}}
+    </div>
+  </section>
+
+<!-- GENERATED:related --><!-- /GENERATED:related -->
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="footer-top">
+      <span class="ftlogo" translate="no">IMPARE</span>
+      <nav data-i18n-aria="footer.nav.sections" aria-label="Secciones">
+        <a href="index.html" data-i18n="nav.inicio">Inicio</a>
+        <a href="collection.html" data-i18n="nav.collection">Collection</a>
+        <a href="proyectos.html" data-i18n="nav.proyectos">Proyectos</a>
+        <a href="atelier.html" translate="no" data-i18n="nav.atelier">ATELIER</a>
+        <a href="firma.html" data-i18n="nav.firma">La Firma</a>
+      </nav>
+      <!-- GENERATED:footer-categories --><!-- /GENERATED:footer-categories -->
+    </div>
+    <p class="footer-note" data-i18n="footer.note.a">La compatibilidad se verifica por vehículo.</p>
+    <div class="footer-bottom">
+      <nav data-i18n-aria="footer.nav.notices" aria-label="Avisos">
+        <a href="aviso-privacidad.html" data-i18n="footer.aviso">Aviso de privacidad</a>
+        <a href="terminos.html" data-i18n="footer.terminos">Términos</a>
+      </nav>
+      <a class="footer-wa" data-wa="generic" href="https://wa.me/528123884279" target="_blank" rel="noopener">WhatsApp</a>
+      <div class="lang-toggle" role="group" data-i18n-aria="lang.aria" aria-label="Idioma"><button type="button" data-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">|</span><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <span data-i18n="footer.mty">Monterrey · México</span>
+      <span data-i18n="footer.citas">Citas privadas · San Pedro</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" data-wa="generic" href="https://wa.me/528123884279" target="_blank" rel="noopener" data-i18n-aria="wa.aria" aria-label="Escribir por WhatsApp"><span class="btn-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></a>
+<div class="scroll-progress" aria-hidden="true"></div>
+<button class="to-top" type="button" data-to-top data-i18n-aria="footer.top" aria-label="Volver arriba">↑</button>
+<div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <figure><img width="1400" height="1400" alt=""><figcaption></figcaption><div class="lightbox-count"></div></figure>
+  <button type="button" class="lightbox-close" data-i18n-aria="lightbox.close.aria" aria-label="Cerrar">✕</button>
+  <button type="button" class="lightbox-prev" data-i18n-aria="lightbox.prev.aria" aria-label="Foto anterior">‹</button>
+  <button type="button" class="lightbox-next" data-i18n-aria="lightbox.next.aria" aria-label="Foto siguiente">›</button>
+</div>
+<script src="i18n.js" defer></script>
+<!-- GENERATED:catalog-inline --><!-- /GENERATED:catalog-inline -->
+<script src="app.js" defer></script>
+</body>
+</html>

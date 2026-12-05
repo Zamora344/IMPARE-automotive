@@ -1,0 +1,7 @@
+<!-- templates/partials/category-block.html — Bloque de categoría en Collection.
+     El H2 con el label de la categoría y su blurb solo se renderizan cuando
+     hay >= 2 categorías con publicados (con una sola, las tarjetas van
+     directas tras el lede; ver scripts/build.mjs). -->
+<{{headingTag}} class="serif" id="cat-{{catSlug}}" data-i18n="cat.{{catId}}.label">{{catLabelEs}}</{{headingTag}}>
+<p class="lede" data-i18n="cat.{{catId}}.blurb">{{catBlurbEs}}</p>
+<div class="{{gridClass}}" style="margin-top:{{gridMargin}}">{{cards}}</div>

@@ -1,0 +1,14 @@
+<!-- templates/partials/project-card.html — Tarjeta de proyecto (por auto e
+     intervención). El dato sale de projects[] en data/catalog.json; el título
+     y la descripción usan las claves de proyecto (proj.c220.h/p,
+     proj.cx6.h/p) o, para proyectos nuevos, proj.<slug>.title/desc. -->
+<a class="project-card{{extraClass}}" href="{{slug}}.html">
+  <img src="{{photoSrc}}" width="{{photoW}}" height="{{photoH}}" alt="{{photoAltEs}}" data-i18n-alt="proj.{{slug}}.photo.alt">
+  <span class="project-body">
+    <span class="{{tagClass}}" data-i18n="{{tagKey}}">{{tagText}}</span>
+    <span class="spec-line" style="display:block" data-i18n="proj.{{slug}}.car">{{carEs}}</span>
+    <span class="spec-line" style="display:block;margin-bottom:12px" data-i18n="proj.{{slug}}.intervention">{{interventionEs}}</span>
+    <h2 class="serif" data-i18n="{{titleKey}}">{{titleEs}}</h2>
+    <p data-i18n="{{descKey}}">{{descEs}}</p>
+  </span>
+</a>

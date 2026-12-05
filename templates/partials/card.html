@@ -1,0 +1,15 @@
+<!-- templates/partials/card.html — Tarjeta de producto (.wheel-card-wrap).
+     Parámetros {{...}}: los sustituye scripts/build.mjs. El texto estático es
+     ES; data-i18n lo traduce en cliente. {{firstLine}} solo existe en
+     Collection y solo con precio fijo; {{priceText}} es "$38,000 MXN" o la
+     etiqueta de consulta ("Consulta de unidad"). -->
+<div class="wheel-card-wrap">
+  <a class="wheel-card" href="{{slug}}.html">
+    <span class="wheel-photo"><img{{imgClass}} src="{{heroSrc}}" width="{{heroW}}" height="{{heroH}}" srcset="{{src800}} 800w, {{heroSrc}} 1400w" sizes="{{sizes}}" loading="lazy" decoding="async" alt="{{heroAltEs}}" data-i18n-alt="alt.{{waKey}}"></span>
+    <span class="wheel-name" translate="no" data-i18n="wheel.{{waKey}}.name">{{nameEs}}</span>
+    <span class="wheel-line" data-i18n="wheel.{{waKey}}.line">{{lineEs}}</span>
+    <span class="wheel-price-card" data-i18n="wheel.{{waKey}}.price">{{priceText}}</span>
+    {{firstLine}}<span class="avail-badge" data-i18n="wheel.{{waKey}}.avail">{{availEs}}</span>
+  </a>
+  <a class="wheel-wa" data-wa="wheel:{{waKey}}" href="https://wa.me/528123884279" target="_blank" rel="noopener" data-i18n="v5.card.consult">Consultar este volante</a>
+</div>
