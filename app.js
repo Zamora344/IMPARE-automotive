@@ -183,11 +183,17 @@
       }
       if (textEl) textEl.textContent = text;
     };
-    const APPLIES = ['serie1', 'serie2', 'serie3', 'serie4'];
-    const WHEELS = ['msport', 'msportm1m2', 'performance', 'custom'];
+    /* V5.3 §2.4: las listas del Finder salen de data/catalog.generated.json
+       (inyectado por el build como window.IMPARE_CATALOG antes de app.js).
+       Sin catálogo (caché vieja), se usan los valores de v5.2 como respaldo;
+       el comportamiento visible no cambia: solo volantes BMW, con
+       verificación en persona, sin prometer compatibilidad ni funciones. */
+    const CAT = window.IMPARE_CATALOG || null;
+    const APPLIES = (CAT && CAT.finder_rules && CAT.finder_rules.volantes && CAT.finder_rules.volantes.applies_series) || ['serie1', 'serie2', 'serie3', 'serie4'];
+    const WHEELS = (CAT && CAT.finder_eligible) || ['msport', 'msportm1m2', 'performance', 'custom'];
     /* v5.1: si se llega desde una ficha (?volante=m-performance), se conserva
        el volante elegido y se transmite al mensaje de WhatsApp. */
-    const VOLANTE_PARAM = { 'm-sport': 'msport', 'm-sport-m1-m2': 'msportm1m2', 'm-performance': 'performance', 'm-custom-alcantara': 'custom' };
+    const VOLANTE_PARAM = (CAT && CAT.finder_param_map) || { 'm-sport': 'msport', 'm-sport-m1-m2': 'msportm1m2', 'm-performance': 'performance', 'm-custom-alcantara': 'custom' };
     const volanteParam = new URLSearchParams(location.search).get('volante');
     const chosenWheel = VOLANTE_PARAM[volanteParam] || null;
     const chosenLine = document.getElementById('finder-chosen');
@@ -271,25 +277,25 @@
   }
 
   /* ---- v5.1: comparador de Collection (dos modelos a la vez) ----
-     Los valores salen del diccionario (v5.compare.* y wheel.*), así que
-     traducen con el resto del sitio; al cambiar de idioma se rellenan. ---- */
-  const cmpA = document.getElementById('cmp-a');
-  const cmpB = document.getElementById('cmp-b');
-  if (cmpA && cmpB) {
-    const CMP_WHEELS = ['msport', 'msportm1m2', 'performance', 'custom'];
+     V5.3 §2.4: un bloque [data-compare] por categoría con compare_fields y
+     >= 2 publicados; cada bloque lleva sus dos <select> y su tabla. Los
+     valores salen del diccionario (v5.compare.* y wheel.*), así que
+     traducen con el resto del sitio; al cambiar de idioma se rellenan.
+     La lista de productos de cada bloque sale de window.IMPARE_CATALOG
+     (respaldo: los 4 volantes de v5.2). */
+  document.querySelectorAll('[data-compare]').forEach(function (block) {
+    const cat = block.getAttribute('data-compare');
+    const cmpA = block.querySelector('[data-cmp-select="a"]');
+    const cmpB = block.querySelector('[data-cmp-select="b"]');
+    if (!cmpA || !cmpB) return;
+    const CAT2 = window.IMPARE_CATALOG || null;
+    const CMP_WHEELS = (CAT2 && CAT2.compare && CAT2.compare[cat]) || ['msport', 'msportm1m2', 'performance', 'custom'];
     const cmpField = (key, field) => {
-      if (field === 'material') return t('v5.compare.' + key + '.material');
-      if (field === 'radios') return t('v5.compare.' + key + '.radios');
-      if (field === 'buttons') return t('v5.compare.' + key + '.buttons');
       if (field === 'price') return t('wheel.' + key + '.price');
       if (field === 'first') return t('wheel.' + key + '.first');
-      return '';
+      return t('v5.compare.' + key + '.' + field);
     };
-    /* v5.2: las <option> ya están escritas en el HTML (con data-i18n,
-       así que traducen solas). Aquí solo se fija el valor; nunca se
-       borran ni se duplican. La selección del usuario vive en cmpAKey
-       / cmpBKey. */
-    let cmpAKey = 'msport', cmpBKey = 'performance';
+    let cmpAKey = CMP_WHEELS[0], cmpBKey = CMP_WHEELS[Math.min(2, CMP_WHEELS.length - 1)];
     const fillCmpSelect = (sel, key) => {
       if (!sel.options.length) {
         CMP_WHEELS.forEach(k => {
@@ -301,11 +307,11 @@
       sel.value = key;
     };
     const renderCmp = () => {
-      document.querySelectorAll('[data-cmp-name]').forEach(el => {
+      block.querySelectorAll('[data-cmp-name]').forEach(el => {
         const key = el.getAttribute('data-cmp-name') === 'a' ? cmpAKey : cmpBKey;
         el.textContent = t('wheel.' + key + '.name');
       });
-      document.querySelectorAll('[data-cmp]').forEach(el => {
+      block.querySelectorAll('[data-cmp]').forEach(el => {
         const key = el.getAttribute('data-cmp') === 'a' ? cmpAKey : cmpBKey;
         el.textContent = cmpField(key, el.getAttribute('data-field'));
       });
@@ -315,7 +321,7 @@
     document.addEventListener('impare-lang', () => { fillCmpSelect(cmpA, cmpAKey); fillCmpSelect(cmpB, cmpBKey); renderCmp(); });
     fillCmpSelect(cmpA, cmpAKey); fillCmpSelect(cmpB, cmpBKey);
     renderCmp();
-  }
+  });
 
   /* ---- Progreso de lectura + volver arriba (ya están en el HTML;
      si faltaran, se crean por JS) ---- */

@@ -18,6 +18,14 @@
   --dark-muted: rgba(242, 238, 232, .66);
   --dark-line: rgba(242, 238, 232, .18);
   --wa: #0e6b34;
+  /* V5.3 C1-a/C1-c: --wa-on-dark SOLO como texto/icono sobre Obsidiana
+     (#25D366 sobre #101215 = 9.46:1). NUNCA sobre Marfil (1.72:1) ni
+     sobre blanco (1.98:1) ni como fondo con texto blanco (1.98:1);
+     como fondo, el texto es Obsidiana (9.46:1). --wa como texto sobre
+     Obsidiana = 2.83:1: prohibido.
+     --wa-hover: fondo hover del botón WhatsApp (blanco sobre él = 8.13:1). */
+  --wa-on-dark: #25D366;
+  --wa-hover: #0b5c2e;
   --ok: #2e5c3a;
   --error: #8c2f2f;
   --serif: Didot, 'Bodoni MT', 'Playfair Display', 'Iowan Old Style', Palatino, Georgia, serif;
@@ -160,7 +168,12 @@ section.tight { padding: clamp(48px, 7vw, 88px) 0; }
   font-size: .92rem; font-weight: 600; text-decoration: none;
 }
 .button:active { transform: scale(.97); }
-.button-wa { border-color: var(--wa); color: var(--wa); }
+.button-wa { background: var(--wa); color: var(--white); border-color: var(--wa); }
+/* V5.3 C1-b: sólido por defecto (blanco sobre #0e6b34 = 6.62:1). La clase
+   .button-ghost deja de aportar fondo transparente aquí: .button-wa está
+   declarada después de .button-ghost, así que vence por orden; si se
+   reordena el archivo, añadir .button-ghost.button-wa explícito. */
+.button-ghost.button-wa { background: var(--wa); color: var(--white); border-color: var(--wa); }
 .quiet-link { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
 .button-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 
@@ -169,9 +182,13 @@ section.tight { padding: clamp(48px, 7vw, 88px) 0; }
   .button:hover { background: transparent; color: var(--obsidian); }
   .button.on-dark:hover { background: transparent; color: var(--marfil); }
   .button-ghost:hover { border-color: var(--ink); }
-  .button-wa:hover { background: var(--wa); color: var(--white); border-color: var(--wa); }
+  .button-wa:hover { background: var(--wa-hover); color: var(--white); border-color: var(--wa-hover); }
   .quiet-link:hover { color: var(--ink); border-color: var(--ink); }
   .wheel-card:hover { border-color: var(--line-strong); transform: translateY(-3px); }
+  /* V5.3 C1-d: SOLO sobre fondo Obsidiana. Texto #25D366 sobre #101215 =
+     9.46:1; hover Obsidiana sobre #25D366 = 9.46:1. Sin uso en V5.3. */
+  .button-wa.on-dark { background: transparent; color: var(--wa-on-dark); border-color: var(--wa-on-dark); }
+  .button-wa.on-dark:hover { background: var(--wa-on-dark); color: var(--obsidian); border-color: var(--wa-on-dark); }
   .wheel-wa:hover { text-decoration: underline; }
   .wa-icon:hover .btn-ico, .wa-float:hover .btn-ico, .button-wa:hover .btn-ico { transform: translate(1px, -1px) scale(1.05); }
 }
@@ -181,6 +198,12 @@ section.tight { padding: clamp(48px, 7vw, 88px) 0; }
 .breadcrumbs a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
 .breadcrumbs a:hover { color: var(--ink); border-color: var(--ink); }
 .breadcrumbs [aria-current="page"] { color: var(--ink); font-weight: 600; }
+/* V5.3 §1.4: migas dentro de .dark-band (ATELIER). Antes: enlace 1.55:1 y
+   actual 1.0:1 (invisibles). Ahora: enlace Marfil 16.23:1, actual Titanio
+   7.56:1, separador Marfil 66% ≈ 7.46:1. */
+.dark-band .breadcrumbs { color: var(--dark-muted); }
+.dark-band .breadcrumbs a { color: var(--dark-ink); border-color: var(--dark-line); }
+.dark-band .breadcrumbs [aria-current="page"] { color: var(--titanio); }
 
 /* ---------- Hero editorial (Inicio) ---------- */
 .hero-editorial {
@@ -238,6 +261,13 @@ html.js .hero-editorial > *.in { opacity: 1; transform: translateY(0); }
   border-radius: 4px; aspect-ratio: 1 / 1; overflow: hidden;
 }
 .wheel-photo img { width: 100%; height: 100%; object-fit: contain; }
+/* V5.3 B4: otros formatos de foto (vertical 3:4, horizontal 4:3, cuadrada)
+   se admiten en otras familias SIN deformar ni recortar: el contenedor
+   mantiene aspect-ratio: 1/1 y la imagen object-fit: contain (el fondo
+   blanco absorbe la diferencia). PROHIBIDO object-fit: cover aquí
+   (recortaría el aro) y prohibido cambiar el aspect-ratio por familia;
+   si una familia necesita otro ratio, clase nueva (p. ej.
+   .wheel-photo--portrait), nunca tocar .wheel-photo. */
 .wheel-photo img.scale-91 { width: 91.2%; height: 91.2%; }
 .wheel-data { font-size: .82rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
 .wheel-row h3 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
@@ -247,6 +277,8 @@ html.js .hero-editorial > *.in { opacity: 1; transform: translateY(0); }
 .wheel-price-first { font-size: .92rem; color: var(--muted); }
 .wheel-row .avail { font-size: .82rem; color: var(--muted); margin: 6px 0 0; }
 .wheel-price-now, .wheel-price-card, .wheel-price-first, .compare2-table td { font-variant-numeric: tabular-nums; }
+/* V5.3 §3.2: línea de alcance junto al precio. --ink-soft sobre Marfil = 10.51:1. */
+.wheel-scope { font-size: .92rem; color: var(--ink-soft); margin: 12px 0 0; max-width: 52ch; }
 
 /* ---------- Comparativa ---------- */
 .compare-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
@@ -301,14 +333,12 @@ html.js .hero-editorial > *.in { opacity: 1; transform: translateY(0); }
   padding: 16px; flex: 1;
   transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
-/* (42) Bento asimétrico: solo Inicio y Collection, en escritorio. */
-.page-index .wheel-grid { grid-template-columns: repeat(3, 1fr); }
-.page-index .wheel-grid .wheel-card-wrap:first-child { grid-row: span 2; }
-.page-index .wheel-grid .wheel-card-wrap:first-child .wheel-photo { flex: 1; aspect-ratio: auto; }
-.page-index .wheel-grid .wheel-card-wrap:last-child { grid-column: span 2; }
-.page-collection .collection-grid .wheel-card-wrap:first-child { grid-row: span 2; }
-.page-collection .collection-grid .wheel-card-wrap:first-child .wheel-photo { flex: 1; aspect-ratio: auto; }
-.page-collection .collection-grid .wheel-card-wrap:last-child { grid-column: span 2; }
+/* V5.3 B1: selección ordenada 2x2 en escritorio (sin bento): las 4 tarjetas
+   iguales, misma foto 1:1, mismo padding, mismo centrado. El bento
+   asimétrico (primera tarjeta span 2, última span 2) se retiró: impedía
+   comparar cuatro piezas en igualdad de condiciones. */
+.page-index .wheel-grid { grid-template-columns: repeat(2, 1fr); }
+.page-collection .collection-grid { grid-template-columns: repeat(2, 1fr); }
 .wheel-card .wheel-photo { border: 0; border-radius: 0; }
 .wheel-name { font-family: var(--serif); font-size: 1.3rem; margin: 14px 0 4px; }
 .wheel-line { font-size: .9rem; color: var(--muted); margin: 0 0 12px; }
@@ -575,6 +605,11 @@ html.js details.menu { display: none; }
 .collection-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .collection-grid .wheel-price-first { display: block; font-size: .9rem; color: var(--muted); margin-top: 2px; }
 .compare2 { max-width: 760px; min-height: 340px; }
+/* V5.3 §2.3: el comparador es una acción opcional tras las tarjetas:
+   <details> colapsado por defecto, con su propio summary. */
+.compare2-details { margin-top: 40px; }
+.compare2-details summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; padding: 12px 0; }
+.compare2-details .compare2 { margin-top: 8px; }
 .compare2-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
 .compare2-pick label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: 6px; }
 .compare2-pick select { width: 100%; font: inherit; color: var(--ink); background: var(--white); border: 1px solid var(--line-strong); border-radius: 4px; padding: 12px 14px; }

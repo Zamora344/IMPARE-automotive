@@ -1,0 +1,45 @@
+<!-- templates/partials/jsonld-product.html — JSON-LD Product + BreadcrumbList
+     de una ficha. Con precio fijo lleva un solo Offer con el precio de lista
+     (nunca un segundo Offer ni priceSpecification para el 10%: el descuento
+     va solo como texto en description). Con consulta de unidad NO lleva
+     offers.price (solo description + url). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "name": "{{nameSeoEs}}",
+      "image": "{{baseUrl}}{{heroSrc}}",
+      "description": "{{jsonldDescEs}}",
+      "brand": {
+        "@type": "Brand",
+        "name": "BMW"
+      }{{offers}},
+      "url": "{{baseUrl}}{{slug}}.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "{{baseUrl}}"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "La Collection",
+          "item": "{{baseUrl}}collection.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "{{nameEs}}"
+        }
+      ]
+    }
+  ]
+}
+</script>

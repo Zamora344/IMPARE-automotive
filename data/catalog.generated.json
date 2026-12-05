@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "generated_from": "data/catalog.json",
+  "categories": [
+    {
+      "id": "volantes",
+      "slug": "volantes",
+      "sort_order": 1,
+      "label": {
+        "es": "Volantes",
+        "en": "Steering wheels"
+      },
+      "nav_label": {
+        "es": "Volantes",
+        "en": "Wheels"
+      },
+      "blurb": {
+        "es": "Volantes OEM de BMW, para verlos en persona.",
+        "en": "Genuine OEM BMW steering wheels, to see in person."
+      },
+      "compare_fields": [
+        "material",
+        "radios",
+        "buttons",
+        "price",
+        "first"
+      ],
+      "product_count": 4
+    }
+  ],
+  "products": [
+    {
+      "id": "msport",
+      "slug": "volante-m-sport",
+      "category_id": "volantes",
+      "sort_order": 1,
+      "wa_key": "msport",
+      "finder_param": "m-sport",
+      "finder_eligible": true,
+      "price": {
+        "mode": "fixed",
+        "amount_mxn": 38000,
+        "first_purchase_mxn": 34200
+      }
+    },
+    {
+      "id": "msportm1m2",
+      "slug": "volante-m-sport-m1-m2",
+      "category_id": "volantes",
+      "sort_order": 2,
+      "wa_key": "msportm1m2",
+      "finder_param": "m-sport-m1-m2",
+      "finder_eligible": true,
+      "price": {
+        "mode": "fixed",
+        "amount_mxn": 45000,
+        "first_purchase_mxn": 40500
+      }
+    },
+    {
+      "id": "performance",
+      "slug": "volante-m-performance",
+      "category_id": "volantes",
+      "sort_order": 3,
+      "wa_key": "performance",
+      "finder_param": "m-performance",
+      "finder_eligible": true,
+      "price": {
+        "mode": "fixed",
+        "amount_mxn": 50000,
+        "first_purchase_mxn": 45000
+      }
+    },
+    {
+      "id": "custom",
+      "slug": "volante-m-custom-alcantara",
+      "category_id": "volantes",
+      "sort_order": 4,
+      "wa_key": "custom",
+      "finder_param": "m-custom-alcantara",
+      "finder_eligible": true,
+      "price": {
+        "mode": "fixed",
+        "amount_mxn": 59000,
+        "first_purchase_mxn": 53100
+      }
+    }
+  ],
+  "finder_eligible": [
+    "msport",
+    "msportm1m2",
+    "performance",
+    "custom"
+  ],
+  "finder_param_map": {
+    "m-sport": "msport",
+    "m-sport-m1-m2": "msportm1m2",
+    "m-performance": "performance",
+    "m-custom-alcantara": "custom"
+  },
+  "finder_rules": {
+    "families": [
+      "volantes"
+    ],
+    "volantes": {
+      "applies_series": [
+        "serie1",
+        "serie2",
+        "serie3",
+        "serie4"
+      ],
+      "no_series": [
+        "mini"
+      ],
+      "unknown_generation": "estudio",
+      "other_series": "confirmar",
+      "note": "La confirmación final es en persona, con tu auto."
+    }
+  },
+  "compare": {
+    "volantes": [
+      "msport",
+      "msportm1m2",
+      "performance",
+      "custom"
+    ]
+  },
+  "projects": [
+    {
+      "id": "proyecto-220i",
+      "slug": "proyecto-220i",
+      "sort_order": 1,
+      "kind": "documented",
+      "car": {
+        "es": "BMW 220i M Sport 2021",
+        "en": "2021 BMW 220i M Sport"
+      },
+      "intervention": {
+        "es": "Volante M Competition de Alcántara",
+        "en": "Alcantara M Competition steering wheel"
+      },
+      "product_ids": [
+        "custom"
+      ]
+    },
+    {
+      "id": "proyecto-x5-x6",
+      "slug": "proyecto-x5-x6",
+      "sort_order": 2,
+      "kind": "reference",
+      "car": {
+        "es": "BMW X5/X6",
+        "en": "BMW X5/X6"
+      },
+      "intervention": {
+        "es": "Volante M de generación G",
+        "en": "G-generation M steering wheel"
+      },
+      "product_ids": []
+    }
+  ],
+  "urls": [
+    "index.html",
+    "collection.html",
+    "finder.html",
+    "proyectos.html",
+    "atelier.html",
+    "firma.html",
+    "proyecto-220i.html",
+    "proyecto-x5-x6.html",
+    "aviso-privacidad.html",
+    "terminos.html",
+    "404.html",
+    "volante-m-sport.html",
+    "volante-m-sport-m1-m2.html",
+    "volante-m-performance.html",
+    "volante-m-custom-alcantara.html"
+  ],
+  "retired": []
+}
