@@ -33,7 +33,7 @@
      fichas y Finder (como ya se hacía en ATELIER); (2) media.css
      ≤768px la oculta con display:none en esas páginas por si llega
      JS en caché; (3) en el resto de páginas el observador vigila
-     además .incl-summary (y sus li), distintivos, tarjetas de
+     además distintivos, tarjetas de
      resultado del Finder, pasos del buscador y notas, así que la
      píldora se esconde mientras cualquiera de esos textos se ve. ---- */
   const stickyCta = document.querySelector('.sticky-cta');
@@ -49,7 +49,7 @@
          galerías antes/después, campos de formulario, el resumen
          «Qué incluye» de las fichas y las tarjetas y distintivos del
          resultado del Finder. */
-      const mainCtas = [...document.querySelectorAll('main .button, main .wheel-card, main .project-card, main figure, main .price, main .wheel-price-card, main .wheel-price-first, main .wheel-price-now, main .wheel-price-block, main .ba-pair, main .field, main .incl-summary, main .incl-summary li, main .result-row, main .result-tag, main .finder-step, main .finder-opt, main #finder-result, main .fine-print, main .verify-note, main .avail, main .wheel-data')];
+      const mainCtas = [...document.querySelectorAll('main .button, main .wheel-card, main .project-card, main figure, main .price, main .wheel-price-card, main .wheel-price-first, main .wheel-price-now, main .wheel-price-block, main .ba-pair, main .field, main .result-row, main .result-tag, main .finder-step, main .finder-opt, main #finder-result, main .fine-print, main .verify-note, main .avail, main .wheel-data')];
       const footerEl = document.querySelector('.footer');
       const visibleCtas = new Set();
       let footerVisible = false, pastTop = false;
@@ -120,8 +120,8 @@
           nudged = true; io.disconnect();
           const start = performance.now();
           const tick = now => {
-            const tt = Math.min(1, (now - start) / 1500);
-            set(50 + 12 * Math.sin(tt * Math.PI));
+            const tt = Math.min(1, (now - start) / 300);
+            set(50 + 8 * Math.sin(tt * Math.PI));
             if (tt < 1) requestAnimationFrame(tick);
           };
           requestAnimationFrame(tick);
@@ -227,6 +227,7 @@
       steps.forEach(s => { s.hidden = true; });
       result.hidden = false;
       result.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      result.focus({ preventScroll: true });
       try {
         history.replaceState(null, '', 'finder.html?serie=' + encodeURIComponent(serie) + '&gen=' + encodeURIComponent(gen) + '&ano=' + encodeURIComponent(ano) + (chosenWheel ? '&volante=' + encodeURIComponent(volanteParam) : ''));
       } catch (e) { /* origen opaco */ }
@@ -284,19 +285,19 @@
       if (field === 'first') return t('wheel.' + key + '.first');
       return '';
     };
-    /* La selección del usuario vive aquí, no en el <select>: al cambiar
-       de idioma se reconstruyen las opciones (innerHTML='') y restaurar
-       desde sel.value es frágil — si el select ya perdió la selección,
-       la reconstrucción cae en silencio a los valores por defecto. */
+    /* v5.2: las <option> ya están escritas en el HTML (con data-i18n,
+       así que traducen solas). Aquí solo se fija el valor; nunca se
+       borran ni se duplican. La selección del usuario vive en cmpAKey
+       / cmpBKey. */
     let cmpAKey = 'msport', cmpBKey = 'performance';
     const fillCmpSelect = (sel, key) => {
-      sel.innerHTML = '';
-      CMP_WHEELS.forEach(k => {
-        const opt = document.createElement('option');
-        opt.value = k; opt.textContent = t('wheel.' + k + '.name');
-        if (k === key) opt.selected = true;
-        sel.appendChild(opt);
-      });
+      if (!sel.options.length) {
+        CMP_WHEELS.forEach(k => {
+          const opt = document.createElement('option');
+          opt.value = k; opt.textContent = t('wheel.' + k + '.name');
+          sel.appendChild(opt);
+        });
+      }
       sel.value = key;
     };
     const renderCmp = () => {
@@ -417,6 +418,14 @@
   }
   const pagePhotos = [...document.querySelectorAll('img[data-lightbox]')];
   pagePhotos.forEach(img => {
+    /* v5.2: la foto se abre también por teclado (Enter/Espacio). */
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('data-i18n-aria', 'lightbox.open.aria');
+    img.setAttribute('aria-label', t('lightbox.open.aria'));
+    img.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); img.click(); }
+    });
     img.addEventListener('click', () => {
       const items = pagePhotos.map(p => ({
         src: p.getAttribute('src'), srcset: p.getAttribute('srcset') || '', sizes: p.getAttribute('sizes') || '',
@@ -442,8 +451,7 @@
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'menu-toggle';
-    toggle.textContent = 'Menú';
-    toggle.setAttribute('data-i18n', 'menu.summary');
+    toggle.innerHTML = '<span class="burger-line"></span><span class="burger-line"></span>';
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-controls', 'menu-overlay');
     toggle.setAttribute('aria-label', t('menu.open.aria'));
@@ -452,6 +460,9 @@
     overlay.className = 'menu-overlay';
     overlay.id = 'menu-overlay';
     overlay.hidden = true;
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', t('nav.mobile.aria'));
     overlay.innerHTML = '<button type="button" class="menu-close" aria-label="Cerrar menú">✕</button>' +
       '<nav class="menu-overlay-nav" data-i18n-aria="nav.mobile.aria" aria-label="Menú móvil"></nav>' +
       '<div class="menu-overlay-actions">' +
@@ -473,6 +484,7 @@
     let menuOpen = false, menuLastFocus = null;
     const openMenu = () => {
       menuOpen = true; menuLastFocus = document.activeElement;
+      toggle.classList.add('open');
       overlay.hidden = false;
       document.body.style.overflow = 'hidden';
       toggle.setAttribute('aria-expanded', 'true');
@@ -483,6 +495,7 @@
     const closeMenu = () => {
       if (!menuOpen) return;
       menuOpen = false;
+      toggle.classList.remove('open');
       overlay.hidden = true;
       document.body.style.overflow = '';
       toggle.setAttribute('aria-expanded', 'false');
@@ -492,8 +505,35 @@
     toggle.addEventListener('click', () => { if (menuOpen) closeMenu(); else openMenu(); });
     overlay.querySelector('.menu-close').addEventListener('click', closeMenu);
     overlayNav.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
-    document.addEventListener('keydown', e => { if (menuOpen && e.key === 'Escape') closeMenu(); });
+    document.addEventListener('keydown', e => {
+      if (!menuOpen) return;
+      if (e.key === 'Escape') { closeMenu(); return; }
+      if (e.key !== 'Tab') return;
+      const focusables = [...overlay.querySelectorAll('button:not([hidden]), a[href]')];
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     if (window.IMPARE_I18N) window.IMPARE_I18N.apply(window.IMPARE_I18N.lang);
+  }
+
+  /* ---- v5.2: entrada animada del hero (solo transform/opacity). ---- */
+  const hero = document.querySelector('.hero-editorial');
+  if (hero) {
+    const heroKids = [...hero.children];
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      heroKids.forEach(el => el.classList.add('in'));
+    } else {
+      const heroIo = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in');
+          heroIo.unobserve(entry.target);
+        });
+      }, { threshold: 0.15 });
+      heroKids.forEach(el => heroIo.observe(el));
+    }
   }
 
   /* ---- ATELIER v5: errores en línea + envío por WhatsApp.
@@ -515,6 +555,7 @@
       if (!label) return;
       const msg = label.querySelector('.field-error');
       if (msg) { msg.textContent = t(msgKey); msg.hidden = false; }
+      if (msg && msg.id) field.setAttribute('aria-describedby', msg.id);
       label.classList.add('field--error');
       field.setAttribute('aria-invalid', 'true');
     };
@@ -525,6 +566,7 @@
       if (msg) msg.hidden = true;
       label.classList.remove('field--error');
       field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
     };
     const validateField = field => {
       const v = field.value.trim();
